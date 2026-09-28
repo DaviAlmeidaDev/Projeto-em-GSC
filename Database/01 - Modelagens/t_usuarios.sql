@@ -10,5 +10,5 @@ CREATE TABLE dbo.t_usuarios
 
 ALTER TABLE dbo.t_usuarios
 ADD
-	 CONSTRAINT [PK_t_usuarios(id_usuario)] PRIMARY KEY
+	 CONSTRAINT [PK_t_usuarios(id_usuario)] PRIMARY KEY (id_usuario)
 	,CONSTRAINT [FK_t_usuarios_X_t_clientes(id_cliente)] FOREIGN KEY (id_cliente) REFERENCES dbo.t_clientes(id_cliente)

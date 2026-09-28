@@ -9,4 +9,4 @@ CREATE TABLE dbo.t_clientes
 
 ALTER TABLE t_clientes 
 ADD  
-	CONSTRAINT [PK_t_clientes(id_cliente)] PRIMARY KEY
+	CONSTRAINT [PK_t_clientes(id_cliente)] PRIMARY KEY (id_cliente)
