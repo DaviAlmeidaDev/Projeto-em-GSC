@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace OtimizaSeller.API.Entities
 {
     [Table("t_clientes")]
-    public class Clientes
+    public class Cliente
     {
         [Key]
         [Column("id_cliente")]
