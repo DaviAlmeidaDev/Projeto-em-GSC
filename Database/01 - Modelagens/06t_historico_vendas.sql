@@ -3,7 +3,7 @@
 ===============================================================================*/
 CREATE TABLE t_historico_vendas 
 (
-   id_venda			 INT NOT NULL
+   id_venda			 INT IDENTITY(1,1) NOT NULL
   ,id_cliente		 INT NOT NULL
   ,id_produto		 INT NOT NULL
   ,dt_venda			 INT NOT NULL
@@ -12,7 +12,7 @@ CREATE TABLE t_historico_vendas
   ,vl_total_vendas   DECIMAL(12,2) NOT NULL
 )
 ALTER TABLE t_historico_vendas
-ADD CONSTRAINT [PK_t_historico_vendas(id_venda)] PRIMARY KEY (id_vendas)
+ADD CONSTRAINT [PK_t_historico_vendas(id_venda)] PRIMARY KEY (id_venda)
 
 ALTER TABLE t_historico_vendas
 ADD CONSTRAINT [FK_t_historico_vendas_X_t_cliente(id_cliente)]

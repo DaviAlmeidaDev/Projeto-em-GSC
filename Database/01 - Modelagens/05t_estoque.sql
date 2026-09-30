@@ -3,7 +3,7 @@
 ======================================================================*/
 CREATE TABLE t_estoque 
 (
-   id_estoque			INT NOT NULL
+   id_estoque			INT IDENTITY(1,1) NOT NULL
   ,id_produto			INT NOT NULL
   ,qt_atual				INT NOT NULL
   ,qt_minima			INT NOT NULL
