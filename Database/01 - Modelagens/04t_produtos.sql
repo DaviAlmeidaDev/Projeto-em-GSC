@@ -9,8 +9,8 @@ CREATE TABLE t_produto
   ,ds_produto			VARCHAR(100)
   ,vl_custo				DECIMAL(10,2)
   ,fl_ativo					BIT
-  ,dt_criacao				DATE
   ,dt_ult_alteracao	DATETIME
+  ,dt_criacao				DATE
 )
 ALTER TABLE t_produto
 ADD CONSTRAINT [PK_t_produto(id_produto)] PRIMARY KEY (id_produto)
