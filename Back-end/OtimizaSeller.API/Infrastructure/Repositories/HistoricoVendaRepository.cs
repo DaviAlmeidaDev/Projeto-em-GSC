@@ -1,4 +1,5 @@
-﻿using OtimizaSeller.API.Domain.Entities;
+﻿using Microsoft.EntityFrameworkCore;
+using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Infrastructure.Context;
 
 namespace OtimizaSeller.API.Infrastructure.Repositories
@@ -15,6 +16,15 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         public async Task AddAsync(HistoricoVenda historicoVenda)
         {
             await _repository.HistoricosVendas.AddAsync(historicoVenda);
+        }
+
+        public async Task<HistoricoVenda?> GetByIdAsync(int idVenda) 
+        {
+            HistoricoVenda? resultado = await (from historicoVenda in _repository.HistoricosVendas
+                             where historicoVenda.IdVenda == idVenda
+                             select historicoVenda).FirstOrDefaultAsync();
+
+            return resultado;
         }
     }
 }
