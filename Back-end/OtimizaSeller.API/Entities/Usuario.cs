@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations.Schema;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace OtimizaSeller.API.Entities
@@ -6,6 +7,7 @@ namespace OtimizaSeller.API.Entities
     [Table("t_usuarios")]
     public class Usuario
     {
+        [Key]
         [Column("id_usuario")]
         public int IdUsuario { get; set; }
 
