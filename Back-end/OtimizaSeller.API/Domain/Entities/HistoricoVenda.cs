@@ -2,10 +2,10 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace OtimizaSeller.API.Entities
+namespace OtimizaSeller.API.Domain.Entities
 {
     [Table("t_historico_vendas")]
-    public class HistoricoVendas
+    public class HistoricoVenda
     {
         [Key]
         [Column("id_venda")]

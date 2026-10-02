@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace OtimizaSeller.API.Entities
+namespace OtimizaSeller.API.Domain.Entities
 {
     [Table("t_estoque")]
     public class Estoque()

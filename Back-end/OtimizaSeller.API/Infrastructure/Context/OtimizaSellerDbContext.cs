@@ -1,0 +1,17 @@
+﻿using Microsoft.EntityFrameworkCore;
+using OtimizaSeller.API.Domain.Entities;
+
+namespace OtimizaSeller.API.Infrastructure.Context
+{
+    public class OtimizaSellerDbContext : DbContext
+    {
+        public OtimizaSellerDbContext(DbContextOptions<OtimizaSellerDbContext> options) : base(options)
+        { 
+        }
+
+        public DbSet<Estoque> Estoques { get; set; }
+        
+        public DbSet<HistoricoVenda> HistoricosVendas { get; set; }
+
+    }
+}

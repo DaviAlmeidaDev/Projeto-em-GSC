@@ -2,7 +2,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace OtimizaSeller.API.Entities
+namespace OtimizaSeller.API.Domain.Entities
 {
     [Table("t_usuarios")]
     public class Usuario
