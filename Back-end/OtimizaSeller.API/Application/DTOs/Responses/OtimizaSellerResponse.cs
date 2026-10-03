@@ -1,4 +1,4 @@
-﻿namespace OtimizaSeller.API.Application.DTOs
+﻿namespace OtimizaSeller.API.Application.DTOs.Responses
 {
     public class OtimizaSellerResponse<T>
     {
