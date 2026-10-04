@@ -29,7 +29,7 @@ namespace OtimizaSeller.API.Application.Services
             return;
         }
 
-        public async Task<OtimizaSellerRes<DetailsHistoricoVendaRes>> GetDetails(int idVenda)
+        public async Task<OtimizaSellerRes<DetailsHistoricoVendaRes>> GetDetailsAsync(int idVenda)
         {
             if (idVenda == null || idVenda < 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
@@ -37,6 +37,18 @@ namespace OtimizaSeller.API.Application.Services
             HistoricoVenda? historicoVenda = await _repository.GetByIdAsync(idVenda);
 
             return OtimizaSellerRes<DetailsHistoricoVendaRes>.Sucesso(historicoVenda!.ToResponse(), "Histórico de venda retornado com sucesso.");
+        }
+
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendaRes>>> ListAllAsync(int idCliente)
+        {
+            if (idCliente == null || idCliente < 0)
+                throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
+
+            List<HistoricoVenda> historicosVendas = await _repository.GetAllAsync(idCliente);
+
+            List<DetailsHistoricoVendaRes> detailsHistoricosVendasRes = historicosVendas.Select(h => h.ToResponse()).ToList();
+
+            return OtimizaSellerRes<List<DetailsHistoricoVendaRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas por cliente retornado com sucesso.");
         }
     }
 }
