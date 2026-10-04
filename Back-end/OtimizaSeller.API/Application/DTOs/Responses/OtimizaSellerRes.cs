@@ -1,12 +1,12 @@
-﻿namespace OtimizaSeller.API.Application.DTOs.Responses
+﻿namespace OtimizaSeller.API.Application.DTOs.Res
 {
-    public class OtimizaSellerResponse<T>
+    public class OtimizaSellerRes<T>
     {
         public T? Dados {  get; set; }
         public required string Menssagem { get; set; }
         public required bool Status { get; set; }
 
-        public static OtimizaSellerResponse<T> Sucesso(T dados, string menssagem)
+        public static OtimizaSellerRes<T> Sucesso(T dados, string menssagem)
             => new()
             {
                 Dados = dados,
@@ -14,7 +14,7 @@
                 Status = true
             };
 
-        public static OtimizaSellerResponse<T> Falha(string menssagem)
+        public static OtimizaSellerRes<T> Falha(string menssagem)
         => new()
         {
             Dados = default,

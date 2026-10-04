@@ -2,10 +2,10 @@
 {
     public class DetailsHistoricoVendaRes
     {
-        public int IdVenda { get; set; }
-        public int IdProduto { get; set; }
-        public DateTime DataVenda { get; set; }
-        public int QuantidadeVendida { get; set; }
-        public decimal CustoUnitario { get; set; }
+        public required int IdVenda { get; set; }
+        public required string NomeProduto { get; set; }
+        public required DateTime DataVenda { get; set; }
+        public required int QuantidadeVendida { get; set; }
+        public required decimal CustoUnitario { get; set; }
     }
 }
