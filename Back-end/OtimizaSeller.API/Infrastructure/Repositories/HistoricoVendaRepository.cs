@@ -26,8 +26,10 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         public async Task<HistoricoVenda?> GetByIdAsync(int idVenda) 
         {
             HistoricoVenda? resultado = await (from historicoVenda in _repository.HistoricosVendas
-                             where historicoVenda.IdVenda == idVenda
-                             select historicoVenda).FirstOrDefaultAsync();
+                                               .Include(v => v.Produto).AsNoTracking()
+                                               where historicoVenda.IdVenda == idVenda
+                                               select historicoVenda).
+                                               FirstOrDefaultAsync();
 
             return resultado;
         }
@@ -35,6 +37,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         public async Task<List<HistoricoVenda>> GetAllAsync(int idCliente) 
         {
             List<HistoricoVenda> resultados = await (from historicoVenda in _repository.HistoricosVendas
+                                                     .Include(v => v.Produto).AsNoTracking()
                                                      where historicoVenda.IdCliente == idCliente
                                                      select historicoVenda).ToListAsync();
 
@@ -59,6 +62,17 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
 
         //    XLWorkbook xls = new(stream);
         //    IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault(ws => ws.Name == "A definir");
+
+        //    return;
+        //}
+
+        //public async Task<OtimizaSellerResponse<HistoricoVenda>> GetDetails(int? idVenda) 
+        //{
+        //    if (idVenda == null || idVenda < 0)
+        //        throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
+
+        //    HistoricoVenda historicoVenda = _repository.GetByIdAsync(idVenda);
+
 
         //    return;
         //}
