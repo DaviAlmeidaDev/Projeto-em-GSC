@@ -40,9 +40,9 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return resultados;
         }
 
-        public async Task DeleteAsync(int idVenda) 
+        public async Task DeleteAsync(int idCliente) 
         {
-            await _repository.HistoricosVendas.Where(historicoVenda => historicoVenda.IdVenda == idVenda)
+            await _repository.HistoricosVendas.Where(historicoVenda => historicoVenda.IdCliente == idCliente)
                 .ExecuteDeleteAsync();
         }
     }

@@ -13,6 +13,7 @@ namespace OtimizaSeller.API.Application.Services
     {
         private readonly IHistoricoVendaRepository _repository;
 
+
         public async Task<OtimizaSellerRes<List<HistoricoVenda>>> RegisterAsync(RegisterHistoricoVendaReq HistoricoVenda)
         {
             if (HistoricoVenda == null)
@@ -49,6 +50,14 @@ namespace OtimizaSeller.API.Application.Services
             List<DetailsHistoricoVendaRes> detailsHistoricosVendasRes = historicosVendas.Select(h => h.ToResponse()).ToList();
 
             return OtimizaSellerRes<List<DetailsHistoricoVendaRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas por cliente retornado com sucesso.");
+        }
+
+        public async Task RemoveAsync(int idCliente) 
+        {
+            if (idCliente == null || idCliente < 0)
+                throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
+
+            await _repository.DeleteAsync(idCliente);
         }
     }
 }

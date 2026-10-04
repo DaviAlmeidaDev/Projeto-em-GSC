@@ -7,6 +7,6 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
         public Task AddAsync(HistoricoVenda historicoVenda);
         public Task<HistoricoVenda?> GetByIdAsync(int idVenda);
         public Task<List<HistoricoVenda>> GetAllAsync(int idCliente);
-        public Task DeleteAsync(int idVenda);
+        public Task DeleteAsync(int idCliente);
     }
 }
