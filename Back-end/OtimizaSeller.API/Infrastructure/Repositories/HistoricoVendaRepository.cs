@@ -1,5 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using ClosedXML.Excel;
+using Microsoft.EntityFrameworkCore;
+using OtimizaSeller.API.Application.DTOs.Requests;
+using OtimizaSeller.API.Application.DTOs.Responses;
 using OtimizaSeller.API.Domain.Entities;
+using OtimizaSeller.API.Domain.Exceptions;
 using OtimizaSeller.API.Infrastructure.Context;
 using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
 
@@ -42,5 +46,21 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _repository.HistoricosVendas.Where(historicoVenda => historicoVenda.IdVenda == idVenda)
                 .ExecuteDeleteAsync();
         }
+
+        //public async Task<OtimizaSellerResponse<List<HistoricoVenda>>> RegisterAsync(RegisterHistoricoVendaReq HistoricoVenda) 
+        //{
+        //    if (HistoricoVenda == null)
+        //        throw new ArgumentNullException(nameof(HistoricoVenda));
+
+        //    if (HistoricoVenda.IdUsuario <= 0)
+        //        throw new RequisicaoInvalidaException("ID de usuário(a) é obrigatório!");
+
+        //    using Stream stream = HistoricoVenda.Planilha.OpenReadStream();
+
+        //    XLWorkbook xls = new(stream);
+        //    IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault(ws => ws.Name == "A definir");
+
+        //    return;
+        //}
     }
 }
