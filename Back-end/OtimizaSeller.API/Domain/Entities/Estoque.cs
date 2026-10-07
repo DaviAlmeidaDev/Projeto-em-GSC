@@ -9,7 +9,7 @@ namespace OtimizaSeller.API.Domain.Entities
     {
         [Key]
         [Column("id_estoque")]
-        public int IdEstoque { get; set; }
+        public required Guid IdEstoque { get; set; }
         [Column("id_produto")]
         public int IdProduto { get; set; }
         [Column("qt_atual")]
