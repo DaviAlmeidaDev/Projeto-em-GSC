@@ -24,5 +24,7 @@ namespace OtimizaSeller.API.Domain.Entities
         public DateOnly DataCriacao { get; set; }
         [Column("dt_ult_alteracao")]
         public DateTime DataUltimaAlteracao { get; set; }
+
+        public Produto Produto { get; set; } = null!;
     }
 }

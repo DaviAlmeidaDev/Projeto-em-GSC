@@ -1,4 +1,3 @@
-﻿
 using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
 using OtimizaSeller.API.Application.Services.Interface;
 using OtimizaSeller.API.Application.DTOs.Responses;
