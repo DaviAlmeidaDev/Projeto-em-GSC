@@ -14,9 +14,9 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             _repository = repository;
         }
 
-        public async Task AddAsync(HistoricoVenda historicoVenda)
+        public async Task AddAsync(List<HistoricoVenda> historicoVendas)
         {
-            await _repository.HistoricosVendas.AddAsync(historicoVenda);
+            await _repository.HistoricosVendas.AddRangeAsync(historicoVendas);
         }
 
         public async Task<HistoricoVenda?> GetByIdAsync(int idVenda) 

@@ -15,7 +15,7 @@ namespace OtimizaSeller.API.Domain.Entities
         [Column("id_produto")]
         public int IdProduto { get; set; }
         [Column("dt_venda")]
-        public DateTime DataVenda { get; set; }
+        public DateOnly DataVenda { get; set; }
         [Column("qt_vendida")]
         public int QuantidadeVendida { get; set; }
         [Column("vl_custo_unitario")]
