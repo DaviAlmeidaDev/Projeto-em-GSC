@@ -61,7 +61,7 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsAsync(int idCliente)
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsByIdAsync(int idCliente)
         {
             if (idCliente == null || idCliente < 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");

@@ -21,5 +21,13 @@ namespace OtimizaSeller.API.Controllers
             
             return Ok(resultado);
         }
+
+        [HttpGet("GetDetailsById/{idCliente}")]
+        public async Task<ActionResult> GetDetailsById(int idCliente) 
+        {
+            OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.GetDetailsAsync(idCliente);
+
+            return Ok(resultado);
+        }
     }
 }
