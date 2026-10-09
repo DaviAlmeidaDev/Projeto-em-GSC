@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace OtimizaSeller.API.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/estoque")]
     [ApiController]
     public class EstoqueController : ControllerBase
     {
