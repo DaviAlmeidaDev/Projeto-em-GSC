@@ -2,6 +2,7 @@
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
+using OtimizaSeller.API.Application.Services.Interface;
 using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Domain.Exceptions;
 using OtimizaSeller.API.Extensions;
@@ -9,7 +10,7 @@ using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
 
 namespace OtimizaSeller.API.Application.Services
 {
-    public class HistoricoVendaService
+    public class HistoricoVendaService : IHistoricoVendaService
     {
         private readonly IHistoricoVendaRepository _repository;
 
