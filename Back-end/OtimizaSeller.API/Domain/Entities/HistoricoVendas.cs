@@ -4,8 +4,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OtimizaSeller.API.Domain.Entities
 {
-    [Table("t_historico_vendas")]
-    public class HistoricoVenda
+    [Table("t_historicos_vendas")]
+    public class HistoricoVendas
     {
         [Key]
         [Column("id_venda")]

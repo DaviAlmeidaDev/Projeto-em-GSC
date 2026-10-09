@@ -1,6 +1,6 @@
 ﻿namespace OtimizaSeller.API.Application.DTOs.Responses
 {
-    public class DetailsHistoricoVendaRes
+    public class DetailsHistoricoVendasRes
     {
         public required int IdVenda { get; set; }
         public required string NomeProduto { get; set; }

@@ -11,7 +11,7 @@ namespace OtimizaSeller.API.Infrastructure.Context
 
         public DbSet<Estoque> Estoques { get; set; }
         
-        public DbSet<HistoricoVenda> HistoricosVendas { get; set; }
+        public DbSet<HistoricoVendas> HistoricosVendas { get; set; }
 
     }
 }

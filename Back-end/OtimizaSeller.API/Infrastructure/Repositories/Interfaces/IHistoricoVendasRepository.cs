@@ -1,0 +1,12 @@
+﻿using OtimizaSeller.API.Domain.Entities;
+
+namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
+{
+    public interface IHistoricoVendasRepository
+    {
+        public Task AddAsync(List<HistoricoVendas> historicoVendas);
+        public Task<List<HistoricoVendas?>> GetByIdAsync(int idCliente); 
+            //public Task<List<HistoricoVendas>> GetAllAsync(int idCliente);
+        public Task DeleteAsync(int idCliente);
+    }
+}

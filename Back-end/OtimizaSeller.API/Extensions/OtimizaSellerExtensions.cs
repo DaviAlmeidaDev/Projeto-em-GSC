@@ -5,7 +5,7 @@ namespace OtimizaSeller.API.Extensions
 {
     public static class OtimizaSellerExtensions
     {
-        public static  DetailsHistoricoVendaRes ToResponse (this HistoricoVenda e)
+        public static  DetailsHistoricoVendasRes ToResponse (this HistoricoVendas e)
             => new()
             {
                 IdVenda = e.IdVenda,
