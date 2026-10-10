@@ -30,7 +30,7 @@ namespace OtimizaSeller.API
             builder.Services.AddScoped<IHistoricoVendasRepository, HistoricoVendasRepository>();
 
             // Add service scopeds 
-            builder.Services.AddScoped<IEstoqueService, IEstoqueService>();
+            //builder.Services.AddScoped<IEstoqueService, EstoqueService>();
             builder.Services.AddScoped<IHistoricoVendasService, HistoricoVendasService>();
 
             var app = builder.Build();

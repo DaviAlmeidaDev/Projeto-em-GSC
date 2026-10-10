@@ -30,7 +30,7 @@ namespace OtimizaSeller.API.Application.Services
             using Stream stream = historicoVenda.Planilha.OpenReadStream();
 
             XLWorkbook xls = new(stream);
-            IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault(ws => ws.Name == "Vendas");
+            IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault();//(ws => ws.Name == "Vendas");
             int totalLinhas = planilha.Rows().Count();
 
             if (totalLinhas <= 0)
@@ -41,11 +41,21 @@ namespace OtimizaSeller.API.Application.Services
 
             for (int i = 2; i <= totalLinhas; i++)
             {
+                DateOnly dataVenda;
+                if (DateTime.TryParse(planilha.Cell($"A{i}").Value.ToString(), out DateTime dataHora))
+                {
+                    dataVenda = DateOnly.FromDateTime(dataHora);
+                }
+                else 
+                {
+                    dataVenda = default;
+                }
+
                 HistoricoVendas historicoVendaLinha = new()
                 {
                     IdCliente = 1, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
                     IdProduto = 1, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
-                    DataVenda = DateOnly.Parse(planilha.Cell($"A{i}").Value.ToString()),
+                    DataVenda = dataVenda,
                     QuantidadeVendida = int.Parse(planilha.Cell($"C{i}").Value.ToString()),
                     CustoUnitario = decimal.Parse(planilha.Cell($"D{i}").Value.ToString()),
                     DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)

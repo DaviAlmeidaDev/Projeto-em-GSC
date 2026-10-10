@@ -16,7 +16,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.HistoricosVendas.AddRangeAsync(historicoVendas);
         }
 
-        public async Task<List<HistoricoVendas?> GetByIdAsync(int idCliente) 
+        public async Task<List<HistoricoVendas?>> GetByIdAsync(int idCliente) 
         {
             List<HistoricoVendas?> resultado = await (from historicosVenda in _dbContext.HistoricosVendas
                                                       .Include(produtos => produtos.Produto.NomeProduto)
