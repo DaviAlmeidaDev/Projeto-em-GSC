@@ -2,7 +2,7 @@
 {
     public class RegisterHistoricoVendasReq
     {
-        public required IFormFile Planilha { get; set; }
+        public required IFormFile Arquivo { get; set; }
         public required int IdUsuario { get; set; }
     }
 }

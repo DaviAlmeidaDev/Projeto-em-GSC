@@ -7,6 +7,7 @@ using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Domain.Exceptions;
 using OtimizaSeller.API.Extensions;
 using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
+using System.Xml;
 
 namespace OtimizaSeller.API.Application.Services
 {
@@ -27,15 +28,6 @@ namespace OtimizaSeller.API.Application.Services
             if (newHistoricoVenda.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário(a) é obrigatório!");
 
-            using Stream stream = newHistoricoVenda.Planilha.OpenReadStream();
-
-            XLWorkbook xls = new(stream);
-            IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault();//(ws => ws.Name == "Vendas");
-            int totalLinhas = planilha.Rows().Count();
-
-            if (totalLinhas <= 0)
-                throw new RequisicaoInvalidaException("Preencher a planilha de vendas é obrigatório!");
-
             HistoricoVendaLote historicoVendasLote = new() 
             {
                 IdCliente = 1,
@@ -44,35 +36,10 @@ namespace OtimizaSeller.API.Application.Services
 
             await _repository.AddBatchAsync(historicoVendasLote);
 
-            List<HistoricoVendas> historicoVendas = new();
-            
-            for (int i = 2; i <= totalLinhas; i++)
-            {
-                DateOnly dataVenda;
-                if (DateTime.TryParse(planilha.Cell($"A{i}").Value.ToString(), out DateTime dataHora))
-                {
-                    dataVenda = DateOnly.FromDateTime(dataHora);
-                }
-                else 
-                {
-                    dataVenda = default;
-                }
+            List<HistoricoVendas> planilha = ReadPlanilha(newHistoricoVenda.Arquivo, historicoVendasLote.IdVendaLote);
+            await _repository.AddAsync(planilha);
 
-                HistoricoVendas historicoVendaLinha = new()
-                {
-                    IdVendaLote = historicoVendasLote.IdVendaLote, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
-                    IdProduto = 1, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
-                    DataVenda = dataVenda,
-                    QuantidadeVendida = int.Parse(planilha.Cell($"C{i}").Value.ToString()),
-                    CustoUnitario = decimal.Parse(planilha.Cell($"D{i}").Value.ToString()),
-                };
-
-                historicoVendas.Add(historicoVendaLinha);
-            }
-
-            await _repository.AddAsync(historicoVendas);
             List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetByIdAsync(historicoVendasLote.IdCliente, historicoVendasLote.IdVendaLote);
-
             List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = detailsHistoricoVendas.Select(h => h!.ToResponse()).ToList();
 
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
@@ -96,6 +63,47 @@ namespace OtimizaSeller.API.Application.Services
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
 
             await _repository.DeleteAsync(idCliente);
+        }
+
+        public List<HistoricoVendas> ReadPlanilha(IFormFile arquivo, int idVendaLote) 
+        {
+            using Stream stream = arquivo.OpenReadStream();
+
+            XLWorkbook xls = new(stream);
+            IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault();
+            int? totalLinhas = planilha?.Rows().Count();
+
+            if (totalLinhas == null)
+                throw new RequisicaoInvalidaException("É necessário preencher a planilha de histórico de vendas antes de realizar a importação.");
+
+            List<HistoricoVendas> historicoVendas = new();
+
+            for (int i = 2; i <= totalLinhas; i++) 
+            {
+                DateOnly dataVenda;
+
+                if (DateTime.TryParse(planilha!.Cell($"A{i}").Value.ToString(), out DateTime dataHora))
+                {
+                    dataVenda = DateOnly.FromDateTime(dataHora);
+                }
+                else 
+                {
+                    dataVenda = default;
+                }
+
+                HistoricoVendas historicoVendasLinha = new()
+                {
+                    IdVendaLote = idVendaLote,
+                    IdProduto = 1,
+                    DataVenda = dataVenda,
+                    QuantidadeVendida = int.Parse(planilha.Cell($"C{i}").Value.ToString()),
+                    CustoUnitario = decimal.Parse(planilha.Cell($"D{i}").Value.ToString())
+                };
+
+                historicoVendas.Add(historicoVendasLinha);                
+            }
+
+            return historicoVendas;
         }
     }
 }
