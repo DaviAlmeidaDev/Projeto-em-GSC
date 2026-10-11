@@ -12,7 +12,7 @@ namespace OtimizaSeller.API.Application.Services.Interface
 {
     public interface IEstoqueService
     {
-        public Task<OtimizaSellerResponse<string>> EstoqueAtualizarAsync(EstoqueAtualizarRequest request);
-        public Task<OtimizaSellerResponse<Guid>> EstoqueExcluirAsync(Guid IdEstoque);
+        //public Task<OtimizaSellerResponse<string>> EstoqueAtualizarAsync(EstoqueAtualizarRequest request);
+        //public Task<OtimizaSellerResponse<Guid>> EstoqueExcluirAsync(Guid IdEstoque);
     }
 }

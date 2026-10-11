@@ -4,14 +4,14 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OtimizaSeller.API.Domain.Entities
 {
-    [Table("t_historicos_vendas")]
+    [Table("t_historico_vendas")]
     public class HistoricoVendas
     {
         [Key]
         [Column("id_venda")]
         public int IdVenda { get; set; }
-        [Column("id_cliente")]
-        public int IdCliente { get; set; }
+        [Column("id_venda_lote")]
+        public int IdVendaLote { get; set; }
         [Column("id_produto")]
         public int IdProduto { get; set; }
         [Column("dt_venda")]
@@ -20,11 +20,11 @@ namespace OtimizaSeller.API.Domain.Entities
         public int QuantidadeVendida { get; set; }
         [Column("vl_custo_unitario")]
         public decimal CustoUnitario { get; set; }
-        [Column("dt_criacao")]
-        public DateOnly DataCriacao { get; set; }
-        [Column("dt_ult_alteracao")]
-        public DateTime DataUltimaAlteracao { get; set; }
 
+        [ForeignKey(nameof(IdVendaLote))]
+        public HistoricoVendaLote HistoricoVendaLote { get; set; } = null!;
+
+        [ForeignKey(nameof(IdProduto))]
         public Produto Produto { get; set; } = null!;
     }
 }

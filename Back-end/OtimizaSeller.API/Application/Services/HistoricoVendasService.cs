@@ -19,15 +19,15 @@ namespace OtimizaSeller.API.Application.Services
             _repository = repository;
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq historicoVenda)
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq newHistoricoVenda)
         {
-            if (historicoVenda == null)
+            if (newHistoricoVenda == null)
                 throw new ArgumentNullException(nameof(Domain.Entities.HistoricoVendas));
 
-            if (historicoVenda.IdUsuario <= 0)
+            if (newHistoricoVenda.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário(a) é obrigatório!");
 
-            using Stream stream = historicoVenda.Planilha.OpenReadStream();
+            using Stream stream = newHistoricoVenda.Planilha.OpenReadStream();
 
             XLWorkbook xls = new(stream);
             IXLWorksheet? planilha = xls.Worksheets.FirstOrDefault();//(ws => ws.Name == "Vendas");
@@ -36,9 +36,16 @@ namespace OtimizaSeller.API.Application.Services
             if (totalLinhas <= 0)
                 throw new RequisicaoInvalidaException("Preencher a planilha de vendas é obrigatório!");
 
-            List<HistoricoVendas> HistoricoVendas = new() { };
-            
+            HistoricoVendaLote historicoVendasLote = new() 
+            {
+                IdCliente = 1,
+                DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
+            };
 
+            await _repository.AddBatchAsync(historicoVendasLote);
+
+            List<HistoricoVendas> historicoVendas = new();
+            
             for (int i = 2; i <= totalLinhas; i++)
             {
                 DateOnly dataVenda;
@@ -53,20 +60,20 @@ namespace OtimizaSeller.API.Application.Services
 
                 HistoricoVendas historicoVendaLinha = new()
                 {
-                    IdCliente = 1, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
+                    IdVendaLote = historicoVendasLote.IdVendaLote, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
                     IdProduto = 1, //IdProduto fixado temporáriamente equanto o seu respctivo módulo não é desenvolvido.
                     DataVenda = dataVenda,
                     QuantidadeVendida = int.Parse(planilha.Cell($"C{i}").Value.ToString()),
                     CustoUnitario = decimal.Parse(planilha.Cell($"D{i}").Value.ToString()),
-                    DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
                 };
 
-                HistoricoVendas.Add(historicoVendaLinha);
+                historicoVendas.Add(historicoVendaLinha);
             }
 
-            await _repository.AddAsync(HistoricoVendas);
+            await _repository.AddAsync(historicoVendas);
+            List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetByIdAsync(historicoVendasLote.IdCliente, historicoVendasLote.IdVendaLote);
 
-            List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = HistoricoVendas.Select(h => h.ToResponse()).ToList();
+            List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = detailsHistoricoVendas.Select(h => h!.ToResponse()).ToList();
 
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
         }
@@ -76,7 +83,7 @@ namespace OtimizaSeller.API.Application.Services
             if (idCliente == null || idCliente < 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
 
-            List<HistoricoVendas?> historicosVendas = await _repository.GetByIdAsync(idCliente);
+            List<HistoricoVendas?> historicosVendas = await _repository.GetByIdAsync(idCliente, 1);
 
             List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = historicosVendas.Select(h => h.ToResponse()).ToList();
 

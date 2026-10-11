@@ -1,4 +1,10 @@
 --APAGA AS TABELAS FILHAS (Dependem de outras)
+IF EXISTS (SELECT 1 FROM sys.tables WHERE name = 't_historico_vendas_lote' AND schema_id = SCHEMA_ID('dbo'))
+BEGIN
+    DROP TABLE dbo.t_historico_vendas_lote;
+    PRINT 'Tabela "t_historico_vendas_lote" removida.';
+END
+
 IF EXISTS (SELECT 1 FROM sys.tables WHERE name = 't_historico_vendas' AND schema_id = SCHEMA_ID('dbo'))
 BEGIN
     DROP TABLE dbo.t_historico_vendas;

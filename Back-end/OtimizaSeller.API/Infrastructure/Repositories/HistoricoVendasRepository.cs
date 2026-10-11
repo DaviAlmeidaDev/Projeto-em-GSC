@@ -11,19 +11,28 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
 
         public HistoricoVendasRepository(OtimizaSellerDbContext repository) => _dbContext = repository;
 
+        public async Task AddBatchAsync(HistoricoVendaLote historicoVendasLote)
+        {
+            await _dbContext.HistoricosVendasLotes.AddAsync(historicoVendasLote);
+            await _dbContext.SaveChangesAsync();
+        }
+
         public async Task AddAsync(List<HistoricoVendas> historicoVendas)
         {
             await _dbContext.HistoricosVendas.AddRangeAsync(historicoVendas);
+            await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<List<HistoricoVendas?>> GetByIdAsync(int idCliente) 
+        public async Task<List<HistoricoVendas?>> GetByIdAsync(int idCliente, int idVendaLote)
         {
             List<HistoricoVendas?> resultado = await (from historicosVenda in _dbContext.HistoricosVendas
-                                                      .Include(produtos => produtos.Produto.NomeProduto)
+                                                      .Include(h => h.Produto)
+                                                      .Include(h => h.HistoricoVendaLote)
                                                       .AsNoTracking()
-                                                      where historicosVenda.IdCliente == idCliente
+                                                      where historicosVenda.HistoricoVendaLote.IdCliente == idCliente
+                                                      && historicosVenda.HistoricoVendaLote.IdVendaLote == idVendaLote
                                                       select historicosVenda).ToListAsync();
-            
+
             return resultado;
         }
 
@@ -39,8 +48,8 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
 
         public async Task DeleteAsync(int idCliente) 
         {
-            await _dbContext.HistoricosVendas.Where(historicoVenda => historicoVenda.IdCliente == idCliente)
-                .ExecuteDeleteAsync();
+            //await _dbContext.HistoricosVendas.Where(historicoVenda => historicoVenda.IdCliente == idCliente)
+            //    .ExecuteDeleteAsync();
         }
     }
 }
