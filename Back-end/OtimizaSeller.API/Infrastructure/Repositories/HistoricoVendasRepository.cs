@@ -11,7 +11,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
 
         public HistoricoVendasRepository(OtimizaSellerDbContext repository) => _dbContext = repository;
 
-        public async Task AddBatchAsync(HistoricoVendaLote historicoVendasLote)
+        public async Task AddBatchAsync(HistoricoVendasLote historicoVendasLote)
         {
             await _dbContext.HistoricosVendasLotes.AddAsync(historicoVendasLote);
             await _dbContext.SaveChangesAsync();

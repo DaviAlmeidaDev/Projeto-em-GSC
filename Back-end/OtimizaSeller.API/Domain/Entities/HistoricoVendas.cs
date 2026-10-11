@@ -22,7 +22,7 @@ namespace OtimizaSeller.API.Domain.Entities
         public decimal CustoUnitario { get; set; }
 
         [ForeignKey(nameof(IdVendaLote))]
-        public HistoricoVendaLote HistoricoVendaLote { get; set; } = null!;
+        public HistoricoVendasLote HistoricoVendaLote { get; set; } = null!;
 
         [ForeignKey(nameof(IdProduto))]
         public Produto Produto { get; set; } = null!;

@@ -28,7 +28,7 @@ namespace OtimizaSeller.API.Application.Services
             if (newHistoricoVenda.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário(a) é obrigatório!");
 
-            HistoricoVendaLote historicoVendasLote = new() 
+            HistoricoVendasLote historicoVendasLote = new() 
             {
                 IdCliente = 1,
                 DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
