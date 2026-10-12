@@ -60,12 +60,15 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas retornado com sucesso.");
         }
 
-        public async Task RemoveAsync(int idCliente) 
+        public async Task RemoveAsync(GetDetailsHistoricoVendasReq removeHistoricoVendas) 
         {
-            if (idCliente == null || idCliente < 0)
+            if (removeHistoricoVendas.IdVendaLote <= 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
 
-            await _repository.DeleteAsync(idCliente);
+            await _repository.DeleteAsync(removeHistoricoVendas.IdCliente, removeHistoricoVendas.IdVendaLote);
+
+            //if (historicosVendas == null)
+            //    throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
         }
 
         public List<HistoricoVendas> ReadPlanilha(IFormFile arquivo, int idVendaLote) 

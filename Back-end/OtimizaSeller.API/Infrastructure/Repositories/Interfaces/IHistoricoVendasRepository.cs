@@ -7,7 +7,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
         public Task AddBatchAsync(HistoricoVendasLote historicoVendasLote);
         public Task AddAsync(List<HistoricoVendas> historicoVendas);
         public Task<List<HistoricoVendas?>> GetByIdsAsync(int idCliente, int idVendaLote);
-            //public Task<List<HistoricoVendas>> GetAllAsync(int idCliente);
-        public Task DeleteAsync(int idCliente);
+        //public Task<List<HistoricoVendas>> GetAllAsync(int idCliente);
+        public Task DeleteAsync(int idCliente, int idVendaLote);
     }
 }

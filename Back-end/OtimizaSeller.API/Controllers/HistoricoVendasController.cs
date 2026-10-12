@@ -35,10 +35,10 @@ namespace OtimizaSeller.API.Controllers
         como o método Register, o método foi desenvolvido de forma miníma,
         visto que para estar completo depende da conclusão de outros módulos.
         */
-        [HttpDelete("remove/{idCliente}")] 
-        public async Task Remove(int idCliente) 
+        [HttpDelete("remove")] 
+        public async Task Remove(GetDetailsHistoricoVendasReq request) 
         {
-            await _service.RemoveAsync(idCliente);
+            await _service.RemoveAsync(request);
         }
     }
 }
