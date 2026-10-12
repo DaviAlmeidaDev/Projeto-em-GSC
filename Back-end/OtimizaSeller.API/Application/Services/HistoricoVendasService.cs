@@ -20,12 +20,12 @@ namespace OtimizaSeller.API.Application.Services
             _repository = repository;
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq newHistoricoVenda)
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq newHistoricoVendas)
         {
-            if (newHistoricoVenda == null)
+            if (newHistoricoVendas == null)
                 throw new ArgumentNullException(nameof(Domain.Entities.HistoricoVendas));
 
-            if (newHistoricoVenda.IdUsuario <= 0)
+            if (newHistoricoVendas.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário(a) é obrigatório!");
 
             HistoricoVendasLote historicoVendasLote = new() 
@@ -36,25 +36,28 @@ namespace OtimizaSeller.API.Application.Services
 
             await _repository.AddBatchAsync(historicoVendasLote);
 
-            List<HistoricoVendas> planilha = ReadPlanilha(newHistoricoVenda.Arquivo, historicoVendasLote.IdVendaLote);
+            List<HistoricoVendas> planilha = ReadPlanilha(newHistoricoVendas.Arquivo, historicoVendasLote.IdVendaLote);
             await _repository.AddAsync(planilha);
 
-            List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetByIdAsync(historicoVendasLote.IdCliente, historicoVendasLote.IdVendaLote);
+            List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetByIdsAsync(historicoVendasLote.IdCliente, historicoVendasLote.IdVendaLote);
             List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = detailsHistoricoVendas.Select(h => h!.ToResponse()).ToList();
 
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsByIdAsync(int idCliente)
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsByIdAsync(GetDetailsHistoricoVendasReq getHistoricoVendas)
         {
-            if (idCliente == null || idCliente < 0)
+            if (getHistoricoVendas.IdVendaLote <= 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
 
-            List<HistoricoVendas?> historicosVendas = await _repository.GetByIdAsync(idCliente, 1);
+            List<HistoricoVendas?> historicosVendas = await _repository.GetByIdsAsync(getHistoricoVendas.IdCliente, getHistoricoVendas.IdVendaLote);
 
-            List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = historicosVendas.Select(h => h.ToResponse()).ToList();
+            if (historicosVendas == null)
+                throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
 
-            return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas por cliente retornado com sucesso.");
+            List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = historicosVendas.Select(h => h!.ToResponse()).ToList();
+
+            return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas retornado com sucesso.");
         }
 
         public async Task RemoveAsync(int idCliente) 

@@ -23,7 +23,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<List<HistoricoVendas?>> GetByIdAsync(int idCliente, int idVendaLote)
+        public async Task<List<HistoricoVendas?>> GetByIdsAsync(int idCliente, int idVendaLote)
         {
             List<HistoricoVendas?> resultado = await (from historicosVenda in _dbContext.HistoricosVendas
                                                       .Include(h => h.Produto)

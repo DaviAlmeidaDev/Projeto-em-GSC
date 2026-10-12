@@ -14,18 +14,18 @@ namespace OtimizaSeller.API.Controllers
 
         public HistoricoVendasController(IHistoricoVendasService service) => _service = service;
 
-        [HttpPost("Register")]
-        public async Task<ActionResult> Register(RegisterHistoricoVendasReq historicoVenda) 
+        [HttpPost("register")]
+        public async Task<ActionResult> Register(RegisterHistoricoVendasReq request) 
         {
-            OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.RegisterAsync(historicoVenda);
+            OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.RegisterAsync(request);
             
             return Ok(resultado);
         }
 
-        [HttpGet("GetDetailsById/{idCliente}")]
-        public async Task<ActionResult> GetDetailsById(int idCliente) 
+        [HttpGet("getdetailsbyids")]
+        public async Task<ActionResult> GetDetailsByIds(GetDetailsHistoricoVendasReq request) 
         {
-            OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.GetDetailsByIdAsync(idCliente);
+            OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.GetDetailsByIdAsync(request);
 
             return Ok(resultado);
         }
@@ -35,7 +35,7 @@ namespace OtimizaSeller.API.Controllers
         como o método Register, o método foi desenvolvido de forma miníma,
         visto que para estar completo depende da conclusão de outros módulos.
         */
-        [HttpDelete("Remove/{idCliente}")] 
+        [HttpDelete("remove/{idCliente}")] 
         public async Task Remove(int idCliente) 
         {
             await _service.RemoveAsync(idCliente);

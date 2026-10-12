@@ -6,8 +6,8 @@ namespace OtimizaSeller.API.Application.Services.Interface
 {
     public interface IHistoricoVendasService
     {
-        public Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq historicoVenda);
-        public Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsByIdAsync(int idCliente);
+        public Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq newHistoricoVendas);
+        public Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsByIdAsync(GetDetailsHistoricoVendasReq getHistoricoVendas);
         public Task RemoveAsync(int idCliente);
     }
 }
