@@ -1,0 +1,14 @@
+<form>
+    @for(campoInput of camposInputs(); track campoInput) {
+    <div class="campo-input-caixa">
+        <label>{{campoInput.nomeCampo}}</label>
+        <input [type]="campoInput.typeCampo" [placeholder]="campoInput.placeholderCampo">
+    </div>
+    }
+    <div class="botao-caixa">
+        <button>
+            Registrar
+        </button>
+    </div>
+
+</form>
