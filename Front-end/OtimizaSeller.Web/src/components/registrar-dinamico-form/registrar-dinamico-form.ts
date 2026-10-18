@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, computed, input, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -7,4 +7,12 @@ import { Component } from '@angular/core';
   templateUrl: './registrar-dinamico-form.html',
 })
 export class RegistrarDinamicoForm {
+  inputs = input<number>(1)
+  // inputs = computed(() => Array.from({ length: this.quantidade() }))
+  
+  // labels = signal(<string[]>['Padrão'])
+    // quantidade = input<number>(0);
+  labels = input<string[]>([]);
 }
+
+
