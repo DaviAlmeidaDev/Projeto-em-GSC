@@ -14,12 +14,12 @@ import { GetHistoricoVendasReq } from '../../models/requests/get-historico-venda
 })
 
 export class ImportarVendasService {
-    private apiUrl = `${environment.ApiUrl}/historicovendas/`
+    private apiUrl = `${environment.ApiUrl}historicovendas/`
 
     constructor(private http: HttpClient) { }
 
-    register(registerHistoricoVendasReq: RegisterHistoricoVendasReq): Observable<OtimizaSellerRes<DetailsHistoricoVendasRes[]>> {
-        return this.http.post<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}register`, registerHistoricoVendasReq)
+    register(formData: FormData): Observable<OtimizaSellerRes<DetailsHistoricoVendasRes[]>> {
+        return this.http.post<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}register`, formData)
     }
 
     getdetailsbyids(getHistoricoVendasReq: GetHistoricoVendasReq): Observable<OtimizaSellerRes<DetailsHistoricoVendasRes[]>> {
