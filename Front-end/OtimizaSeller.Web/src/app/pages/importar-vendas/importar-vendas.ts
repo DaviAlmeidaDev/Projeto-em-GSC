@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { LucideCloudUpload } from '@lucide/angular';
 
 import { ImportarVendasService } from '../../services/importar-vendas/importar-vendas.service'
 import { RegisterHistoricoVendasReq } from '../../models/requests/register-historico-vendas-req';
@@ -6,7 +7,7 @@ import { CampoInput } from '../../components/registrar-dinamico-form/models/camp
 
 
 @Component({
-  imports: [],
+  imports: [LucideCloudUpload],
   selector: 'app-importar-vendas',
   styleUrl: './importar-vendas.css',
   templateUrl: './importar-vendas.html',
