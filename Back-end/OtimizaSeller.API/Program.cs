@@ -33,6 +33,13 @@ namespace OtimizaSeller.API
             //builder.Services.AddScoped<IEstoqueService, EstoqueService>();
             builder.Services.AddScoped<IHistoricoVendasService, HistoricoVendasService>();
 
+            builder.Services.AddCors(options => options.AddPolicy("OtimizaSeller", policy =>
+            {
+                policy.WithOrigins("http://localhost:4200")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+            }));
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -42,6 +49,8 @@ namespace OtimizaSeller.API
             }
 
             app.UseMiddleware<OtimizaSellerMIddleware>();
+
+            app.UseCors("OtimizaSeller");
 
             app.UseHttpsRedirection();
 
