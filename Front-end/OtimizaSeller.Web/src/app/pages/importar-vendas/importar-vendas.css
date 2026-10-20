@@ -1,6 +1,6 @@
 .importar-planilha-caixa {
-    min-height: 15rem;
-    width: 100%;
+    /* min-height: 15rem; */
+    /* width: 100%; */
 
     display: flex;
     justify-content: center;
@@ -8,6 +8,14 @@
     flex-direction: column;
 
     background-color: aqua;
+
+    p{
+        text-align: center;
+    }
+
+    label{
+        background-color: brown;
+    }
 
     input {
         display: none;
