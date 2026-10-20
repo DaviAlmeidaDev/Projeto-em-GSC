@@ -1,15 +1,17 @@
-﻿using OtimizaSeller.API.Domain.Entities;
-using OtimizaSeller.API.Application.DTOs.Requests;
+﻿using OtimizaSeller.API.Application.DTOs.Requests;
+using OtimizaSeller.API.Application.DTOs.Res;
+using OtimizaSeller.API.Application.DTOs.Responses;
+using OtimizaSeller.API.Domain.Entities;
 
 namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
 {
     public interface IEstoqueRepository
     {
-        public Task AddAsync(Estoque estoque);
-        public Task<Estoque?> GetByIdAsync(Guid idEstoque);
-        public Task<List<Estoque>> GetAllAsync(int IdProduto);
-        public Task UpdateAsync(EstoqueAtualizarRequest Estoque);
-        public Task<int> DeleteAsync(Guid idEstoque);
+        public Task<Estoque?> GetByIdAsync(int id);
+        public Task<List<Estoque>> GetAllAsync();
+        public Task<Estoque> AddAsync(Estoque estoque);
+        public Task UpdateAsync(Estoque estoque);
+        public Task DeleteAsync(Estoque estoque);
 
     }
 }
