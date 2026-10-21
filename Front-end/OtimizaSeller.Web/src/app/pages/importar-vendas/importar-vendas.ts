@@ -5,9 +5,10 @@ import { ImportarVendasService } from '../../services/importar-vendas/importar-v
 import { RegisterHistoricoVendasReq } from '../../models/requests/register-historico-vendas-req';
 import { CampoInput } from '../../components/registrar-dinamico-form/models/campo-input';
 
+import { CardMedio } from './components/card-medio/card-medio';
 
 @Component({
-  imports: [LucideCloudUpload],
+  imports: [LucideCloudUpload, CardMedio],
   selector: 'app-importar-vendas',
   styleUrl: './importar-vendas.css',
   templateUrl: './importar-vendas.html',

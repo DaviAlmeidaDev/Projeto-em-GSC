@@ -1,12 +1,15 @@
-<div>
+<div class="titulo">
     <h1>Importar Vendas</h1>
-
-    <div class="importar-planilha-caixa">
-        <svg lucideCloudUpload></svg>
-        <p>Arraste e solte seu arquivo aqui<br>ou<br></p>
-        <label for="arquivo">Selecionar planilha</label>
-        <input type="file" id="arquivo" (change)="register($event)" accept=".xlsx,.xls,.csv">
-        <span class="formatos">Formatos aceitos: XLSX, XLS e CSV</span>
-    </div>
-
+    <p>Envie sua planilha com os registros diários de vendas.</p>
 </div>
+<div class="caixa">
+    <svg lucideCloudUpload></svg>
+    <p>Arraste e solte seu arquivo aqui<br>ou<br></p>
+    
+    <label for="arquivo">Selecionar planilha</label>
+    <input type="file" id="arquivo" (change)="register($event)" accept=".xlsx,.xls,.csv">
+    <span class="formatos">Formatos aceitos: XLSX, XLS e CSV</span>
+</div>
+
+<app-card-medio>
+</app-card-medio>

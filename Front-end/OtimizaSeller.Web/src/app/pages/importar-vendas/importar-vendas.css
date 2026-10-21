@@ -1,6 +1,22 @@
-.importar-planilha-caixa {
-    /* min-height: 15rem; */
-    /* width: 100%; */
+.titulo {
+    h1 {
+        font-size: 5vh;
+
+        margin: 0;
+        line-height: 8vh;
+    }
+
+    p {
+        font-size: 2vh;
+        /* margin: 0; */
+
+        margin-bottom: 8vh;
+        line-height: 0vh;
+    }
+}
+
+.caixa {
+    height: 32vh;
 
     display: flex;
     justify-content: center;
@@ -9,11 +25,11 @@
 
     background-color: aqua;
 
-    p{
+    p {
         text-align: center;
     }
 
-    label{
+    label {
         background-color: brown;
     }
 
