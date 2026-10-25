@@ -20,8 +20,6 @@ namespace OtimizaSeller.API.Domain.Entities
         public int QuantidadeMinima { get; set; }
         [Column("qt_maxima")]
         public int QuantidadeMaxima { get; set; }
-        [Column("vl_custo_unitario")]
-        public decimal CustoUnitario { get; set; }
         [Column("dt_ult_atualizacao")]
         public DateTime DataUltimaAtualizacao { get; set; }
 

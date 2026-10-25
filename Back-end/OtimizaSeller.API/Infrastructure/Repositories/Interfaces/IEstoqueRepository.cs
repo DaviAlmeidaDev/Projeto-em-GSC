@@ -8,9 +8,11 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
     public interface IEstoqueRepository
     {
         public Task AddBatchAsync(Estoque estoque);
-        public Task AddAsync(EstoqueProdutos estoqueProduto);
-        public Task<Estoque?> GetBatchByIdAsync(int idCliente);
-        public Task<List<EstoqueProdutos>> GetByIdAsync(int idEstoque);
+        public Task AddEstoqueAsync(EstoqueProdutos estoqueProduto);
+        public Task AddProdutoAsync(Produto produto);
+        public Task<Estoque?> GetByClienteIdAsync(int idCliente);
+        public Task<List<EstoqueProdutos>> GetByEstoqueIdAsync(int idEstoque);
+        public Task<EstoqueProdutos?> GetByProdutoIdAsync(int idEstoque, int idProduto);
         public Task UpdateAsync(EstoqueProdutos estoqueProduto);
         public Task DeleteAsync(int idEstoque, int idClientes);
     }

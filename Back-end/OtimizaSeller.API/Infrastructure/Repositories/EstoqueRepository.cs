@@ -15,19 +15,26 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         {
             _dbContext = dbContext;
         }
+
         public async Task AddBatchAsync(Estoque estoque)
         {
             await _dbContext.Estoques.AddAsync(estoque);
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task AddAsync(EstoqueProdutos estoqueProduto)
+        public async Task AddEstoqueAsync(EstoqueProdutos estoqueProduto)
         {
             await _dbContext.EstoquesProdutos.AddAsync(estoqueProduto);
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<Estoque?> GetBatchByIdAsync(int idCliente)
+        public async Task AddProdutoAsync(Produto produto)
+        {
+            await _dbContext.Produtos.AddAsync(produto);
+            await _dbContext.SaveChangesAsync();
+        }
+
+        public async Task<Estoque?> GetByClienteIdAsync(int idCliente)
         {
             Estoque? estoque = await (from Estoque in _dbContext.Estoques
                                       where Estoque.IdCliente == idCliente
@@ -35,7 +42,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return estoque;
         }
 
-        public async Task<List<EstoqueProdutos>> GetByIdAsync(int idEstoque)
+        public async Task<List<EstoqueProdutos>> GetByEstoqueIdAsync(int idEstoque)
         {
             List<EstoqueProdutos> estoqueProdutos = await (from estoqueProduto in _dbContext.EstoquesProdutos
                                                             .Include(e => e.Produto)
@@ -46,6 +53,18 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return estoqueProdutos;
         }
 
+        public async Task<EstoqueProdutos?> GetByProdutoIdAsync(int idEstoque, int idProduto)
+        {
+            EstoqueProdutos? estoqueProduto = await (from produto in _dbContext.EstoquesProdutos
+                                                        .Include(e => e.Produto)
+                                                        .AsNoTracking()
+                                                     where produto.IdEstoque == idEstoque
+                                                     && produto.IdProduto == idProduto
+                                                     select produto).FirstOrDefaultAsync();
+
+            return estoqueProduto;
+        }
+
         public async Task UpdateAsync(EstoqueProdutos estoqueProduto)
         {
             await _dbContext.EstoquesProdutos.Where(e => e.IdEstoque == estoqueProduto.IdEstoque)
@@ -53,7 +72,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
                 .SetProperty(u => u.QuantidadeAtual, estoqueProduto.QuantidadeAtual)
                 .SetProperty(u => u.QuantidadeMinima, estoqueProduto.QuantidadeMinima)
                 .SetProperty(u => u.QuantidadeMaxima, estoqueProduto.QuantidadeMaxima)
-                .SetProperty(u => u.CustoUnitario, estoqueProduto.CustoUnitario)
+                //.SetProperty(u => u.CustoUnitario, estoqueProduto.CustoUnitario)
                 .SetProperty(u => u.DataUltimaAtualizacao, estoqueProduto.DataUltimaAtualizacao));
         }
 

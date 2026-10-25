@@ -17,15 +17,15 @@ namespace OtimizaSeller.API.Controllers
         [HttpPost("register")]
         public async Task<ActionResult> Register(RegisterProdutoReq request)
         {
-            OtimizaSellerRes<List<DetailsEstoqueRes>> resultado = await _service.RegisterProdutoAsync(request);
+            OtimizaSellerRes<List<ListEstoqueRes>> resultado = await _service.RegisterProdutoAsync(request);
 
             return Ok(resultado);
         }
 
-        [HttpGet("listbyclienteid/{idCliente}")]
-        public async Task<ActionResult> ListByClienteId(int idCliente)
+        [HttpGet("listestoque/{idUsuario}")]
+        public async Task<ActionResult> ListEstoqueAsync(int idUsuario)
         {
-            OtimizaSellerRes<List<DetailsEstoqueRes>> resultado = await _service.ListByClienteIdAsync(idCliente);
+            OtimizaSellerRes<List<ListEstoqueRes>> resultado = await _service.ListEstoqueAsync(idUsuario);
 
             return Ok(resultado);
         }
