@@ -64,17 +64,26 @@ namespace OtimizaSeller.API.Application.Services
 
             await _repository.AddAsync(novoEstoqueProduto);
 
-            List<EstoqueProdutos?> estoqueProdutos = await _repository.GetByIdAsync(novoEstoqueProduto.IdEstoque);
+            List<EstoqueProdutos>? estoqueProdutos = await _repository.GetByIdAsync(novoEstoqueProduto.IdEstoque);
             List<DetailsEstoqueRes> detailsEstoqueRes = estoqueProdutos.Select(h => h!.ToResponse()).ToList();
-            return OtimizaSellerRes<List<DetailsEstoqueRes>>.Sucesso(detailsEstoqueRes, "Produtos do estoque registrado com sucesso.");
+            return OtimizaSellerRes<List<DetailsEstoqueRes>>.Sucesso(detailsEstoqueRes, "Produto registrado com sucesso.");
         }
 
 
-        //public async Task<OtimizaSellerRes<List<EstoqueProdutos>>> GetAllAsync()
-        //{
-        //    var estoqueProdutos = await _repository.GetAllAsync();
-        //    return OtimizaSellerRes<List<EstoqueProdutos>>.Sucesso(estoqueProdutos, "Sucesso");
-        //}
+        public async Task<OtimizaSellerRes<List<DetailsEstoqueRes>>> ListByClienteIdAsync(int idUsuario)
+        {
+            if (idUsuario <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+
+            Estoque? estoque = await _repository.GetBatchByIdAsync(1);
+
+            if (estoque == null)
+                throw new RequisicaoInvalidaException("Não há produtos registrados em estoque!");
+
+            List<EstoqueProdutos> estoqueProdutos = await _repository.GetByIdAsync(estoque.IdEstoque);
+            List<DetailsEstoqueRes> detailsEstoqueRes = estoqueProdutos.Select(h => h.ToResponse()).ToList();
+            return OtimizaSellerRes<List<DetailsEstoqueRes>>.Sucesso(detailsEstoqueRes, "Estoque retornado com sucesso.");
+        }
 
         //public async Task RemoveAsync(GetDetailsEstoqueProdutosReq removeEstoqueProduto)
         //{

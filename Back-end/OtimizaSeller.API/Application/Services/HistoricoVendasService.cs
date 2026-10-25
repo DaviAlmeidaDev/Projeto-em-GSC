@@ -26,7 +26,7 @@ namespace OtimizaSeller.API.Application.Services
                 throw new ArgumentNullException(nameof(Domain.Entities.HistoricoVendas));
 
             if (newHistoricoVendas.IdUsuario <= 0)
-                throw new RequisicaoInvalidaException("ID de usuário(a) é obrigatório!");
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
 
             HistoricoVendasLote historicoVendasLote = new() 
             {

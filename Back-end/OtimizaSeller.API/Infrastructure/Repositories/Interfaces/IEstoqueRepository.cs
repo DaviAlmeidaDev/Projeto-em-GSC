@@ -10,7 +10,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
         public Task AddBatchAsync(Estoque estoque);
         public Task AddAsync(EstoqueProdutos estoqueProduto);
         public Task<Estoque?> GetBatchByIdAsync(int idCliente);
-        public Task<List<EstoqueProdutos?>> GetByIdAsync(int idEstoque);
+        public Task<List<EstoqueProdutos>> GetByIdAsync(int idEstoque);
         public Task UpdateAsync(EstoqueProdutos estoqueProduto);
         public Task DeleteAsync(int idEstoque, int idClientes);
     }

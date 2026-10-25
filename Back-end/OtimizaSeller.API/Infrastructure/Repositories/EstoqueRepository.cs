@@ -35,9 +35,9 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return estoque;
         }
 
-        public async Task<List<EstoqueProdutos?>> GetByIdAsync(int idEstoque)
+        public async Task<List<EstoqueProdutos>> GetByIdAsync(int idEstoque)
         {
-            List<EstoqueProdutos?> estoqueProdutos = await (from estoqueProduto in _dbContext.EstoquesProdutos
+            List<EstoqueProdutos> estoqueProdutos = await (from estoqueProduto in _dbContext.EstoquesProdutos
                                                             .Include(e => e.Produto)
                                                             .AsNoTracking()
                                                             where estoqueProduto.IdEstoque == idEstoque
