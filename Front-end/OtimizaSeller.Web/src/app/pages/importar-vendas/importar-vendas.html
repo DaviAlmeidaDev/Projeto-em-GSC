@@ -1,7 +1,6 @@
-<div class="titulo">
-    <h1>Importar Vendas</h1>
-    <p>Envie sua planilha com os registros diários de vendas.</p>
-</div>
+<app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
+</app-titulo-dinamico>
+
 <div class="importar-caixa">
     <svg lucideCloudUpload></svg>
     <p>Arraste e solte seu arquivo aqui<br>ou<br></p>
@@ -15,6 +14,4 @@
 <app-card-medio>
     <app-listar-dinamico [colunas]="colunas()" [lista]="lista()">
     </app-listar-dinamico>
-
-    
 </app-card-medio>

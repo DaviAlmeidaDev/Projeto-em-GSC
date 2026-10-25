@@ -4,13 +4,13 @@ import { LucideCloudUpload } from '@lucide/angular';
 import { ImportarVendasService } from '../../services/importar-vendas/importar-vendas.service'
 import { DetailsHistoricoVendasLoteRes } from '../../models/responses/details-historico-vendas-lote-res';
 
+import { TituloDinamico } from '../../components/titulo-dinamico/titulo-dinamico';
 import { CardMedio } from './components/card-medio/card-medio';
 import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico';
-import { RegistrarDinamicoForm } from '../../components/registrar-dinamico-form/registrar-dinamico-form';
 
 
 @Component({
-  imports: [LucideCloudUpload, CardMedio, ListarDinamico],
+  imports: [LucideCloudUpload, CardMedio, ListarDinamico, TituloDinamico],
   selector: 'app-importar-vendas',
   styleUrl: './importar-vendas.css',
   templateUrl: './importar-vendas.html',
@@ -18,6 +18,9 @@ import { RegistrarDinamicoForm } from '../../components/registrar-dinamico-form/
 export class ImportarVendas implements OnInit {
   colunas = signal<string[]>(['Número de Importação', 'Data de Importação'])
   lista = signal<DetailsHistoricoVendasLoteRes[]>([])
+
+  titulo = signal<string>('Importar Vendas')
+  descricao = signal<string>('Envie sua planilha com os registros diários de vendas.')
 
   constructor(private service: ImportarVendasService) { }
 
