@@ -5,6 +5,20 @@ namespace OtimizaSeller.API.Extensions
 {
     public static class OtimizaSellerExtensions
     {
+        //Estoque
+        public static DetailsEstoqueRes ToResponse(this EstoqueProdutos e)
+           => new()
+           {
+               IdEstoque = e.IdEstoque,
+               NomeProduto = e.Produto.NomeProduto,
+               QuantidadeAtual = e.QuantidadeAtual,
+               QuantidadeMinima = e.QuantidadeMinima,
+               QuantidadeMaxima = e.QuantidadeMaxima,
+               CustoUnitario = e.CustoUnitario
+           };
+
+
+        //HistoricoVendas
         public static DetailsHistoricoVendasRes ToResponse(this HistoricoVendas e)
             => new()
             {
@@ -21,5 +35,7 @@ namespace OtimizaSeller.API.Extensions
                 IdVendaLote = e.IdVendaLote,
                 DataCriacao = e.DataCriacao
             };
+
+
     }
 }

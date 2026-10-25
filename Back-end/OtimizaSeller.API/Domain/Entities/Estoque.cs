@@ -10,7 +10,10 @@ namespace OtimizaSeller.API.Domain.Entities
         [Column("id_estoque")]
         public int IdEstoque { get; set; }
         [Column("id_cliente")]
-        public int IdCliente { get; set; }
+        public required int IdCliente { get; set; }
+        [Column("dt_criacao")]
+        public required DateOnly DataCriacao { get; set; }
+
 
         [ForeignKey(nameof(IdCliente))]
         public Cliente Cliente { get; set; } = null!;

@@ -32,6 +32,7 @@ namespace OtimizaSeller.API
             // Add service scopeds 
             //builder.Services.AddScoped<IEstoqueService, EstoqueService>();
             builder.Services.AddScoped<IHistoricoVendasService, HistoricoVendasService>();
+            builder.Services.AddScoped<IEstoqueService, EstoqueService>();
 
             builder.Services.AddCors(options => options.AddPolicy("OtimizaSeller", policy =>
             {
