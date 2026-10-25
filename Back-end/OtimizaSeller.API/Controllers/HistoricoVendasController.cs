@@ -30,6 +30,14 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
+        [HttpGet("getallbatchsdetailsbyid")]
+        public async Task<ActionResult> GetAllBatchsDetailsById(int idCliente)
+        {
+            OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>> resultado = await _service.GetAllBatchsDetailsByIdAsync(idCliente);
+
+            return Ok(resultado);
+        }
+
         /*
         Este método será melhorado ao decorrer do projeto. Pois, assim
         como o método Register, o método foi desenvolvido de forma miníma,

@@ -8,6 +8,7 @@ import { OtimizaSellerRes } from '../../models/responses/otimiza-seller-res';
 import { DetailsHistoricoVendasRes } from '../../models/responses/details-historico-vendas-res';
 import { RegisterHistoricoVendasReq } from '../../models/requests/register-historico-vendas-req';
 import { GetHistoricoVendasReq } from '../../models/requests/get-historico-vendas-req';
+import { DetailsHistoricoVendasLoteRes } from '../../models/responses/details-historico-vendas-lote-res';
 
 @Injectable({
     providedIn: 'root'
@@ -28,6 +29,13 @@ export class ImportarVendasService {
             .set('idVendaLote', getHistoricoVendasReq.idVendaLote)
 
         return this.http.get<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}getdetailsbyids`, { params })
+    }
+
+    getallbatchsdetailsbyid(idCliente: number): Observable<OtimizaSellerRes<DetailsHistoricoVendasLoteRes[]>> {
+        const params = new HttpParams()
+            .set('idCliente', idCliente)
+
+        return this.http.get<OtimizaSellerRes<DetailsHistoricoVendasLoteRes[]>>(`${this.apiUrl}getallbatchsdetailsbyid`, {params })
     }
 
     remove(getHistoricoVendasReq: GetHistoricoVendasReq): void {

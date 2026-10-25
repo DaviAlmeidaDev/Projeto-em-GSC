@@ -1,5 +1,5 @@
-.card-medio-caixa{
-    p{
+.card-medio-caixa {
+    p {
         margin: 0;
         line-height: 5vh;
     }
@@ -8,4 +8,8 @@
 
     height: 50vh;
     width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

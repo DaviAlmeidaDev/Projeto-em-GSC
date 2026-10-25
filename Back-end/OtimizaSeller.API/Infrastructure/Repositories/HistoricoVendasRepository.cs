@@ -24,6 +24,15 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
+        public async Task<List<HistoricoVendasLote?>> GetAllBatchsByIdAsync(int idCliente)
+        {
+            List<HistoricoVendasLote?> resultado = await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
+                                                          where historicoVendasLote.IdCliente == idCliente
+                                                          select historicoVendasLote).ToListAsync();
+
+            return resultado;
+        }
+
         public async Task<List<HistoricoVendas?>> GetByIdsAsync(int idCliente, int idVendaLote)
         {
             List<HistoricoVendas?> resultado = await (from historicoVendas in _dbContext.HistoricosVendas

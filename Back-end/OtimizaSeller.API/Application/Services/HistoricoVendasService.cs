@@ -60,6 +60,21 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas retornado com sucesso.");
         }
 
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>>> GetAllBatchsDetailsByIdAsync(int idCliente)
+        {
+            if (idCliente <= 0)
+                throw new RequisicaoInvalidaException("ID de cliente é obrigatório!");
+
+            List<HistoricoVendasLote?> historicosVendasLotes = await _repository.GetAllBatchsByIdAsync(idCliente);
+
+            if (historicosVendasLotes == null)
+                throw new NaoEncontradoException("Ainda não foi realizado nehuma importação!");
+
+            List<DetailsHistoricoVendasLoteRes> detailsHistoricosVendasLotesRes = historicosVendasLotes.Select(h => h!.ToResponse()).ToList();
+
+            return OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>>.Sucesso(detailsHistoricosVendasLotesRes, "Importações de historico de vendas retornado com sucesso.");
+        }
+
         public async Task RemoveAsync(GetDetailsHistoricoVendasReq removeHistoricoVendas) 
         {
             if (removeHistoricoVendas.IdVendaLote <= 0)

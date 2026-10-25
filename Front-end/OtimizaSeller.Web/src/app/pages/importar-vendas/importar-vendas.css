@@ -1,3 +1,11 @@
+/* .caixa{
+    width: 100%;
+
+    position: absolute;
+    
+    background-color: blue;
+} */
+
 .titulo {
     h1 {
         font-size: 5vh;
@@ -15,7 +23,7 @@
     }
 }
 
-.caixa {
+.importar-caixa {
     height: 32vh;
 
     display: flex;

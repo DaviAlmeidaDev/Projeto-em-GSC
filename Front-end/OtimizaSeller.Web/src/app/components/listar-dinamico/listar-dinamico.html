@@ -1,0 +1,26 @@
+<div class="caixa">
+    <table>
+        <thead>
+            <tr>
+                @for(coluna of colunas(); track coluna)
+                {
+                <th>{{coluna}}</th>
+                }
+
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (linha of lista(); track $index) {
+            <tr>
+                @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
+                <td>{{ coluna.value }}</td>
+                }
+                <td>
+                    <button>Remover</button>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,21 +1,37 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { LucideCloudUpload } from '@lucide/angular';
 
 import { ImportarVendasService } from '../../services/importar-vendas/importar-vendas.service'
-import { RegisterHistoricoVendasReq } from '../../models/requests/register-historico-vendas-req';
-import { CampoInput } from '../../components/registrar-dinamico-form/models/campo-input';
+import { DetailsHistoricoVendasLoteRes } from '../../models/responses/details-historico-vendas-lote-res';
 
 import { CardMedio } from './components/card-medio/card-medio';
+import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico';
+import { RegistrarDinamicoForm } from '../../components/registrar-dinamico-form/registrar-dinamico-form';
+
 
 @Component({
-  imports: [LucideCloudUpload, CardMedio],
+  imports: [LucideCloudUpload, CardMedio, ListarDinamico],
   selector: 'app-importar-vendas',
   styleUrl: './importar-vendas.css',
   templateUrl: './importar-vendas.html',
 })
-export class ImportarVendas {
+export class ImportarVendas implements OnInit {
+  colunas = signal<string[]>(['Número de Importação', 'Data de Importação'])
+  lista = signal<DetailsHistoricoVendasLoteRes[]>([])
 
   constructor(private service: ImportarVendasService) { }
+
+  ngOnInit(): void {
+    this.service.getallbatchsdetailsbyid(1).subscribe(response => {
+      const dados = response.dados
+      const mensagem = response.menssagem
+      const status = response.status
+
+      this.lista.set(dados)
+
+      console.log(dados)
+    })
+  }
 
   register(event: Event): void {
     const target = event.target as HTMLInputElement
@@ -43,5 +59,4 @@ export class ImportarVendas {
       }
     })
   }
-
 }

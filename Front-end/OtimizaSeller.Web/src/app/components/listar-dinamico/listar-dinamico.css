@@ -1,0 +1,9 @@
+.caixa{
+    height: 40vh;
+    width: 200vh;
+
+    background-color: rgb(166, 255, 0);
+
+    display: flex;
+    justify-content: center;
+}
