@@ -13,6 +13,7 @@ END
 
 IF EXISTS (SELECT 1 FROM sys.tables WHERE name = 't_estoque' AND schema_id = SCHEMA_ID('dbo'))
 BEGIN
+    DROP TABLE dbo.t_estoque_produtos;
     DROP TABLE dbo.t_estoque;
     PRINT 'Tabela "t_estoque" removida.';
 END

@@ -17,17 +17,42 @@ namespace OtimizaSeller.API.Controllers
         [HttpPost("register")]
         public async Task<ActionResult> Register(RegisterProdutoReq request)
         {
-            OtimizaSellerRes<List<ListEstoqueRes>> resultado = await _service.RegisterProdutoAsync(request);
+            OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.RegisterProdutoAsync(request);
 
             return Ok(resultado);
         }
 
-        [HttpGet("listestoque/{idUsuario}")]
-        public async Task<ActionResult> ListEstoqueAsync(int idUsuario)
+        //[HttpGet("getprodutodetailsbyids")]
+        //public async Task<ActionResult> GetByProdutoIdAsync(GetDetailsProdutoReq request)
+        //{
+        //    OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.GetProdutoDetailsByIdsAsync(request);
+
+        //    return Ok(resultado);
+        //}
+
+        [HttpGet("list/{idUsuario}")]
+        public async Task<ActionResult> List(int idUsuario)
         {
-            OtimizaSellerRes<List<ListEstoqueRes>> resultado = await _service.ListEstoqueAsync(idUsuario);
+            OtimizaSellerRes<List<DetailsProdutoRes>> resultado = await _service.ListEstoqueAsync(idUsuario);
 
             return Ok(resultado);
         }
+
+        [HttpPut("update")]
+        public async Task<ActionResult> Update(UpdateDetailsProdutoReq request)
+        {
+            OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.UpdateProdutoDetailsAsync(request);
+
+            return Ok(resultado);
+        }
+
+        [HttpDelete("remove/{idProduto}")]
+        public async Task<ActionResult> Remove(int idProduto)
+        {
+            OtimizaSellerRes<int> resultado = await _service.RemoveProdutoAsync(idProduto);
+
+            return Ok(resultado);
+        }
+
     }
 }

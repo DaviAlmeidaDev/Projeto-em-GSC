@@ -1,6 +1,4 @@
-﻿using OtimizaSeller.API.Domain.Entities;
-
-namespace OtimizaSeller.API.Application.DTOs.Requests
+﻿namespace OtimizaSeller.API.Application.DTOs.Requests
 {
     public class RegisterProdutoReq
     {

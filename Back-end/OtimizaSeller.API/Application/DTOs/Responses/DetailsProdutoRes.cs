@@ -8,7 +8,7 @@ namespace OtimizaSeller.API.Application.DTOs.Responses
         public required int IdProduto { get; set; }
         public required string NomeProduto { get; set; }
         public required string? DescricaoProduto { get; set; }
-        public required decimal Custo { get; set; }
+        public required decimal CustoUnitario { get; set; }
         public required int QuantidadeAtual { get; set; }
         public required int QuantidadeMinima { get; set; }
         public required int QuantidadeMaxima { get; set; }

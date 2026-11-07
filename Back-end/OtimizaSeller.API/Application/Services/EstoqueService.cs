@@ -1,4 +1,5 @@
-﻿using OtimizaSeller.API.Application.DTOs.Requests;
+﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
 using OtimizaSeller.API.Application.Services.Interface;
@@ -19,147 +20,218 @@ namespace OtimizaSeller.API.Application.Services
             _repository = repository;
         }
             
-        public async Task<OtimizaSellerRes<List<ListEstoqueRes>>> RegisterProdutoAsync(RegisterProdutoReq dto)
+        //public async Task<OtimizaSellerRes<Estoque>> RegisterAsync(int idCliente) 
+        //{
+        //    if(idCliente <= 0)
+        //        throw new RequisicaoInvalidaException("ID do cliente está inválido!");
+
+        //    bool isNull = await _repository.GetByIdClienteAsync(idCliente) == null? true: false;
+
+        //    if (!isNull)
+        //        throw new RequisicaoInvalidaException("Desculpe! Este cliente já possui um estoque.");
+
+        //    Estoque newEstoque = new()
+        //    {
+        //        IdCliente = idCliente,
+        //        DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
+        //    };
+
+        //    await _repository.AddAsync(newEstoque);
+            
+        //    return OtimizaSellerRes<>.Sucesso(, "Estoque registrado com sucesso.");
+        //}
+ 
+        public async Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto) 
         {
             if (dto == null)
-                throw new ArgumentNullException(nameof(Domain.Entities.EstoqueProdutos));
-            
-            if (dto.QuantidadeAtual < 0 || dto.QuantidadeMinima < 0 || dto.QuantidadeMaxima < 0)
-                throw new RequisicaoInvalidaException("As quantidades não podem ser negativas.");
+                throw new ArgumentNullException(nameof(dto));
+
+            if (dto.IdUsuario <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+
+            if(dto.NomeProduto == null)
+                throw new RequisicaoInvalidaException("O nome de produto é obrigatório!");
+
+            if (string.IsNullOrWhiteSpace(dto.NomeProduto))
+                throw new RequisicaoInvalidaException("É necessário preencher o nome produto!");
+
+            string nomeProduto = dto.NomeProduto.Replace(@"[^a-zA-Z]", "").Trim().ToLower();
+
+            bool isNull = await _repository.GetByNomeAsync(nomeProduto) == null ? true : false;
+
+            if (!isNull)
+                throw new RequisicaoInvalidaException("Desculpe! este produto já foi registrado ao estoque.");
+
+            if (dto.QuantidadeAtual <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a quantidade atual!");
+
+            if (dto.QuantidadeAtual > dto.QuantidadeMaxima)
+                throw new RequisicaoInvalidaException("Quantidade atual não pode ser maior que a capacidade máxima!");
+
+            if (dto.QuantidadeAtual < dto.QuantidadeMinima)
+                throw new RequisicaoInvalidaException("A quantidade atual não pode ser menor que a capacidade mínima!");
+
+            if (dto.QuantidadeMinima <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a capacidade mínina!");
+
+            if (dto.QuantidadeMinima > dto.QuantidadeAtual)
+                throw new RequisicaoInvalidaException("A capacidade mínima não pode ser maior que a quantidade atual!");
 
             if (dto.QuantidadeMinima > dto.QuantidadeMaxima)
-                throw new RequisicaoInvalidaException("A quantidade mínima não pode ser maior que a máxima.");
-            
-            if (dto.QuantidadeAtual > dto.QuantidadeMaxima)
-                throw new RequisicaoInvalidaException("A quantidade atual não pode ultrapassar a máxima.");
+                throw new RequisicaoInvalidaException("A capacidade mínima não pode ser maior que a capacidade máxima!");
 
-            if (dto.CustoUnitario < 0)
-                       throw new RequisicaoInvalidaException("O custo unitário não pode ser negativo.");
+            if (dto.QuantidadeMaxima <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a capacidade máxima!");
 
-            Estoque? estoque = await _repository.GetByClienteIdAsync(1);
+            if (dto.QuantidadeMaxima < dto.QuantidadeAtual)
+                throw new RequisicaoInvalidaException("A capacidade máxima não pode ser menor que a quantidade atual!");
 
-            if (estoque == null)
+            if (dto.QuantidadeMaxima < dto.QuantidadeMinima)
+                throw new RequisicaoInvalidaException("A capacidade máxima não pode ser menor que a capacidade mínima!");
+
+            if (dto.QuantidadeAtual == dto.QuantidadeMinima && dto.QuantidadeMinima == dto.QuantidadeMaxima)
+                throw new RequisicaoInvalidaException("A quantidade atual, capacidade mínima e máxima não podem ser iguais!");
+
+            if (dto.CustoUnitario <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a capacidade máxima!");
+
+            Produto produto = new()
             {
-                Estoque novoEstoque = new Estoque
-                {
-                    IdCliente = 1,
-                    DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
-                };
-
-                await _repository.AddBatchAsync(novoEstoque);
-
-                estoque = novoEstoque;
-            }
-
-            Produto novoProduto = new()
-            {
-                IdEstoque = estoque.IdEstoque,
-                NomeProduto = dto.NomeProduto,
-                DescricaoProduto = dto.DescricaoProduto,
+                IdEstoque = 1,
+                NomeProduto = nomeProduto,
+                DescricaoProduto = dto.DescricaoProduto?.Trim().ToLower(),
                 CustoUnitario = dto.CustoUnitario,
+                QuantidadeAtual = dto.QuantidadeAtual,
+                QuantidadeMinima = dto.QuantidadeMinima,
+                QuantidadeMaxima = dto.QuantidadeMaxima,
                 Ativo = true,
                 DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
             };
 
-            await _repository.AddProdutoAsync(novoProduto);
+            await _repository.AddProtudoAsync(produto);
 
-            EstoqueProdutos novoEstoqueProduto = new ()
-            {
-                IdEstoque = estoque.IdEstoque,
-                IdProduto = novoProduto.IdProduto,
-                QuantidadeAtual = dto.QuantidadeAtual,
-                QuantidadeMinima = dto.QuantidadeMinima,
-                QuantidadeMaxima = dto.QuantidadeMaxima,
-                DataUltimaAtualizacao = DateTime.UtcNow
-            };
-
-            await _repository.AddEstoqueAsync(novoEstoqueProduto);
-
-            List<EstoqueProdutos>? estoqueProdutos = await _repository.GetByEstoqueIdAsync(novoEstoqueProduto.IdEstoque);
-            List<ListEstoqueRes> detailsEstoqueRes = estoqueProdutos.Select(h => h!.ToResponse()).ToList();
-            return OtimizaSellerRes<List<ListEstoqueRes>>.Sucesso(detailsEstoqueRes, "Produto registrado com sucesso.");
+            return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToResponse(), "Produto registrado com sucesso.");
         }
 
-        public async Task<OtimizaSellerRes<DetailsProdutoRes>> GetByProdutoIdAsync(GetDetailsProdutoReq dto)
-        {
-            if (dto == null)
-                throw new ArgumentException(nameof(dto));
+        //public async Task<OtimizaSellerRes<DetailsProdutoRes>> GetProdutoDetailsByIdsAsync(GetDetailsProdutoReq dto)
+        //{
+        //    if (dto == null)
+        //        throw new ArgumentNullException(nameof(dto));
 
-            if (dto.IdEstoque <= 0)
-                throw new RequisicaoInvalidaException("ID do estoque está inválido!");
+        //    if (dto.idUsuario <= 0)
+        //        throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+        //    //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
 
-            if (dto.IdProduto <= 0)
-                throw new RequisicaoInvalidaException("ID do produto está inválido!");
+        //    if (dto.IdProduto <= 0)
+        //        throw new RequisiscaoInvalidaException("ID do produto está inválido!");
 
-            EstoqueProdutos? produto = await _repository.GetByProdutoIdAsync(dto.IdEstoque, dto.IdProduto);
-            
-            if (produto == null)
-                throw new NaoEncontradoException("Não foi possível encontrar o produto pelo ID inserido!");
+        //    Produto produto = await _repository.GetProdutosByIdAsync(dto.IdProduto);
 
-                return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToProdutoResponse(), "Produto retornado com sucesso.");
-        }
+        //}
 
-        public async Task<OtimizaSellerRes<List<ListEstoqueRes>>> ListEstoqueAsync(int idUsuario)
+        public async Task<OtimizaSellerRes<List<DetailsProdutoRes>>> ListEstoqueAsync(int idUsuario)
         {
             if (idUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+            //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
 
-            Estoque? estoque = await _repository.GetByClienteIdAsync(1);
+            List<Produto> produtos = await _repository.GetProdutosByIdAsync(idUsuario);
+            List<DetailsProdutoRes> estoque = produtos.Select(p => p.ToResponse()).ToList();
 
-            if (estoque == null)
-                throw new RequisicaoInvalidaException("Não há produtos registrados em estoque!");
-
-            List<EstoqueProdutos> estoqueProdutos = await _repository.GetByEstoqueIdAsync(estoque.IdEstoque);
-            List<ListEstoqueRes> detailsEstoqueRes = estoqueProdutos.Select(h => h.ToResponse()).ToList();
-            return OtimizaSellerRes<List<ListEstoqueRes>>.Sucesso(detailsEstoqueRes, "Estoque retornado com sucesso.");
+            return OtimizaSellerRes<List<DetailsProdutoRes>>.Sucesso(estoque, "Estoque retornado com sucesso.");
         }
 
-        //public async Task RemoveAsync(GetDetailsEstoqueProdutosReq removeEstoqueProduto)
-        //{
-        //    if (removeEstoqueProduto.IdEstoqueProdutos <= 0)
-        //        throw new RequisicaoInvalidaException("ID Estoque - Produto é obrigatório!");
+        public async Task<OtimizaSellerRes<DetailsProdutoRes>> UpdateProdutoDetailsAsync(UpdateDetailsProdutoReq dto)
+        {
+            if (dto == null)
+                throw new ArgumentNullException(nameof(dto));
 
-        //    await _repository.DeleteAsync(removeEstoqueProduto.IdEstoque, removeEstoqueProduto.IdCliente);
-        //}
-        //public async Task<OtimizaSellerRes<EstoqueProdutos>> GetDetailsByIdAsync(DetailsEstoqueProdutosRes EstoqueProduto)
-        //{
-        //    if (EstoqueProduto.IdEstoqueProdutos <= 0)
-        //        throw new ArgumentNullException(nameof(Domain.Entities.EstoqueProdutos));
+            if (dto.IdProduto <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
 
-        //    var estoqueProduto = await _repository.GetByIdAsync(EstoqueProduto.IdProduto);
+            bool isNull = await _repository.GetProdutoByIdAsync(dto.IdProduto) == null ? true : false;
 
-        //    if (estoqueProduto == null)
-        //    {
-        //        throw new RequisicaoInvalidaException(
-        //            "Relacionamento entre estoque e produto não encontrado.");
-        //    }
+            if (isNull)
+                throw new NaoEncontradoException("Não foi possível encontrar um produto para este ID!");
 
-        //    return OtimizaSellerRes<EstoqueProdutos>.Sucesso(estoqueProduto, "Processamento Concluído com sucesso!");
+            if (dto.NomeProduto == null)
+                throw new RequisicaoInvalidaException("O nome de produto é obrigatório!");
 
-        //public async Task<OtimizaSellerRes<EstoqueProdutos>> UpdateAsync(EstoqueProdutos estoqueProduto)
-        //{
-        //    if (estoqueProduto.IdEstoqueProdutos <= 0)
-        //        throw new RequisicaoInvalidaException("ID Estoque - Produto inválido!");
+            if (string.IsNullOrWhiteSpace(dto.NomeProduto))
+                throw new RequisicaoInvalidaException("É necessário preencher o nome produto!");
 
-        //    var estoque = await _repository.GetByIdAsync(estoqueProduto.IdEstoqueProdutos);
+            string nomeProduto = dto.NomeProduto.Replace(@"[^a-zA-Z]", "").Trim().ToLower();
 
-        //    if (estoque == null)
-        //    {
-        //        throw new RequisicaoInvalidaException("Estoque inexistente!");
-        //    }
+            Produto? produtoByNome = await _repository.GetByNomeAsync(nomeProduto);
 
-        //    estoque.IdProduto = estoqueProduto.IdProduto;
-        //    estoque.IdEstoque = estoqueProduto.IdEstoque;
-        //    estoque.QuantidadeAtual = estoqueProduto.QuantidadeAtual;
-        //    estoque.QuantidadeMinima = estoqueProduto.QuantidadeMinima;
-        //    estoque.QuantidadeMaxima = estoqueProduto.QuantidadeMaxima;
-        //    estoque.CustoUnitario = estoqueProduto.CustoUnitario;
-        //    estoque.DataUltimaAtualizacao = DateTime.Now;
+            if (produtoByNome != null)
+                if (produtoByNome.IdProduto != dto.IdProduto)
+                    throw new RequisicaoInvalidaException("Desculpe! este produto já foi registrado ao estoque.");
+            
+            if (dto.QuantidadeAtual <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a quantidade atual!");
 
-        //    await _repository.UpdateAsync(estoque);
+            if (dto.QuantidadeAtual > dto.QuantidadeMaxima)
+                throw new RequisicaoInvalidaException("Quantidade atual não pode ser maior que a capacidade máxima!");
 
-        //    return OtimizaSellerRes<EstoqueProdutos>.Sucesso(estoque, "Estoque atualizado com sucesso.");
-        //}
+            if (dto.QuantidadeAtual < dto.QuantidadeMinima)
+                throw new RequisicaoInvalidaException("A quantidade atual não pode ser menor que a capacidade mínima!");
+
+            if (dto.QuantidadeMinima <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a capacidade mínina!");
+
+            if (dto.QuantidadeMinima > dto.QuantidadeAtual)
+                throw new RequisicaoInvalidaException("A capacidade mínima não pode ser maior que a quantidade atual!");
+
+            if (dto.QuantidadeMinima > dto.QuantidadeMaxima)
+                throw new RequisicaoInvalidaException("A capacidade mínima não pode ser maior que a capacidade máxima!");
+
+            if (dto.QuantidadeMaxima <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a capacidade máxima!");
+
+            if (dto.QuantidadeMaxima < dto.QuantidadeAtual)
+                throw new RequisicaoInvalidaException("A capacidade máxima não pode ser menor que a quantidade atual!");
+
+            if (dto.QuantidadeMaxima < dto.QuantidadeMinima)
+                throw new RequisicaoInvalidaException("A capacidade máxima não pode ser menor que a capacidade mínima!");
+
+            if (dto.QuantidadeAtual == dto.QuantidadeMinima && dto.QuantidadeMinima == dto.QuantidadeMaxima)
+                throw new RequisicaoInvalidaException("A quantidade atual, capacidade mínima e máxima não podem ser iguais!");
+
+            if (dto.CustoUnitario <= 0)
+                throw new RequisicaoInvalidaException("É necessário preencher a capacidade máxima!");
+
+            Produto produto = new()
+            {
+                IdEstoque = 1,
+                NomeProduto = nomeProduto,
+                DescricaoProduto = dto.DescricaoProduto?.Trim().ToLower(),
+                CustoUnitario = dto.CustoUnitario,
+                QuantidadeAtual = dto.QuantidadeAtual,
+                QuantidadeMinima = dto.QuantidadeMinima,
+                QuantidadeMaxima = dto.QuantidadeMaxima,
+                Ativo = dto.Ativo,
+                DataUltimaAlteracao = DateTime.UtcNow
+            };
+
+            return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToResponse(), "Produto atualizado com sucesso.");
+        }
+
+        public async Task<OtimizaSellerRes<int>> RemoveProdutoAsync(int idProduto)
+        {
+            if (idProduto <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+            //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
+
+            bool isNull = await _repository.GetProdutoByIdAsync(idProduto) == null ? true : false;
+
+            if (isNull)
+                throw new NaoEncontradoException("Produto não encontrado para o ID informado!");
+
+            await _repository.DeleteProdutoAsync(idProduto);
+
+            return OtimizaSellerRes<int>.Sucesso(idProduto, "Produto removido com sucesso.");
+        }
     }
 }
 

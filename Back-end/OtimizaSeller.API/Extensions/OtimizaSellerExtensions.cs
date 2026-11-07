@@ -6,26 +6,26 @@ namespace OtimizaSeller.API.Extensions
     public static class OtimizaSellerExtensions
     {
         //Estoque
-        public static ListEstoqueRes ToResponse(this EstoqueProdutos e)
-           => new()
-           {
-               IdEstoque = e.IdEstoque,
-               NomeProduto = e.Produto.NomeProduto,
-               QuantidadeAtual = e.QuantidadeAtual,
-               QuantidadeMaxima = e.QuantidadeMaxima
-           };
+        //public static ListEstoqueRes ToResponse(this EstoqueProdutos e)
+        //   => new()
+        //   {
+        //       IdEstoque = e.IdEstoque,
+        //       NomeProduto = e.Produto.NomeProduto,
+        //       QuantidadeAtual = e.QuantidadeAtual,
+        //       QuantidadeMaxima = e.QuantidadeMaxima
+        //   };
 
-        public static DetailsProdutoRes ToProdutoResponse(this EstoqueProdutos e)
+        public static DetailsProdutoRes ToResponse(this Produto e)
            => new()
            {
                IdProduto = e.IdProduto,
-               NomeProduto = e.Produto.NomeProduto,
-               DescricaoProduto = e.Produto.DescricaoProduto,
-               Custo = e.Produto.CustoUnitario,
+               NomeProduto = e.NomeProduto,
+               DescricaoProduto = e.DescricaoProduto,
+               CustoUnitario = e.CustoUnitario,
                QuantidadeAtual = e.QuantidadeAtual,
                QuantidadeMinima = e.QuantidadeMinima,
                QuantidadeMaxima = e.QuantidadeMaxima,
-               Ativo = e.Produto.Ativo
+               Ativo = e.Ativo
            };
 
         //HistoricoVendas

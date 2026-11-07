@@ -1,6 +1,4 @@
-﻿using DocumentFormat.OpenXml.Office2010.Excel;
-using Microsoft.EntityFrameworkCore;
-using OtimizaSeller.API.Application.DTOs.Responses;
+﻿using Microsoft.EntityFrameworkCore;
 using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Infrastructure.Context;
 using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
@@ -16,70 +14,72 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             _dbContext = dbContext;
         }
 
-        public async Task AddBatchAsync(Estoque estoque)
+        public async Task AddAsync(Estoque estoque) 
         {
             await _dbContext.Estoques.AddAsync(estoque);
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task AddEstoqueAsync(EstoqueProdutos estoqueProduto)
-        {
-            await _dbContext.EstoquesProdutos.AddAsync(estoqueProduto);
-            await _dbContext.SaveChangesAsync();
-        }
-
-        public async Task AddProdutoAsync(Produto produto)
+        public async Task AddProtudoAsync(Produto produto) 
         {
             await _dbContext.Produtos.AddAsync(produto);
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<Estoque?> GetByClienteIdAsync(int idCliente)
+        public async Task<Estoque?> GetByIdClienteAsync(int idCliente) 
         {
-            Estoque? estoque = await (from Estoque in _dbContext.Estoques
-                                      where Estoque.IdCliente == idCliente
-                                      select Estoque).FirstOrDefaultAsync();
-            return estoque;
+            return await (from estoque in _dbContext.Estoques
+                          where estoque.IdEstoque == idCliente
+                          select estoque).FirstOrDefaultAsync();
         }
 
-        public async Task<List<EstoqueProdutos>> GetByEstoqueIdAsync(int idEstoque)
+        public async Task<Produto?> GetByNomeAsync(string nomeProduto) 
         {
-            List<EstoqueProdutos> estoqueProdutos = await (from estoqueProduto in _dbContext.EstoquesProdutos
-                                                            .Include(e => e.Produto)
-                                                            .AsNoTracking()
-                                                            where estoqueProduto.IdEstoque == idEstoque
-                                                            select estoqueProduto).ToListAsync();
-
-            return estoqueProdutos;
+            return await (from produto in _dbContext.Produtos
+                          .AsNoTracking()
+                          where produto.NomeProduto.Contains(nomeProduto)
+                          select produto).FirstOrDefaultAsync();
+        }
+       
+        public async Task<Produto?> GetProdutoByIdAsync(int idProduto) 
+        {
+            return await (from produto in _dbContext.Produtos
+                              .AsNoTracking()
+                          where produto.IdProduto == idProduto
+                          select produto).FirstOrDefaultAsync();
         }
 
-        public async Task<EstoqueProdutos?> GetByProdutoIdAsync(int idEstoque, int idProduto)
+        public async Task<List<Produto>> GetProdutosByIdAsync(int idEstoque)
         {
-            EstoqueProdutos? estoqueProduto = await (from produto in _dbContext.EstoquesProdutos
-                                                        .Include(e => e.Produto)
-                                                        .AsNoTracking()
-                                                     where produto.IdEstoque == idEstoque
-                                                     && produto.IdProduto == idProduto
-                                                     select produto).FirstOrDefaultAsync();
-
-            return estoqueProduto;
+            return await (from produto in _dbContext.Produtos
+                          .AsNoTracking()
+                          where produto.IdEstoque == idEstoque
+                          select produto).ToListAsync();
         }
 
-        public async Task UpdateAsync(EstoqueProdutos estoqueProduto)
+        public async Task UpdateProdutoAsync(Produto produto)
         {
-            await _dbContext.EstoquesProdutos.Where(e => e.IdEstoque == estoqueProduto.IdEstoque)
+            await _dbContext.Produtos.Where(p => p.IdProduto == produto.IdProduto)
                 .ExecuteUpdateAsync(setters => setters
-                .SetProperty(u => u.QuantidadeAtual, estoqueProduto.QuantidadeAtual)
-                .SetProperty(u => u.QuantidadeMinima, estoqueProduto.QuantidadeMinima)
-                .SetProperty(u => u.QuantidadeMaxima, estoqueProduto.QuantidadeMaxima)
-                //.SetProperty(u => u.CustoUnitario, estoqueProduto.CustoUnitario)
-                .SetProperty(u => u.DataUltimaAtualizacao, estoqueProduto.DataUltimaAtualizacao));
+                    .SetProperty(p => p.NomeProduto, produto.NomeProduto)
+                    .SetProperty(p => p.DescricaoProduto, produto.DescricaoProduto)
+                    .SetProperty(p => p.QuantidadeAtual, produto.QuantidadeAtual)
+                    .SetProperty(p => p.QuantidadeMinima, produto.QuantidadeMinima)
+                    .SetProperty(p => p.QuantidadeMaxima, produto.QuantidadeMaxima)
+                    .SetProperty(p => p.Ativo, produto.Ativo)
+                    .SetProperty(p => p.DataUltimaAlteracao, produto.DataUltimaAlteracao));
         }
 
-        public async Task DeleteAsync(int idEstoque, int idClientes)
+        public async Task DeleteAsync(int idEstoque)
         {
-            await _dbContext.EstoquesProdutos.Where(e => e.IdEstoque == idEstoque).ExecuteDeleteAsync();
-            await _dbContext.Estoques.Where(e => e.IdEstoque == idEstoque && e.IdCliente == idClientes).ExecuteDeleteAsync();
+            await _dbContext.Estoques.Where(e => e.IdEstoque == idEstoque)
+                .ExecuteDeleteAsync();
+        }
+
+        public async Task DeleteProdutoAsync(int idProduto) 
+        {
+            await _dbContext.Produtos.Where(p => p.IdProduto == idProduto)
+                .ExecuteDeleteAsync();
         }
     }
 }

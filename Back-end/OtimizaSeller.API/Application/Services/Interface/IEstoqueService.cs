@@ -7,9 +7,10 @@ namespace OtimizaSeller.API.Application.Services.Interface
 {
     public interface IEstoqueService
     {
-        public Task<OtimizaSellerRes<List<ListEstoqueRes>>> RegisterProdutoAsync(RegisterProdutoReq dto);
-        public Task<OtimizaSellerRes<List<ListEstoqueRes>>> ListEstoqueAsync(int idUsuario);
-
-
+        public Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto);
+        //public Task<OtimizaSellerRes<DetailsProdutoRes>> GetProdutoDetailsByIdsAsync(GetDetailsProdutoReq dto);
+        public Task<OtimizaSellerRes<List<DetailsProdutoRes>>> ListEstoqueAsync(int idUsuario);
+        public Task<OtimizaSellerRes<DetailsProdutoRes>> UpdateProdutoDetailsAsync(UpdateDetailsProdutoReq dto);
+        public Task<OtimizaSellerRes<int>> RemoveProdutoAsync(int idProduto);
     }
 }

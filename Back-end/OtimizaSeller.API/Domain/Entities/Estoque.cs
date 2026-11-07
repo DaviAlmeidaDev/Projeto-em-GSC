@@ -17,8 +17,5 @@ namespace OtimizaSeller.API.Domain.Entities
 
         [ForeignKey(nameof(IdCliente))]
         public Cliente Cliente { get; set; } = null!;
-
-        public ICollection<EstoqueProdutos> EstoqueProdutos { get; set; } = new List<EstoqueProdutos>();
     }
-
 }
