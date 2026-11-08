@@ -9,7 +9,7 @@ namespace OtimizaSeller.API.Application.Services.Interface
     {
         public Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto);
         //public Task<OtimizaSellerRes<DetailsProdutoRes>> GetProdutoDetailsByIdsAsync(GetDetailsProdutoReq dto);
-        public Task<OtimizaSellerRes<List<DetailsProdutoRes>>> ListEstoqueAsync(int idUsuario);
+        public Task<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> ListEstoqueAsync(GetDetailsEstoqueReq dto);
         public Task<OtimizaSellerRes<DetailsProdutoRes>> UpdateProdutoDetailsAsync(UpdateDetailsProdutoReq dto);
         public Task<OtimizaSellerRes<int>> RemoveProdutoAsync(int idProduto);
     }

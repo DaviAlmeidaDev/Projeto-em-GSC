@@ -30,10 +30,10 @@ namespace OtimizaSeller.API.Controllers
         //    return Ok(resultado);
         //}
 
-        [HttpGet("list/{idUsuario}")]
-        public async Task<ActionResult> List(int idUsuario)
+        [HttpGet("list")]
+        public async Task<ActionResult> List([FromQuery] GetDetailsEstoqueReq request)
         {
-            OtimizaSellerRes<List<DetailsProdutoRes>> resultado = await _service.ListEstoqueAsync(idUsuario);
+            OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>> resultado = await _service.ListEstoqueAsync(request);
 
             return Ok(resultado);
         }

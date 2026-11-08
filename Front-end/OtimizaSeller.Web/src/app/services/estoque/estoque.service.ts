@@ -1,5 +1,27 @@
-import { Service } from '@angular/core';
+import { inject, Injectable, Service } from '@angular/core';
+import { HttpClient, HttpParams } from '@angular/common/http';
+import { Observable } from 'rxjs';
 
-@Service()
+
+import { environment } from '../../../environments/environment.development';
+
+import { OtimizaSellerRes } from '../../models/responses/otimiza-seller-res';
+import { OtimizaSellerPageRes } from '../../models/responses/otimiza-seller-page-res';
+import { DetailsProdutoRes } from '../../models/responses/details-produto-res';
+
+@Injectable({
+    providedIn: 'root'
+})
 export class EstoqueService {
+    private apiUrl = `${environment.ApiUrl}estoque/`
+
+    constructor(private http: HttpClient) { }
+
+    list(idUsuario: number, pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>{
+        const params = new HttpParams()
+        .set('idUsuario', idUsuario)
+        .set('pageNumber', pageNumber)
+
+        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>(`${this.apiUrl}list`, {params})
+    }
 }

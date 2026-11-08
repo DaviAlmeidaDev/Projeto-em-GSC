@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output, EventEmitter } from '@angular/core';
 import { KeyValuePipe } from '@angular/common'; // 1. Importe aqui
 
 @Component({
@@ -9,6 +9,26 @@ import { KeyValuePipe } from '@angular/common'; // 1. Importe aqui
 })
 export class ListarDinamico<T> {
   colunas = input<string[]>([])
-  lista = input<T[]>([])
+  linhas = input<T[]>([])
   ordemOriginal = () => 0
+
+  pageNumber = input<number>(0)
+  pageSize = input<number>(0)
+  pageCount = input<number>(0)
+
+  pageChange = output<number>()
+
+  nextPage(): void {
+    const next = this.pageNumber() + 1
+
+    this.pageChange.emit(next)
+  }
+
+  previousPage(): void {
+    if (this.pageNumber() > 1) {
+      const prev = this.pageNumber() - 1
+
+      this.pageChange.emit(prev)
+    }
+  }
 }

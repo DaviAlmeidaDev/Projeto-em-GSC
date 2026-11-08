@@ -1,5 +1,7 @@
-<div class="caixa">
-    <table>
+<div class="listar-dinamico-caixa">
+
+
+    <table class="table table-bordered">
         <thead>
             <tr>
                 @for(coluna of colunas(); track coluna)
@@ -11,7 +13,7 @@
             </tr>
         </thead>
         <tbody>
-            @for (linha of lista(); track $index) {
+            @for (linha of linhas(); track $index) {
             <tr>
                 @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
                 <td>{{ coluna.value }}</td>
@@ -23,4 +25,27 @@
             }
         </tbody>
     </table>
+
+
+    <nav aria-label="...">
+        <ul class="pagination">
+            <button class="page-link" (click)="previousPage()" [disabled]="pageNumber() <= 1">
+                Previous
+            </button>
+
+            <li class="page-item">
+                <a class="page-link">1</a>
+            </li>
+            <li class="page-item active">
+                <a class="page-link" aria-current="page">2</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link">3</a>
+            </li>
+
+            <button class="page-link" (click)="nextPage()" [disabled]="pageNumber() == pageCount()">
+                Next
+            </button>
+        </ul>
+    </nav>
 </div>

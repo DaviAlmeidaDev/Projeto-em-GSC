@@ -1,4 +1,5 @@
 ﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Wordprocessing;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
@@ -129,16 +130,31 @@ namespace OtimizaSeller.API.Application.Services
 
         //}
 
-        public async Task<OtimizaSellerRes<List<DetailsProdutoRes>>> ListEstoqueAsync(int idUsuario)
+        public async Task<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> ListEstoqueAsync(GetDetailsEstoqueReq dto)
         {
-            if (idUsuario <= 0)
+            if (dto.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário está inválido!");
             //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
 
-            List<Produto> produtos = await _repository.GetProdutosByIdAsync(idUsuario);
+            if (dto.PageNumber <= 0)
+                throw new RequisicaoInvalidaException("Página inválida!");
+
+            int pageSize = 5; //Fixo 
+            int pageCount = await _repository.CountProdutosByIdAync(dto.IdUsuario); //Melhoria para estoque
+
+            List<Produto> produtos = await _repository.GetProdutosByIdAsync(dto.IdUsuario, dto.PageNumber, pageSize);
             List<DetailsProdutoRes> estoque = produtos.Select(p => p.ToResponse()).ToList();
 
-            return OtimizaSellerRes<List<DetailsProdutoRes>>.Sucesso(estoque, "Estoque retornado com sucesso.");
+
+            OtimizaSellerPageRes<DetailsProdutoRes> pages = new()
+            {
+                Page = estoque,
+                PageNumber = dto.PageNumber,
+                PageSize = pageSize,
+                PageCount = (int) Math.Ceiling(pageCount / (double) pageSize)
+            };
+
+            return OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>.Sucesso(pages, "Estoque retornado com sucesso.");
         }
 
         public async Task<OtimizaSellerRes<DetailsProdutoRes>> UpdateProdutoDetailsAsync(UpdateDetailsProdutoReq dto)

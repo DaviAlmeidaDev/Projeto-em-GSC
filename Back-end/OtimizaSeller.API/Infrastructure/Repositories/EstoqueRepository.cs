@@ -49,12 +49,23 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
                           select produto).FirstOrDefaultAsync();
         }
 
-        public async Task<List<Produto>> GetProdutosByIdAsync(int idEstoque)
+        public async Task<List<Produto>> GetProdutosByIdAsync(int idEstoque, int pageNumber, int pageSize)
         {
             return await (from produto in _dbContext.Produtos
+                          .Skip((pageNumber - 1) * pageSize)
+                          .Take(pageSize)
                           .AsNoTracking()
                           where produto.IdEstoque == idEstoque
                           select produto).ToListAsync();
+        }
+
+        public async Task<int> CountProdutosByIdAync(int idEstoque)
+        {
+            return await (from produto in _dbContext.Produtos
+                          
+                          .AsNoTracking()
+                          where produto.IdEstoque == idEstoque
+                          select produto).CountAsync();
         }
 
         public async Task UpdateProdutoAsync(Produto produto)

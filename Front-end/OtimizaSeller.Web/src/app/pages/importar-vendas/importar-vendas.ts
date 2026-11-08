@@ -16,8 +16,8 @@ import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico
   templateUrl: './importar-vendas.html',
 })
 export class ImportarVendas implements OnInit {
-  colunas = signal<string[]>(['Número de Importação', 'Data de Importação'])
-  lista = signal<DetailsHistoricoVendasLoteRes[]>([])
+  tabelaColunas = signal<string[]>(['Número de Importação', 'Data de Importação'])
+  tabelaLinhas = signal<DetailsHistoricoVendasLoteRes[]>([])
 
   titulo = signal<string>('Importar Vendas')
   descricao = signal<string>('Envie sua planilha com os registros diários de vendas.')
@@ -25,15 +25,13 @@ export class ImportarVendas implements OnInit {
   constructor(private service: ImportarVendasService) { }
 
   ngOnInit(): void {
-    this.service.getallbatchsdetailsbyid(1).subscribe(response => {
-      const dados = response.dados
-      const mensagem = response.menssagem
-      const status = response.status
+    // this.service.getallbatchsdetailsbyid(1).subscribe(response => {
+    //   const dados = response.dados
+    //   const mensagem = response.menssagem
+    //   const status = response.status
 
-      this.lista.set(dados)
-
-      console.log(dados)
-    })
+    //   this.tabelaLinhas.set(dados)
+    // })
   }
 
   register(event: Event): void {
