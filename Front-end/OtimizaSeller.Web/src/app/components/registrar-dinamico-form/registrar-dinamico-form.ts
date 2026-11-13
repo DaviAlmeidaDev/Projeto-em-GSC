@@ -9,7 +9,7 @@ import { CampoInput } from './models/campo-input';
   templateUrl: './registrar-dinamico-form.html',
 })
 export class RegistrarDinamicoForm {
-  camposInputs = input<CampoInput[]>()
+  campos = input<CampoInput[]>()
 
 }
 

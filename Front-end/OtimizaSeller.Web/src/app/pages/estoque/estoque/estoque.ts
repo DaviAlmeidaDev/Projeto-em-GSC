@@ -1,16 +1,17 @@
 import { Component, OnInit, signal } from '@angular/core';
 
-import { EstoqueService } from '../../services/estoque/estoque.service';
+import { EstoqueService } from '../../../services/estoque/estoque.service';
 
-import { DetailsProdutoRes } from '../../models/responses/details-produto-res';
-import { ToProdutoListMapper } from '../../extensions/to-produto-list';
-import { ListProuto } from '../../models/mappers/list-produto';
+import { DetailsProdutoRes } from '../../../models/responses/details-produto-res';
+import { ToProdutoListMapper } from '../../../extensions/to-produto-list';
+import { ListProuto } from '../../../models/mappers/list-produto';
 
-import { TituloDinamico } from '../../components/titulo-dinamico/titulo-dinamico';
-import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico';
+import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+import { ListarDinamico } from '../../../components/listar-dinamico/listar-dinamico';
+import { RegistrarDinamicoButton } from '../../../components/registrar-dinamico-button/registrar-dinamico-button';
 
 @Component({
-  imports: [TituloDinamico, ListarDinamico],
+  imports: [TituloDinamico, ListarDinamico, RegistrarDinamicoButton],
   selector: 'app-estoque',
   styleUrl: './estoque.css',
   templateUrl: './estoque.html',

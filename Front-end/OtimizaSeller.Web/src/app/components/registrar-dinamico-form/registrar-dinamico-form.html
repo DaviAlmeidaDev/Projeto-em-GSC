@@ -1,5 +1,5 @@
 <form>
-    @for(campoInput of camposInputs(); track campoInput) {
+    @for(campoInput of campos(); track campoInput) {
     <div class="campo-input-caixa">
         <label>{{campoInput.nomeCampo}}</label>
         <input [type]="campoInput.typeCampo" [placeholder]="campoInput.placeholderCampo">
