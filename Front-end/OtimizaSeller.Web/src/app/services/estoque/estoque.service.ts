@@ -5,9 +5,12 @@ import { Observable } from 'rxjs';
 
 import { environment } from '../../../environments/environment.development';
 
+import { RegisterProdutoReq } from '../../models/requests/register-produto-req';
+
 import { OtimizaSellerRes } from '../../models/responses/otimiza-seller-res';
 import { OtimizaSellerPageRes } from '../../models/responses/otimiza-seller-page-res';
 import { DetailsProdutoRes } from '../../models/responses/details-produto-res';
+
 
 @Injectable({
     providedIn: 'root'
@@ -17,11 +20,15 @@ export class EstoqueService {
 
     constructor(private http: HttpClient) { }
 
-    list(idUsuario: number, pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>{
-        const params = new HttpParams()
-        .set('idUsuario', idUsuario)
-        .set('pageNumber', pageNumber)
+    register(dto: RegisterProdutoReq): Observable<OtimizaSellerRes<DetailsProdutoRes>> {
+        return this.http.post<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}register`, dto)
+    }
 
-        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>(`${this.apiUrl}list`, {params})
+    list(idUsuario: number, pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> {
+        const params = new HttpParams()
+            .set('idUsuario', idUsuario)
+            .set('pageNumber', pageNumber)
+
+        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>(`${this.apiUrl}list`, { params })
     }
 }
