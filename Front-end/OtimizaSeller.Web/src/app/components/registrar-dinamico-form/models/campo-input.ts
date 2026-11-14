@@ -1,7 +1,8 @@
 export type TipoCampo = 'text' | 'number' 
 
 export interface CampoInput {
-    nomeCampo: string
+    nomeCampoReq: string
+    nomeCampoExibir: string
     placeholderCampo: string
     typeCampo: TipoCampo
 }
