@@ -28,16 +28,16 @@ export class Estoque implements OnInit {
 
   constructor(private service: EstoqueService) { }
 
-  ngOnInit(): void {
-    this.list(1, 1)
+  ngOnInit() {
+    this.onList(1, 1)
   }
 
-  onPageChange(newPage: number): void {
+  onPageChange(newPage: number) {
     this.pageNumber.set(newPage)
-    this.list(1, newPage)
+    this.onList(1, newPage)
   }
 
-  list(idUsuario: number, pageNumber: number): void {
+  onList(idUsuario: number, pageNumber: number) {
     this.service.list(idUsuario, pageNumber).subscribe(response => {
       const dados = response.dados
       const page = dados.page
@@ -47,6 +47,32 @@ export class Estoque implements OnInit {
       this.pageSize.set(dados.pageSize)
       this.pageCount.set(dados.pageCount)
       this.tabelaLinhas.set(page.map(d => ToProdutoListMapper.ToProdutoList(d)));
+    })
+  }
+
+  onRemove(produto: ListProuto) {
+    const idProduto = produto.idProduto
+
+    this.service.remover(idProduto).subscribe({
+      next: (res) => {
+        const dados = res.dados
+        const mesagem = res.menssagem
+        const status = res.status
+
+        console.log(dados)
+        console.log(mesagem)
+        console.log(status)
+      },
+
+      error: (err) => {
+        const dados = err.error.dados
+        const mesagem = err.error.menssagem
+        const status = err.error.status
+
+        console.log(dados)
+        console.log(mesagem)
+        console.log(status)
+      }
     })
   }
 

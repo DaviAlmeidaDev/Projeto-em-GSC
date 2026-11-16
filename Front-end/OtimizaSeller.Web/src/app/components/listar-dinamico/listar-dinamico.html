@@ -1,5 +1,5 @@
 <div class="listar-dinamico-caixa">
-    
+
     <table class="table table-bordered">
         <thead>
             <tr>
@@ -18,7 +18,9 @@
                 <td>{{ coluna.value }}</td>
                 }
                 <td>
-                    <button>Remover</button>
+                    <button (click)="removeProduto.emit(linha)">
+                        Remover
+                    </button>
                 </td>
             </tr>
             }
@@ -50,6 +52,6 @@
 
     <div>
         <p>Mostrando 5 de 45</p>
-         <!-- Melhoria para dados reais -->
+        <!-- Melhoria para dados reais -->
     </div>
 </div>

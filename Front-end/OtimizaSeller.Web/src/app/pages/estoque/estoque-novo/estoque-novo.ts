@@ -25,7 +25,7 @@ export class EstoqueNovo {
 
   constructor(private service: EstoqueService) { }
 
-  onSubmit(dto: RegisterProdutoReq): void {
+  onSubmit(dto: RegisterProdutoReq) {
     this.service.register(dto).subscribe({
       next: (res) => {
         const dados = res.dados

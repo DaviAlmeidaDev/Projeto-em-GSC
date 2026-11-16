@@ -7,7 +7,8 @@
     </app-registrar-dinamico-button>
 
     <app-listar-dinamico [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()" [pageNumber]="pageNumber()"
-        [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)">
+        [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)"
+        (removeProduto)="onRemove($event)">
     </app-listar-dinamico>
 
 </div>

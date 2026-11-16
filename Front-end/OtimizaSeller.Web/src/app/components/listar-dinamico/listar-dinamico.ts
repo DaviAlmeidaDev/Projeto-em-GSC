@@ -17,18 +17,23 @@ export class ListarDinamico<T> {
   pageCount = input<number>(0)
 
   pageChange = output<number>()
+  removeProduto = output<T>()
 
-  nextPage(): void {
+  nextPage() {
     const next = this.pageNumber() + 1
 
     this.pageChange.emit(next)
   }
 
-  previousPage(): void {
+  previousPage() {
     if (this.pageNumber() > 1) {
       const prev = this.pageNumber() - 1
 
       this.pageChange.emit(prev)
     }
+  }
+
+  remove(linha: T) {
+    this.removeProduto.emit(linha)
   }
 }
