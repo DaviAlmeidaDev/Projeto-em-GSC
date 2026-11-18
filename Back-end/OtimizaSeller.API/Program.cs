@@ -1,4 +1,12 @@
 
+using Microsoft.EntityFrameworkCore;
+using OtimizaSeller.API.Application.Services;
+using OtimizaSeller.API.Application.Services.Interface;
+using OtimizaSeller.API.Infrastructure.Context;
+using OtimizaSeller.API.Infrastructure.Repositories;
+using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
+using OtimizaSeller.API.Middlewares;
+
 namespace OtimizaSeller.API
 {
     public class Program
@@ -8,10 +16,30 @@ namespace OtimizaSeller.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
-
             builder.Services.AddControllers();
+
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            // Add context
+            builder.Services.AddDbContext<OtimizaSellerDbContext>(options 
+                => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+            // Add repository scopeds
+            builder.Services.AddScoped<IEstoqueRepository, EstoqueRepository>();
+            builder.Services.AddScoped<IHistoricoVendasRepository, HistoricoVendasRepository>();
+
+            // Add service scopeds 
+            //builder.Services.AddScoped<IEstoqueService, EstoqueService>();
+            builder.Services.AddScoped<IHistoricoVendasService, HistoricoVendasService>();
+            builder.Services.AddScoped<IEstoqueService, EstoqueService>();
+
+            builder.Services.AddCors(options => options.AddPolicy("OtimizaSeller", policy =>
+            {
+                policy.WithOrigins("http://localhost:4200")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+            }));
 
             var app = builder.Build();
 
@@ -21,10 +49,13 @@ namespace OtimizaSeller.API
                 app.MapOpenApi();
             }
 
+            app.UseMiddleware<OtimizaSellerMIddleware>();
+
+            app.UseCors("OtimizaSeller");
+
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 
