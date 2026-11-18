@@ -1,5 +1,5 @@
 <form [formGroup]="registrarDinamicoForm" (ngSubmit)="submit()">
-    @for(campoInput of campos(); track campoInput) {
+    @for(campoInput of campos(); track campoInput.nomeCampoReq) {
     <div class="campo-input-caixa">
         <label>{{campoInput.nomeCampoExibir}}</label>
         <input [formControlName]="campoInput.nomeCampoReq" [type]="campoInput.typeCampo"

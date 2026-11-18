@@ -12,6 +12,7 @@ import { CampoInput } from './models/campo-input';
 })
 export class RegistrarDinamicoForm<T> implements OnInit {
   campos = input<CampoInput[]>()
+  objeto = input<T>()
   onSubmit = output<T>()
 
   registrarDinamicoForm = new FormGroup({
@@ -19,7 +20,9 @@ export class RegistrarDinamicoForm<T> implements OnInit {
 
   ngOnInit(): void {
     this.campos()!.forEach(campo => {
-      this.registrarDinamicoForm.addControl(campo.nomeCampoReq, new FormControl(''))
+      const valorObjeto = this.objeto() as Record<string, any> | undefined
+      const valorCampo = valorObjeto ? valorObjeto[campo.nomeCampoReq] : null
+      this.registrarDinamicoForm.addControl(campo.nomeCampoReq, new FormControl(valorCampo))
     })
     this.registrarDinamicoForm.addControl('idUsuario', new FormControl(1))
   }

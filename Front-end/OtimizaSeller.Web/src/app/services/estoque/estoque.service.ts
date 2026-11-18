@@ -32,6 +32,10 @@ export class EstoqueService {
         return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>(`${this.apiUrl}list`, { params })
     }
 
+    getProdutoDetails(idProduto: number): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
+        return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}getprodutodetails/${idProduto}`)
+    }
+
     remover(idProduto: number): Observable<OtimizaSellerRes<number>> {
         return this.http.delete<OtimizaSellerRes<number>>(`${this.apiUrl}remove/${idProduto}`)
     }

@@ -9,6 +9,7 @@
                 }
 
                 <th></th>
+                <th></th>
             </tr>
         </thead>
         <tbody>
@@ -17,6 +18,13 @@
                 @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
                 <td>{{ coluna.value }}</td>
                 }
+                <td>
+                    @if(chave(); as chaveAtual)
+                    {
+                    <a [routerLink]="['/estoque/detalhes', linha[chaveAtual]]">Detalhes</a>
+
+                    }
+                </td>
                 <td>
                     <button (click)="removeProduto.emit(linha)">
                         Remover

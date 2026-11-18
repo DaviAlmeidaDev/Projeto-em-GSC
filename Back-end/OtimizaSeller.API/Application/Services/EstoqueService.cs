@@ -1,4 +1,5 @@
 ﻿using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.VariantTypes;
 using DocumentFormat.OpenXml.Wordprocessing;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
@@ -21,27 +22,7 @@ namespace OtimizaSeller.API.Application.Services
             _repository = repository;
         }
             
-        //public async Task<OtimizaSellerRes<Estoque>> RegisterAsync(int idCliente) 
-        //{
-        //    if(idCliente <= 0)
-        //        throw new RequisicaoInvalidaException("ID do cliente está inválido!");
-
-        //    bool isNull = await _repository.GetByIdClienteAsync(idCliente) == null? true: false;
-
-        //    if (!isNull)
-        //        throw new RequisicaoInvalidaException("Desculpe! Este cliente já possui um estoque.");
-
-        //    Estoque newEstoque = new()
-        //    {
-        //        IdCliente = idCliente,
-        //        DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
-        //    };
-
-        //    await _repository.AddAsync(newEstoque);
-            
-        //    return OtimizaSellerRes<>.Sucesso(, "Estoque registrado com sucesso.");
-        //}
- 
+        
         public async Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto) 
         {
             if (dto == null)
@@ -114,21 +95,20 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToResponse(), "Produto registrado com sucesso.");
         }
 
-        //public async Task<OtimizaSellerRes<DetailsProdutoRes>> GetProdutoDetailsByIdsAsync(GetDetailsProdutoReq dto)
-        //{
-        //    if (dto == null)
-        //        throw new ArgumentNullException(nameof(dto));
+        public async Task<OtimizaSellerRes<DetailsProdutoRes>> GetProdutoDetailsByIdAsync(int idProduto)
+        {
+            
+            if (idProduto<= 0)
+                throw new RequisicaoInvalidaException("ID do produto está inválido!");
+            //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
 
-        //    if (dto.idUsuario <= 0)
-        //        throw new RequisicaoInvalidaException("ID de usuário está inválido!");
-        //    //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
+            Produto? produto = await _repository.GetProdutoByIdAsync(idProduto);
 
-        //    if (dto.IdProduto <= 0)
-        //        throw new RequisiscaoInvalidaException("ID do produto está inválido!");
+            if (produto == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um produto para este ID!");
 
-        //    Produto produto = await _repository.GetProdutosByIdAsync(dto.IdProduto);
-
-        //}
+            return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToResponse(), "Produto retornado com sucesso!");
+        }
 
         public async Task<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> ListEstoqueAsync(GetDetailsEstoqueReq dto)
         {
@@ -250,4 +230,3 @@ namespace OtimizaSeller.API.Application.Services
         }
     }
 }
-

@@ -22,13 +22,14 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
-        //[HttpGet("getprodutodetailsbyids")]
-        //public async Task<ActionResult> GetByProdutoIdAsync(GetDetailsProdutoReq request)
-        //{
-        //    OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.GetProdutoDetailsByIdsAsync(request);
 
-        //    return Ok(resultado);
-        //}
+        [HttpGet("getprodutodetails/{idProduto}")]
+        public async Task<ActionResult> GetProdutoDetailsById(int idProduto)
+        {
+            OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.GetProdutoDetailsByIdAsync(idProduto);
+
+            return Ok(resultado);
+        }
 
         [HttpGet("list")]
         public async Task<ActionResult> List([FromQuery] GetDetailsEstoqueReq request)
