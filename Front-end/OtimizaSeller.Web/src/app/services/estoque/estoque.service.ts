@@ -6,6 +6,7 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment.development';
 
 import { RegisterProdutoReq } from '../../models/requests/register-produto-req';
+import { UpdateDetailsProdutoReq } from '../../models/requests/update-details-produto-req';
 
 import { OtimizaSellerRes } from '../../models/responses/otimiza-seller-res';
 import { OtimizaSellerPageRes } from '../../models/responses/otimiza-seller-page-res';
@@ -34,6 +35,10 @@ export class EstoqueService {
 
     getProdutoDetails(idProduto: number): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
         return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}getprodutodetails/${idProduto}`)
+    }
+
+    update(dto: UpdateDetailsProdutoReq): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
+        return this.http.put<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}update`, dto)
     }
 
     remover(idProduto: number): Observable<OtimizaSellerRes<number>> {
