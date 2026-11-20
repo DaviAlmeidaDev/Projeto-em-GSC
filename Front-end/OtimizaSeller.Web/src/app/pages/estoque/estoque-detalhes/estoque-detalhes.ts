@@ -3,7 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 
 import { EstoqueService } from '../../../services/estoque/estoque.service';
 
-import { RegisterProdutoReq } from '../../../models/requests/register-produto-req';
+import { UpdateDetailsProdutoReq } from '../../../models/requests/update-details-produto-req'; 
 import { DetailsProdutoRes } from '../../../models/responses/details-produto-res';
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
@@ -17,6 +17,7 @@ import { CampoInput } from '../../../components/registrar-dinamico-form/models/c
 })
 export class EstoqueDetalhes implements OnInit {
   produto = signal<DetailsProdutoRes | undefined>(undefined)
+  idProduto: number = 0
 
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
@@ -24,15 +25,17 @@ export class EstoqueDetalhes implements OnInit {
     { nomeCampoReq: 'quantidadeAtual', nomeCampoExibir: 'Qtd. Atual', placeholderCampo: 'Saldo atual em estoque', typeCampo: 'number' },
     { nomeCampoReq: 'quantidadeMinima', nomeCampoExibir: 'Qtd. Mínima', placeholderCampo: 'Alerta de estoque baixo', typeCampo: 'number' },
     { nomeCampoReq: 'quantidadeMaxima', nomeCampoExibir: 'Qtd. Máxima', placeholderCampo: 'Capacidade máxima que o estoque irá suportar', typeCampo: 'number' },
-    { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'number' }
+    { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'number' },
+    { nomeCampoReq: 'ativo', nomeCampoExibir: 'Ativo?', placeholderCampo: 'Este produto está ativo?', typeCampo: 'boolean' }
+
   ])
 
   constructor(private service: EstoqueService, private route: ActivatedRoute) { }
 
   ngOnInit() {
-    const idProduto = Number(this.route.snapshot.paramMap.get('idProduto'))
+    this.idProduto = Number(this.route.snapshot.paramMap.get('idProduto'))
 
-    this.service.getProdutoDetails(idProduto).subscribe({
+    this.service.getProdutoDetails(this.idProduto).subscribe({
       next: (res) => {
         const dados = res.dados
         const mesagem = res.menssagem
@@ -57,26 +60,28 @@ export class EstoqueDetalhes implements OnInit {
     })
   }
   onSubmit(dto: DetailsProdutoRes) {
-    // this.service.register(dto).subscribe({
-    //   next: (res) => {
-    //     const dados = res.dados
-    //     const mesagem = res.menssagem
-    //     const status = res.status
+    dto.idProduto = this.idProduto
 
-    //     console.log(dados)
-    //     console.log(mesagem)
-    //     console.log(status)
-    //   },
+    this.service.update(dto).subscribe({
+      next: (res) => {
+        const dados = res.dados
+        const mesagem = res.menssagem
+        const status = res.status
 
-    //   error: (err) => {
-    //     const dados = err.error.dados
-    //     const mesagem = err.error.menssagem
-    //     const status = err.error.status
+        console.log(dados)
+        console.log(mesagem)
+        console.log(status)
+      },
 
-    //     console.log(dados)
-    //     console.log(mesagem)
-    //     console.log(status)
-    //   }
-    // })
+      error: (err) => {
+        const dados = err.error.dados
+        const mesagem = err.error.menssagem
+        const status = err.error.status
+
+        console.log(dados)
+        console.log(mesagem)
+        console.log(status)
+      }
+    })
   }
 }

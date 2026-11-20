@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace OtimizaSeller.API.Application.DTOs.Responses
+﻿namespace OtimizaSeller.API.Application.DTOs.Responses
 {
     public class DetailsProdutoRes
     {

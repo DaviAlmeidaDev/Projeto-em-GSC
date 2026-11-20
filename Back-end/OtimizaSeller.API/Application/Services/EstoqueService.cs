@@ -137,7 +137,7 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>.Sucesso(pages, "Estoque retornado com sucesso.");
         }
 
-        public async Task<OtimizaSellerRes<DetailsProdutoRes>> UpdateProdutoDetailsAsync(UpdateDetailsProdutoReq dto)
+        public async Task<OtimizaSellerRes<DetailsProdutoRes>> UpdateProdutoDetailsAsync(DetailsProdutoRes dto)
         {
             if (dto == null)
                 throw new ArgumentNullException(nameof(dto));
@@ -209,6 +209,8 @@ namespace OtimizaSeller.API.Application.Services
                 Ativo = dto.Ativo,
                 DataUltimaAlteracao = DateTime.UtcNow
             };
+
+            await _repository.UpdateProdutoAsync(produto);
 
             return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToResponse(), "Produto atualizado com sucesso.");
         }

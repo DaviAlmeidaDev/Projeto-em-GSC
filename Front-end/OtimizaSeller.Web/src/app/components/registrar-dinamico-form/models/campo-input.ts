@@ -1,4 +1,4 @@
-export type TipoCampo = 'text' | 'number' 
+export type TipoCampo = 'text' | 'number' | 'boolean'
 
 export interface CampoInput {
     nomeCampoReq: string

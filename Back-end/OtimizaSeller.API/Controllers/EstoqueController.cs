@@ -40,7 +40,7 @@ namespace OtimizaSeller.API.Controllers
         }
 
         [HttpPut("update")]
-        public async Task<ActionResult> Update(UpdateDetailsProdutoReq request)
+        public async Task<ActionResult> Update(DetailsProdutoRes request)
         {
             OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.UpdateProdutoDetailsAsync(request);
 

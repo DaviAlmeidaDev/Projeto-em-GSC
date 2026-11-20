@@ -37,7 +37,7 @@ export class EstoqueService {
         return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}getprodutodetails/${idProduto}`)
     }
 
-    update(dto: UpdateDetailsProdutoReq): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
+    update(dto: DetailsProdutoRes): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
         return this.http.put<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}update`, dto)
     }
 
