@@ -4,12 +4,11 @@
 CREATE TABLE t_historico_vendas 
 (
    id_venda			 INT IDENTITY(1,1) NOT NULL
-  ,id_cliente		 INT NOT NULL
+  ,id_venda_lote	 INT NOT NULL
   ,id_produto		 INT NOT NULL
   ,dt_venda			 INT NOT NULL
   ,qt_vendida		 INT NOT NULL
   ,vl_custo_unitario DECIMAL(10,2) NOT NULL
-  ,vl_total_vendas   DECIMAL(12,2) NOT NULL
 )
 ALTER TABLE t_historico_vendas
 ADD CONSTRAINT [PK_t_historico_vendas(id_venda)] PRIMARY KEY (id_venda)

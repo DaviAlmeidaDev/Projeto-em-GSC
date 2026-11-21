@@ -16,10 +16,22 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.Usuarios.AddAsync(usuario);
             await _dbContext.SaveChangesAsync();
         }
+        
+        public async Task AddClienteAsync(Cliente cliente) 
+        {
+            await _dbContext.Clientes.AddAsync(cliente);
+        }
 
         public async Task<Usuario?> GetByIdAsync(int idUsuario) 
         {
             return await _dbContext.Usuarios.FindAsync(idUsuario);
+        }
+
+        public async Task<bool?> ExistsEmail(string email) 
+        {
+            return await(from usuario in _dbContext.Usuarios
+                         where usuario.Email == email
+                         select usuario).AnyAsync();
         }
 
         //public async Task<List<Usuario>> GetAllByIdAsync() 

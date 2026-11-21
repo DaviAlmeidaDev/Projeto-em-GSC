@@ -6,7 +6,11 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
     {
         public Task AddAsync(Usuario usuario);
 
+        public Task AddClienteAsync(Cliente cliente);
+
         public Task<Usuario?> GetByIdAsync(int idUsuario);
+
+        public Task<bool?> ExistsEmail(string email);
 
         public Task UpdateAsync(Usuario usuario);
 

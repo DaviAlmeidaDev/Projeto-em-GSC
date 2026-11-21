@@ -9,6 +9,7 @@ namespace OtimizaSeller.API.Infrastructure.Context
         {
         }
 
+        public DbSet<Cliente> Clientes { get; set; }
         public DbSet<Estoque> Estoques { get; set; }
         public DbSet<Produto> Produtos { get; set; }
         public DbSet<HistoricoVendasLote> HistoricosVendasLotes { get; set; }
