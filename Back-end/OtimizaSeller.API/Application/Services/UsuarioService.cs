@@ -68,7 +68,6 @@ namespace OtimizaSeller.API.Application.Services
             return usuario;
         }
 
-
         public async Task<OtimizaSellerRes<DetailsUsuarioRes>> RegisterClienteAsync(RegisterUsuarioReq dto)
         {
 
@@ -86,6 +85,19 @@ namespace OtimizaSeller.API.Application.Services
             await _repository.AddAsync(usuario);
 
             return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuario.ToResponse(), "Cliente registrado com sucesso!");
+        }
+
+        public async Task<OtimizaSellerRes<DetailsUsuarioRes>> GetDetailsUsuarioAsync(int idUsuario) 
+        {
+            if(idUsuario <= 0)
+                throw new RequisicaoInvalidaException(nameof(idUsuario));
+
+            Usuario? usuario = await _repository.GetByIdAsync(idUsuario);
+
+            if (usuario == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
+
+            return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuario.ToResponse(), "Usuário registrado com sucesso!");
         }
     }
 }
