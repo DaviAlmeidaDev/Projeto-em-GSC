@@ -1,10 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Infrastructure.Context;
+using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
 
 namespace OtimizaSeller.API.Infrastructure.Repositories
 {
-    public class UsuarioRepository
+    public class UsuarioRepository : IUsuarioRepository
     {
         private readonly OtimizaSellerDbContext _dbContext;
 
