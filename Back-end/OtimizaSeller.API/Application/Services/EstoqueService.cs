@@ -199,6 +199,7 @@ namespace OtimizaSeller.API.Application.Services
 
             Produto produto = new()
             {
+                IdProduto = dto.IdProduto,
                 IdEstoque = 1,
                 NomeProduto = nomeProduto,
                 DescricaoProduto = dto.DescricaoProduto?.Trim().ToLower(),

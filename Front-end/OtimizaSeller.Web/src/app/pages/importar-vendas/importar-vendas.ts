@@ -25,13 +25,13 @@ export class ImportarVendas implements OnInit {
   constructor(private service: ImportarVendasService) { }
 
   ngOnInit(): void {
-    // this.service.getallbatchsdetailsbyid(1).subscribe(response => {
-    //   const dados = response.dados
-    //   const mensagem = response.menssagem
-    //   const status = response.status
+    this.service.getallbatchsdetailsbyid(1).subscribe(response => {
+      const dados = response.dados
+      const mensagem = response.menssagem
+      const status = response.status
 
-    //   this.tabelaLinhas.set(dados)
-    // })
+      this.tabelaLinhas.set(dados)
+    })
   }
 
   register(event: Event): void {
