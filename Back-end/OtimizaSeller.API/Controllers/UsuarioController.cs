@@ -17,12 +17,24 @@ namespace OtimizaSeller.API.Controllers
         public UsuarioController(UsuarioService service) => _service = service;
 
         
-        [HttpPost("cliente/register")]
+        [HttpPost("cliente")]
         public async Task<ActionResult> Register(RegisterUsuarioReq request)
         {
             OtimizaSellerRes<DetailsUsuarioRes> resultado = await _service.RegisterClienteAsync(request);
 
             return Ok(resultado);
         }
+
+
+        
+        [HttpGet("{idUsuario}")]
+        [Authorize]
+        public async Task<ActionResult> GetDetailsUsuario(int idUsuario)
+        {
+            OtimizaSellerRes<DetailsUsuarioRes> resultado = await _service.GetDetailsUsuarioAsync(idUsuario);
+
+            return Ok(resultado);
+        }
+
     }
 }
