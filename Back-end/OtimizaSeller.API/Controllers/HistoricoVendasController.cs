@@ -6,7 +6,7 @@ using OtimizaSeller.API.Application.Services.Interface;
 
 namespace OtimizaSeller.API.Controllers
 {
-    [Route("api/historicovendas")]
+    [Route("api/historicovenda")]
     [ApiController]
     public class HistoricoVendasController : ControllerBase
     {
@@ -14,7 +14,7 @@ namespace OtimizaSeller.API.Controllers
 
         public HistoricoVendasController(IHistoricoVendasService service) => _service = service;
 
-        [HttpPost("register")]
+        [HttpPost()]
         public async Task<ActionResult> Register(RegisterHistoricoVendasReq request) 
         {
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.RegisterAsync(request);
@@ -22,7 +22,7 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
-        [HttpGet("getdetailsbyids")]
+        [HttpGet()]
         public async Task<ActionResult> GetDetailsByIds(GetDetailsHistoricoVendasReq request) 
         {
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.GetDetailsByIdAsync(request);
@@ -30,7 +30,7 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
-        [HttpGet("getallbatchsdetailsbyid")]
+        [HttpGet("batch")]
         public async Task<ActionResult> GetAllBatchsDetailsById(int idCliente)
         {
             OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>> resultado = await _service.GetAllBatchsDetailsByIdAsync(idCliente);
@@ -41,9 +41,9 @@ namespace OtimizaSeller.API.Controllers
         /*
         Este método será melhorado ao decorrer do projeto. Pois, assim
         como o método Register, o método foi desenvolvido de forma miníma,
-        visto que para estar completo depende da conclusão de outros módulos.
+        visto que, para estar completo, depende da conclusão de outros módulos.
         */
-        [HttpDelete("remove")] 
+        [HttpDelete()] 
         public async Task Remove(GetDetailsHistoricoVendasReq request) 
         {
             await _service.RemoveAsync(request);
