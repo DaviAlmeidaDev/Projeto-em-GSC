@@ -27,11 +27,11 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return await _dbContext.Usuarios.FindAsync(idUsuario);
         }
 
-        public async Task<bool?> ExistsEmail(string email)
+        public async Task<Usuario?> GetByEmail(string email)
         {
             return await (from usuario in _dbContext.Usuarios
                           where usuario.Email == email
-                          select usuario).AnyAsync();
+                          select usuario).FirstOrDefaultAsync();
         }
 
         //public async Task<List<Usuario>> GetAllByIdAsync() 

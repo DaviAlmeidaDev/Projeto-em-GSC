@@ -12,5 +12,14 @@ namespace OtimizaSeller.API.Authentication
             senhaHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(senha));
             senhaSalt = hmac.Key;
         }
+    
+        public bool CheckSenha(string senha, byte[] senhaHash, byte[] senhaSalt) 
+        {
+            using HMACSHA512 hmac = new(senhaSalt);
+
+            byte[] computeHash = hmac.ComputeHash(Encoding.UTF8.GetBytes(senha));
+
+            return senhaHash.SequenceEqual(computeHash);
+        }
     }
 }

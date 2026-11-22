@@ -10,7 +10,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
 
         public Task<Usuario?> GetByIdAsync(int idUsuario);
 
-        public Task<bool?> ExistsEmail(string email);
+        public Task<Usuario?> GetByEmail(string email);
 
         public Task UpdateAsync(Usuario usuario);
 
