@@ -36,5 +36,14 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
+
+        [HttpPut]
+        [Authorize]
+        public async Task<ActionResult> UpdateUsuario(UpdateUsuarioReq request)
+        {
+            OtimizaSellerRes<DetailsUsuarioRes> resultado = await _service.UpdateUsuarioAsync(request);
+
+            return Ok(resultado);
+        }
     }
 }
