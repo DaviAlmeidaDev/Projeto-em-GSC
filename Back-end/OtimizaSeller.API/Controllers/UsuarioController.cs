@@ -1,10 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
 using OtimizaSeller.API.Application.Services;
+using OtimizaSeller.API.Application.Services.Interface;
 
 namespace OtimizaSeller.API.Controllers
 {
@@ -12,9 +12,9 @@ namespace OtimizaSeller.API.Controllers
     [ApiController]
     public class UsuarioController : ControllerBase
     {
-        private readonly UsuarioService _service;
+        private readonly IUsuarioService _service;
 
-        public UsuarioController(UsuarioService service) => _service = service;
+        public UsuarioController(IUsuarioService service) => _service = service;
 
         
         [HttpPost("cliente")]
@@ -25,29 +25,34 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
+        [HttpPost("login")]
+        public async Task<ActionResult> Login(LoginUsuarioReq request)
+        {
+            OtimizaSellerRes<string> resultado = await _service.LoginAsync(request);
 
-        
-        [HttpGet("{idUsuario}")]
+            return Ok(resultado);
+        }
+
         [Authorize]
-        public async Task<ActionResult> GetDetailsUsuario(int idUsuario)
+        [HttpGet("{idUsuario}")]
+       public async Task<ActionResult> GetDetailsUsuario(int idUsuario)
         {
             OtimizaSellerRes<DetailsUsuarioRes> resultado = await _service.GetDetailsUsuarioAsync(idUsuario);
 
             return Ok(resultado);
         }
 
-
-        [HttpPut]
         [Authorize]
+        [HttpPut]
         public async Task<ActionResult> UpdateUsuario(UpdateUsuarioReq request)
         {
             OtimizaSellerRes<DetailsUsuarioRes> resultado = await _service.UpdateUsuarioAsync(request);
 
             return Ok(resultado);
         }
-
-        [HttpDelete("{idUsuario}")]
+        
         [Authorize]
+        [HttpDelete("{idUsuario}")]
         public async Task RemoveAsync(int idUsuario)
         {
             await _service.RemoveAsync(idUsuario);

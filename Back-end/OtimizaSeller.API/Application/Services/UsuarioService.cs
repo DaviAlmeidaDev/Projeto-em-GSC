@@ -1,20 +1,22 @@
 ﻿using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
-using OtimizaSeller.API.Authentication;
+using OtimizaSeller.API.Application.Services.Interface;
+using OtimizaSeller.API.Authentication.Interfaces;
 using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Domain.Exceptions;
 using OtimizaSeller.API.Extensions;
 using OtimizaSeller.API.Infrastructure.Repositories;
+using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
 
 namespace OtimizaSeller.API.Application.Services
 {
-    public class UsuarioService
+    public class UsuarioService : IUsuarioService
     {
-        private readonly UsuarioRepository _repository;
-        private readonly OtimizaSellerAuthentication _auth;
+        private readonly IUsuarioRepository _repository;
+        private readonly IOtimizaSellerAuthentication _auth;
 
-        public UsuarioService(UsuarioRepository repository, OtimizaSellerAuthentication auth) 
+        public UsuarioService(IUsuarioRepository repository, IOtimizaSellerAuthentication auth) 
         {
             _repository = repository;
             _auth = auth;
@@ -32,14 +34,14 @@ namespace OtimizaSeller.API.Application.Services
                 throw new RequisicaoInvalidaException("O nome é obrigatório!");
 
             nome = dto.Nome.Replace("@[^a-zA-Z]", "").Trim();
-            email = dto.Email.Replace("@[^a-zA-Z]", "");
+            email = dto.Email.Replace("@[^a-zA-Z]", "").Trim().ToLower();
 
             if (string.IsNullOrWhiteSpace(email))
                 throw new RequisicaoInvalidaException("É necessário preencher o seu e-mail!");
 
-            bool? isNull = await _repository.ExistsEmail(email);
+            bool isNull = await _repository.GetByEmail(email) == null ? true: false ;
 
-            if (isNull == true)
+            if (!isNull)
                 throw new RequisicaoInvalidaException("Desculpe! este e-mail já foi registrado.");
 
             if (string.IsNullOrWhiteSpace(dto.Nome))
@@ -104,8 +106,9 @@ namespace OtimizaSeller.API.Application.Services
             };
 
             await _repository.AddClienteAsync(cliente);
-          
-            await _repository.AddAsync(usuario);
+            usuario.IdCliente = cliente.IdCliente;
+
+              await _repository.AddAsync(usuario);
 
             return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuario.ToResponse(), "Cliente registrado com sucesso!");
         }
@@ -135,7 +138,7 @@ namespace OtimizaSeller.API.Application.Services
                 throw new RequisicaoInvalidaException("O nome é obrigatório!");
 
             nome = dto.Nome.Replace("@[^a-zA-Z]", "").Trim();
-            email = dto.Email.Replace("@[^a-zA-Z]", "");
+            email = dto.Email.Replace("@[^a-zA-Z]", "").Trim();
 
             if (string.IsNullOrWhiteSpace(email))
                 throw new RequisicaoInvalidaException("É necessário preencher o seu e-mail!");
@@ -158,7 +161,8 @@ namespace OtimizaSeller.API.Application.Services
 
             Usuario usuarioAtualizado = new()
             {
-                NomeUsuario = dto.Nome,
+                IdUsuario = dto.IdUsuario,
+                NomeUsuario = nome,
                 SenhaHash = senhaHash,
                 SenhaSalt = senhaSalt,
                 Email = email,

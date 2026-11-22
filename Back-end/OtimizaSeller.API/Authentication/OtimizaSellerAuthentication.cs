@@ -1,12 +1,14 @@
 ﻿using Microsoft.IdentityModel.Tokens;
+using OtimizaSeller.API.Authentication.Interfaces;
 using OtimizaSeller.API.Domain.Entities;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace OtimizaSeller.API.Authentication
 {
-    public class OtimizaSellerAuthentication
+    public class OtimizaSellerAuthentication : IOtimizaSellerAuthentication
     {
         private readonly IConfiguration _config;
 
@@ -36,7 +38,7 @@ namespace OtimizaSeller.API.Authentication
                 new Claim("idUsuario", usuario.IdUsuario.ToString())
             };
 
-            SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config.GetSection("JwtSettings:Token").ToString()!));
+            SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["JwtSettings:Key"]!));
             SigningCredentials cred = new SigningCredentials(key, SecurityAlgorithms.HmacSha256Signature);
 
             JwtSecurityToken token = new
