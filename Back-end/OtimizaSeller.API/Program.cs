@@ -1,11 +1,14 @@
 
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using OtimizaSeller.API.Application.Services;
 using OtimizaSeller.API.Application.Services.Interface;
 using OtimizaSeller.API.Infrastructure.Context;
 using OtimizaSeller.API.Infrastructure.Repositories;
 using OtimizaSeller.API.Infrastructure.Repositories.Interfaces;
 using OtimizaSeller.API.Middlewares;
+using System.Text;
 
 namespace OtimizaSeller.API
 {
@@ -20,6 +23,26 @@ namespace OtimizaSeller.API
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new()
+                {
+                    ValidateIssuerSigningKey = true,
+                    //ValidateIssuer = true,
+                    //ValidateAudience = true,
+                    ValidateLifetime = true,
+
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config.GetSection("JwtSettings:Token").ToString()!));
+
+                    //ValidAudience = jwtSettings.Audience,
+                    //ValidIssuer = jwtSettings.Issuer,
+                };
+            });
 
             // Add context
             builder.Services.AddDbContext<OtimizaSellerDbContext>(options 
@@ -54,6 +77,9 @@ namespace OtimizaSeller.API
             app.UseCors("OtimizaSeller");
 
             app.UseHttpsRedirection();
+
+            app.UseAuthentication();
+            app.UseAuthorization();
 
             app.UseAuthorization();
 

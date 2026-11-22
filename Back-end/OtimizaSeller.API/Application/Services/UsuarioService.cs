@@ -67,9 +67,10 @@ namespace OtimizaSeller.API.Application.Services
             return usuario;
         }
          
-        public async Task<string> LoginAsync(LoginUsuarioReq dto) 
+        public async Task<OtimizaSellerRes<string>> LoginAsync(LoginUsuarioReq dto) 
         {
             string email;
+            string token;
 
             if (dto == null)
                 throw new ArgumentNullException(nameof(dto));
@@ -85,6 +86,9 @@ namespace OtimizaSeller.API.Application.Services
             if(!isTrue)
                 throw new RequisicaoInvalidaException("E-mail ou senha incorretos!");
 
+            token = _auth.GenerateToken(credencial);
+
+            return OtimizaSellerRes<string>.Sucesso(token, "Login realizado com sucesso!");
         }
 
         public async Task<OtimizaSellerRes<DetailsUsuarioRes>> RegisterClienteAsync(RegisterUsuarioReq dto)
