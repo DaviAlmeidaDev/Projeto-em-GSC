@@ -20,6 +20,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         public async Task AddClienteAsync(Cliente cliente)
         {
             await _dbContext.Clientes.AddAsync(cliente);
+            await _dbContext.SaveChangesAsync();
         }
 
         public async Task<Usuario?> GetByIdAsync(int idUsuario)

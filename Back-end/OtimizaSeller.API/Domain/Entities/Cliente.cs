@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OtimizaSeller.API.Domain.Entities
 {
-    [Table("t_clientes")]
+    [Table("t_cliente")]
     public class Cliente
     {
         [Key]
@@ -20,6 +20,6 @@ namespace OtimizaSeller.API.Domain.Entities
         public DateOnly DataCriacao { get; set; }
 
         [Column("dt_ult_alteracao")]
-        public DateTime DataUltimaAlteracao { get; set; }
+        public DateTime? DataUltimaAlteracao { get; set; }
     }
 }
