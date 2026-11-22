@@ -146,5 +146,19 @@ namespace OtimizaSeller.API.Application.Services
 
             return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuarioAtualizado.ToResponse(), "Usuário atulizado com sucesso!");
         }
+
+        public async Task RemoveAsync(int idUsuario) 
+        {
+            if (idUsuario <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+            //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
+
+            bool isNull = await _repository.GetByIdAsync(idUsuario) == null ? true : false;
+
+            if (isNull)
+                throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID.");
+
+            await _repository.DeleteAsync(idUsuario);
+        }
     }
 }
