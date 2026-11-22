@@ -45,5 +45,14 @@ namespace OtimizaSeller.API.Controllers
 
             return Ok(resultado);
         }
+
+        [HttpDelete("{idUsuario}")]
+        [Authorize]
+        public async Task RemoveAsync(int idUsuario)
+        {
+            await _service.RemoveAsync(idUsuario);
+
+            //return Ok(resultado);
+        }
     }
 }
