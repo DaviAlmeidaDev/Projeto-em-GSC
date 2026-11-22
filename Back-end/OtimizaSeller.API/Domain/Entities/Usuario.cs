@@ -1,4 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿ using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace OtimizaSeller.API.Domain.Entities
@@ -18,7 +18,7 @@ namespace OtimizaSeller.API.Domain.Entities
         [Column("bin_senha_salt")]
         public required byte[] SenhaSalt { get; set; }
         [Column("id_cliente")]
-        public required int IdCliente { get; set; }
+        public int IdCliente { get; set; }
         [Column("fl_ativo")]
         public required bool Ativo { get; set; }
         [Column("dt_criacao")]

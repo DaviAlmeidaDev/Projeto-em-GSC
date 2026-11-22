@@ -20,8 +20,7 @@ namespace OtimizaSeller.API.Application.Services
             _auth = auth;
         }
 
-
-        private async Task<Usuario> Register(RegisterUsuarioReq dto) 
+        private async Task<Usuario> CheckUsuario(RegisterUsuarioReq dto) 
         {
             string nome;
             string email;
@@ -71,7 +70,7 @@ namespace OtimizaSeller.API.Application.Services
         public async Task<OtimizaSellerRes<DetailsUsuarioRes>> RegisterClienteAsync(RegisterUsuarioReq dto)
         {
 
-            Usuario usuario = await Register(dto);
+            Usuario usuario = await CheckUsuario(dto);
 
             Cliente cliente = new()
             {
@@ -98,6 +97,54 @@ namespace OtimizaSeller.API.Application.Services
                 throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
 
             return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuario.ToResponse(), "Usuário registrado com sucesso!");
+        }
+
+        public async Task<OtimizaSellerRes<DetailsUsuarioRes>> UpdateUsuarioAsync(UpdateUsuarioReq dto) 
+        {
+            string nome;
+            string email;
+
+            if (dto == null)
+                throw new ArgumentNullException(nameof(dto));
+
+            if (dto.Nome == null)
+                throw new RequisicaoInvalidaException("O nome é obrigatório!");
+
+            nome = dto.Nome.Replace("@[^a-zA-Z]", "").Trim();
+            email = dto.Email.Replace("@[^a-zA-Z]", "");
+
+            if (string.IsNullOrWhiteSpace(email))
+                throw new RequisicaoInvalidaException("É necessário preencher o seu e-mail!");
+
+            Usuario? usuario = await _repository.GetByIdAsync(dto.IdUsuario);
+
+            if (usuario == null)
+                throw new RequisicaoInvalidaException("Não foi possível encontrar um usuário para este ID.");
+
+            if (string.IsNullOrWhiteSpace(dto.Nome))
+                throw new RequisicaoInvalidaException("É necessário preencher o nome produto!");
+
+            if (string.IsNullOrWhiteSpace(dto.Senha))
+                throw new RequisicaoInvalidaException("É necessário criar uma senha!");
+
+            if (string.IsNullOrWhiteSpace(dto.ConfirmaSenha) || dto.ConfirmaSenha == dto.Senha)
+                throw new RequisicaoInvalidaException("Confirmação inválida! As senhas devem ser iguais.");
+
+            _auth.CriptSenha(dto.Senha, out byte[] senhaHash, out byte[] senhaSalt);
+
+            Usuario usuarioAtualizado = new()
+            {
+                NomeUsuario = dto.Nome,
+                SenhaHash = senhaHash,
+                SenhaSalt = senhaSalt,
+                Email = email,
+                Ativo = dto.Ativo,
+                DataUltimaAlteracao = DateTime.UtcNow
+            };
+
+            await _repository.UpdateAsync(usuarioAtualizado);
+
+            return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuarioAtualizado.ToResponse(), "Usuário atulizado com sucesso!");
         }
     }
 }
