@@ -51,12 +51,14 @@ namespace OtimizaSeller.API
             builder.Services.AddScoped<IEstoqueRepository, EstoqueRepository>();
             builder.Services.AddScoped<IHistoricoVendasRepository, HistoricoVendasRepository>();
             builder.Services.AddScoped<IUsuarioRepository, UsuarioRepository>();
+            builder.Services.AddScoped<IVendaRepository, VendaRepository>();
 
             // Add service scopeds 
             //builder.Services.AddScoped<IEstoqueService, EstoqueService>();
             builder.Services.AddScoped<IHistoricoVendasService, HistoricoVendasService>();
             builder.Services.AddScoped<IEstoqueService, EstoqueService>();
             builder.Services.AddScoped<IUsuarioService, UsuarioService>();
+            builder.Services.AddScoped<IVendaService, VendaService>();
 
             builder.Services.AddScoped<IOtimizaSellerAuthentication, OtimizaSellerAuthentication>();
 
