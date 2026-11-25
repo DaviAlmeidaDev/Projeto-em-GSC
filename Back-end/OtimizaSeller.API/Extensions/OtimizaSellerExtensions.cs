@@ -52,5 +52,15 @@ namespace OtimizaSeller.API.Extensions
             Email = u.Email,
             Ativo = u.Ativo
         };
+        //Vendas
+        public static DetailsVendaRes ToResponse(this Venda v) => new()
+        {
+            IdVenda = v.IdVenda,
+            IdEstoque = v.IdEstoque,
+            IdProduto = v.IdProduto,
+            DataVenda = v.DataVenda,
+            CustoUnitario = v.CustoUnitario,
+            QuantidadeVendida = v.QuantidadeVendida
+        };
     }
 }
