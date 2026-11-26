@@ -12,6 +12,7 @@ import { CampoInput } from './models/campo-input';
 })
 export class RegistrarDinamicoForm<T> implements OnInit {
   campos = input<CampoInput[]>()
+  nomeButton = input<string>()
   objeto = input<T>()
   onSubmit = output<T>()
 
