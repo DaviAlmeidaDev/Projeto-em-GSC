@@ -1,4 +1,5 @@
-import { Component, signal, inject } from '@angular/core';
+import { Component, signal } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { UsuarioService } from '../../../services/usuario/usuario.service';
 
@@ -6,7 +7,6 @@ import { RegisterUsuarioReq } from '../../../models/requests/register-usuario-re
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
-import { Router } from '@angular/router';
 
 @Component({
   imports: [RegistrarDinamicoForm],
@@ -23,9 +23,7 @@ export class ClienteNovo {
     { nomeCampoReq: 'confirmaSenha', nomeCampoExibir: 'Confirmar senha', placeholderCampo: 'As senhas devem ser iguais', typeCampo: 'text' }
   ])
 
-  private router = inject(Router)
-
-  constructor(private service: UsuarioService) { }
+  constructor(private service: UsuarioService, private router: Router) { }
 
   onSubmit(dto: RegisterUsuarioReq) {
     this.service.registerCliente(dto).subscribe({
