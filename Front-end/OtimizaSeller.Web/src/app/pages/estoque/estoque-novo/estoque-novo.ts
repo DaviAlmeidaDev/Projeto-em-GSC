@@ -14,6 +14,7 @@ import { CampoInput } from '../../../components/registrar-dinamico-form/models/c
   templateUrl: './estoque-novo.html',
 })
 export class EstoqueNovo {
+  nomeButton = signal<string>('Enviar')
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
     { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'text' },

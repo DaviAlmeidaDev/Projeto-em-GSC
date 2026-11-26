@@ -7,10 +7,12 @@ import { ClienteNovo } from './pages/usuario/cliente-novo/cliente-novo';
 import { ImportarVendas } from './pages/importar-vendas/importar-vendas';
 
 import { authGuard } from './pages/usuario/login/auth-guard/auth-guard';
+import { Login } from './pages/usuario/login/login';
 
 export const routes: Routes = [
-    // { path: '', redirectTo: 'importar-vendas', pathMatch: 'full' },
+    { path: '', redirectTo: 'login', pathMatch: 'full' },
     { path: 'usuario/cliente/novo', component: ClienteNovo },
+    { path: 'login', component: Login },
 
 
     { path: 'estoque', component: Estoque, canActivate: [authGuard] },

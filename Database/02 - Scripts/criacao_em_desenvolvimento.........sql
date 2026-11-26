@@ -29,7 +29,7 @@ BEGIN
 		,nm_cliente			VARCHAR(50) NOT NULL
 		,fl_ativo			BIT NOT NULL
 		,dt_criacao			DATE NOT NULL
-		,dt_ult_alteracao	SMALLDATETIME
+		,dt_ult_alteracao	DATETIME
 	)
 
 	ALTER TABLE t_cliente
@@ -41,8 +41,38 @@ END
 
 IF NOT EXISTS
 (
-	SELECT 1
-	FROM sys.tables 
+	SELECT *
+	FROM sys.tables
+	WHERE 
+		name = 't_usuario'
+		AND schema_id = 1
+)
+BEGIN
+	CREATE TABLE dbo.t_usuario
+	(
+		 id_usuario			INT IDENTITY(1, 1)
+		,nm_usuario			VARCHAR(150) NOT NULL
+		,nm_email			VARCHAR(300)
+		,bin_senha_hash		VARBINARY(Max)
+		,bin_senha_salt		VARBINARY(Max)
+		,id_cliente			INT NOT NULL
+		,fl_ativo			BIT NOT NULL
+		,dt_criacao			DATE NOT NULL
+		,dt_ult_alteracao	DATETIME
+	)
+
+	ALTER TABLE dbo.t_usuario
+	ADD
+		 CONSTRAINT [PK_t_usuario(id_usuario)] PRIMARY KEY (id_usuario)
+		,CONSTRAINT [FK_t_usuario_X_t_cliente(id_cliente)] FOREIGN KEY (id_cliente) REFERENCES dbo.t_cliente(id_cliente)
+
+	PRINT 'Tabela "t_usuario" criada.'
+END
+
+IF NOT EXISTS
+(
+	SELECT *
+	FROM sys.tables
 	WHERE 
 		name = 't_estoque'
 		AND schema_id = 1
@@ -66,11 +96,10 @@ BEGIN
 	PRINT 'Tabela "t_estoque" criada.'
 END
 
-
-IF  NOT EXISTS
+IF NOT EXISTS
 (
-	SELECT 1
-	FROM sys.tables 
+	SELECT *
+	FROM sys.tables
 	WHERE 
 		name = 't_produto'
 		AND schema_id = 1
@@ -83,6 +112,9 @@ BEGIN
 	  ,nm_produto			VARCHAR(100) NOT NULL
 	  ,ds_produto			VARCHAR(100)
 	  ,vl_custo_unitario	DECIMAL(10,2)
+	  ,qt_atual				INT
+	  ,qt_minima			INT
+	  ,qt_maxima			INT
 	  ,fl_ativo				BIT
 	  ,dt_ult_alteracao		DATETIME
 	  ,dt_criacao			DATE
@@ -96,41 +128,4 @@ BEGIN
 	REFERENCES t_estoque(id_estoque)
 
 	PRINT 'Tabela "t_produto" criada.'
-END
-
-
-IF  NOT EXISTS
-(
-	SELECT 1
-	FROM sys.tables 
-	WHERE 
-		name = 't_estoque_produto'
-		AND schema_id = 1
-)
-BEGIN
-	CREATE TABLE dbo.t_estoque_produto 
-	(
-	   id_estoque_produto		INT IDENTITY(1,1) NOT NULL
-	  ,id_estoque				INT NOT NULL
-	  ,id_produto				INT NOT NULL
-	  ,qt_atual					INT NOT NULL
-	  ,qt_minima				INT NOT NULL
-	  ,qt_maxima				INT NOT NULL
-	  ,dt_ult_atualizacao		DATETIME 
-	)
-
-	ALTER TABLE t_estoque_produto
-	ADD CONSTRAINT [PK_t_estoque_produto(id_estoque_produto)] PRIMARY KEY (id_estoque_produto)
-
-	ALTER TABLE t_estoque_produto 
-	ADD CONSTRAINT [FK_t_estoque_X_t_produto(id_estoque)] 
-	FOREIGN KEY (id_estoque) 
-	REFERENCES t_estoque(id_estoque)
-
-	ALTER TABLE t_estoque_produto 
-	ADD CONSTRAINT [FK_t_estoque_produto_X_t_produto(id_produto)] 
-	FOREIGN KEY (id_produto) 
-	REFERENCES t_produto(id_produto)
-
-	PRINT 'Tabela "t_estoque_produto" criada.'
 END

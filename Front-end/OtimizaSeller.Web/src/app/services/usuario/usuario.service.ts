@@ -26,7 +26,7 @@ export class UsuarioService {
     }
 
     registerCliente(dto: RegisterUsuarioReq): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
-        return this.http.post<OtimizaSellerRes<DetailsUsuarioRes>>(this.apiUrl, dto)
+        return this.http.post<OtimizaSellerRes<DetailsUsuarioRes>>(`${this.apiUrl}cliente`, dto)
     }
 
     getDetails(idUsuario: number): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {

@@ -1,1 +1,5 @@
-<p>login works!</p>
+<app-registrar-dinamico-form [campos]="campos()" [nomeButton]="nomeButton()" (onSubmit)="onSubmit($event)" />
+
+<a routerLink="/usuario/cliente/novo">
+    Criar conta
+</a>
