@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
 using OtimizaSeller.API.Application.Services.Interface;
+using System.Security.Claims;
 
 namespace OtimizaSeller.API.Controllers
 {
@@ -14,16 +16,21 @@ namespace OtimizaSeller.API.Controllers
 
         public EstoqueController(IEstoqueService service) => _service = service;
 
-        [HttpPost("register")]
+        [HttpPost("produto")]
+        [Authorize]
         public async Task<ActionResult> Register(RegisterProdutoReq request)
         {
+            int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+            request.IdUsuario = idUsuarioClaim;
+
             OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.RegisterProdutoAsync(request);
 
             return Ok(resultado);
         }
 
 
-        [HttpGet("getprodutodetails/{idProduto}")]
+        [HttpGet("produto/{idProduto}")]
+        [Authorize]
         public async Task<ActionResult> GetProdutoDetailsById(int idProduto)
         {
             OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.GetProdutoDetailsByIdAsync(idProduto);
@@ -32,6 +39,7 @@ namespace OtimizaSeller.API.Controllers
         }
 
         [HttpGet("list")]
+        [Authorize]
         public async Task<ActionResult> List([FromQuery] GetDetailsEstoqueReq request)
         {
             OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>> resultado = await _service.ListEstoqueAsync(request);
@@ -39,7 +47,8 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
-        [HttpPut("update")]
+        [HttpPut("produto")]
+        [Authorize]
         public async Task<ActionResult> Update(DetailsProdutoRes request)
         {
             OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.UpdateProdutoDetailsAsync(request);
@@ -47,7 +56,8 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
-        [HttpDelete("remove/{idProduto}")]
+        [HttpDelete("produto/{idProduto}")]
+        [Authorize]
         public async Task<ActionResult> Remove(int idProduto)
         {
             OtimizaSellerRes<int> resultado = await _service.RemoveProdutoAsync(idProduto);

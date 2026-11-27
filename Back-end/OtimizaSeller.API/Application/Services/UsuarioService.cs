@@ -14,11 +14,13 @@ namespace OtimizaSeller.API.Application.Services
     public class UsuarioService : IUsuarioService
     {
         private readonly IUsuarioRepository _repository;
+        private readonly IEstoqueRepository _estoque;
         private readonly IOtimizaSellerAuthentication _auth;
 
-        public UsuarioService(IUsuarioRepository repository, IOtimizaSellerAuthentication auth) 
+        public UsuarioService(IUsuarioRepository repository, IEstoqueRepository estoque,IOtimizaSellerAuthentication auth) 
         {
             _repository = repository;
+            _estoque = estoque;
             _auth = auth;
         }
 
@@ -50,7 +52,7 @@ namespace OtimizaSeller.API.Application.Services
             if (string.IsNullOrWhiteSpace(dto.Senha))
                 throw new RequisicaoInvalidaException("É necessário criar uma senha!");
 
-            if (string.IsNullOrWhiteSpace(dto.ConfirmaSenha) || dto.ConfirmaSenha == dto.Senha)
+            if (string.IsNullOrWhiteSpace(dto.ConfirmaSenha) || dto.ConfirmaSenha != dto.Senha)
                 throw new RequisicaoInvalidaException("Confirmação inválida! As senhas devem ser iguais.");
 
             _auth.CriptSenha(dto.Senha, out byte[] senhaHash, out byte[] senhaSalt);
@@ -106,9 +108,21 @@ namespace OtimizaSeller.API.Application.Services
             };
 
             await _repository.AddClienteAsync(cliente);
+
             usuario.IdCliente = cliente.IdCliente;
 
-              await _repository.AddAsync(usuario);
+            await _repository.AddAsync(usuario);
+
+            if (cliente.IdCliente < 0)
+                throw new RequisicaoInvalidaException("ID do cliente está inválido!");
+
+            Estoque estoque = new()
+            {
+                IdCliente = cliente.IdCliente,
+                DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
+            };
+
+            await _estoque.AddAsync(estoque);
 
             return OtimizaSellerRes<DetailsUsuarioRes>.Sucesso(usuario.ToResponse(), "Cliente registrado com sucesso!");
         }

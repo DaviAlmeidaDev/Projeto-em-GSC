@@ -29,7 +29,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         public async Task<Estoque?> GetByIdClienteAsync(int idCliente) 
         {
             return await (from estoque in _dbContext.Estoques
-                          where estoque.IdEstoque == idCliente
+                          where estoque.IdCliente == idCliente
                           select estoque).FirstOrDefaultAsync();
         }
 

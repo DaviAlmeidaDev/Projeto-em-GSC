@@ -1,7 +1,6 @@
 import { inject, Injectable, Service } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
 
 import { environment } from '../../../environments/environment.development';
 
@@ -12,7 +11,6 @@ import { OtimizaSellerRes } from '../../models/responses/otimiza-seller-res';
 import { OtimizaSellerPageRes } from '../../models/responses/otimiza-seller-page-res';
 import { DetailsProdutoRes } from '../../models/responses/details-produto-res';
 
-
 @Injectable({
     providedIn: 'root'
 })
@@ -22,22 +20,31 @@ export class EstoqueService {
     constructor(private http: HttpClient) { }
 
     register(dto: RegisterProdutoReq): Observable<OtimizaSellerRes<DetailsProdutoRes>> {
-        return this.http.post<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}register`, dto)
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.post<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}produto`, dto, { headers })
     }
 
     list(idUsuario: number, pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> {
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
         const params = new HttpParams()
             .set('idUsuario', idUsuario)
             .set('pageNumber', pageNumber)
 
-        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>(`${this.apiUrl}list`, { params })
+
+        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>>(`${this.apiUrl}list`, { headers, params })
     }
 
-    getProdutoDetails(idProduto: number): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
+    getProdutoDetails(idProduto: number): Observable<OtimizaSellerRes<DetailsProdutoRes>> {
         return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}getprodutodetails/${idProduto}`)
     }
 
-    update(dto: DetailsProdutoRes): Observable<OtimizaSellerRes<DetailsProdutoRes>>{
+    update(dto: DetailsProdutoRes): Observable<OtimizaSellerRes<DetailsProdutoRes>> {
         return this.http.put<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}update`, dto)
     }
 

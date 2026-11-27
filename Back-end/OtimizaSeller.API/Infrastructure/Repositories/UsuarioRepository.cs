@@ -28,6 +28,8 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return await _dbContext.Usuarios.FindAsync(idUsuario);
         }
 
+        //public async Task<Usuario?> GetByIdAsync(int idUsuario)
+
         public async Task<Usuario?> GetByEmail(string email)
         {
             return await (from usuario in _dbContext.Usuarios

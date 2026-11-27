@@ -2,7 +2,7 @@
 {
     public class RegisterProdutoReq
     {
-        public required int IdUsuario { get; set; }
+        public int IdUsuario { get; set; }
         public required string NomeProduto { get; set; }
         public string? DescricaoProduto { get; set; }
         public required int QuantidadeAtual { get; set; }

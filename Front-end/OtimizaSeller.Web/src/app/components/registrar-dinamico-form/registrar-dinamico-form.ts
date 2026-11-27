@@ -16,16 +16,16 @@ export class RegistrarDinamicoForm<T> implements OnInit {
   objeto = input<T>()
   onSubmit = output<T>()
 
+  idUsuario = localStorage.getItem('idUsuario')
+
   registrarDinamicoForm = new FormGroup({
   })
-
   ngOnInit(): void {
     this.campos()!.forEach(campo => {
       const valorObjeto = this.objeto() as Record<string, any> | undefined
       const valorCampo = valorObjeto ? valorObjeto[campo.nomeCampoReq] : null
       this.registrarDinamicoForm.addControl(campo.nomeCampoReq, new FormControl(valorCampo))
     })
-    this.registrarDinamicoForm.addControl('idUsuario', new FormControl(1))
   }
 
   submit() {

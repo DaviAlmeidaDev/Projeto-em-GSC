@@ -16,13 +16,14 @@ namespace OtimizaSeller.API.Application.Services
     public class EstoqueService : IEstoqueService
     {
         private readonly IEstoqueRepository _repository;
+        private readonly IUsuarioRepository _usuario;
 
-        public EstoqueService(IEstoqueRepository repository)
+        public EstoqueService(IEstoqueRepository repository, IUsuarioRepository usuario)
         {
             _repository = repository;
+            _usuario = usuario;
         }
-            
-        
+
         public async Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto) 
         {
             if (dto == null)
@@ -77,9 +78,19 @@ namespace OtimizaSeller.API.Application.Services
             if (dto.CustoUnitario <= 0)
                 throw new RequisicaoInvalidaException("É necessário preencher a capacidade máxima!");
 
+            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
+
+            if (usuario == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
+
+            Estoque? estoque = await _repository.GetByIdClienteAsync(usuario.IdCliente);
+            
+            if (estoque == null)
+                throw new NaoEncontradoException("Não foi possível encontrar estoque para este ID!");
+
             Produto produto = new()
             {
-                IdEstoque = 1,
+                IdEstoque = estoque.IdEstoque,
                 NomeProduto = nomeProduto,
                 DescricaoProduto = dto.DescricaoProduto?.Trim().ToLower(),
                 CustoUnitario = dto.CustoUnitario,
