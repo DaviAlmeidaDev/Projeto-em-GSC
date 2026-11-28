@@ -32,11 +32,6 @@ export class Estoque implements OnInit {
     this.onList(1, 1)
   }
 
-  onPageChange(newPage: number) {
-    this.pageNumber.set(newPage)
-    this.onList(1, newPage)
-  }
-
   onList(idUsuario: number, pageNumber: number) {
     this.service.list(idUsuario, pageNumber).subscribe(response => {
       const dados = response.dados
@@ -50,6 +45,12 @@ export class Estoque implements OnInit {
     })
   }
 
+  onPageChange(newPage: number) {
+    this.pageNumber.set(newPage)
+    this.onList(1, newPage)
+  }
+
+
   onRemove(produto: ListProuto) {
     const idProduto = produto.idProduto
 
@@ -58,10 +59,6 @@ export class Estoque implements OnInit {
         const dados = res.dados
         const mesagem = res.menssagem
         const status = res.status
-
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
       },
 
       error: (err) => {
@@ -69,9 +66,6 @@ export class Estoque implements OnInit {
         const mesagem = err.error.menssagem
         const status = err.error.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
       }
     })
   }

@@ -1,4 +1,5 @@
 ﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Wordprocessing;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
@@ -14,10 +15,12 @@ namespace OtimizaSeller.API.Application.Services
     public class HistoricoVendasService : IHistoricoVendasService
     {
         private readonly IHistoricoVendasRepository _repository;
+        private readonly IUsuarioRepository _usuario;
 
-        public HistoricoVendasService(IHistoricoVendasRepository repository) 
+        public HistoricoVendasService(IHistoricoVendasRepository repository, IUsuarioRepository usuario) 
         {
             _repository = repository;
+            _usuario = usuario;
         }
 
         public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq newHistoricoVendas)
@@ -60,19 +63,36 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas retornado com sucesso.");
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>>> GetAllBatchsDetailsByIdAsync(int idCliente)
+        public async Task<OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>> GetAllBatchsDetailsAsync(GetAllBatchsDetailsReq dto)
         {
-            if (idCliente <= 0)
+            if (dto.idUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de cliente é obrigatório!");
 
-            List<HistoricoVendasLote?> historicosVendasLotes = await _repository.GetAllBatchsByIdAsync(idCliente);
+            Usuario? usuario = await _usuario.GetByIdAsync(dto.idUsuario);
+            
+            if (usuario == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
+
+            int pageSize = 5;
+
+            List<HistoricoVendasLote?> historicosVendasLotes = await _repository.GetAllBatchsByIdAsync(usuario.IdCliente, dto.pageNumber, pageSize);
 
             if (historicosVendasLotes == null)
                 throw new NaoEncontradoException("Ainda não foi realizado nehuma importação!");
 
+            int pageCount = await _repository.CountBatchsByIdAsync(usuario.IdCliente);
+           
             List<DetailsHistoricoVendasLoteRes> detailsHistoricosVendasLotesRes = historicosVendasLotes.Select(h => h!.ToResponse()).ToList();
 
-            return OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>>.Sucesso(detailsHistoricosVendasLotesRes, "Importações de historico de vendas retornado com sucesso.");
+            OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes> pages = new()
+            {
+                Page = detailsHistoricosVendasLotesRes,
+                PageNumber = dto.pageNumber,
+                PageSize = pageSize,
+                PageCount = (int)Math.Ceiling(pageCount / (double) pageSize)
+            };
+
+            return OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>.Sucesso(pages, "Importações de historico de vendas retornado com sucesso.");
         }
 
         public async Task RemoveAsync(GetDetailsHistoricoVendasReq removeHistoricoVendas) 

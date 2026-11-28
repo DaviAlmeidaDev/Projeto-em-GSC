@@ -1,8 +1,10 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
 using OtimizaSeller.API.Application.Services.Interface;
+using System.Security.Claims;
 
 namespace OtimizaSeller.API.Controllers
 {
@@ -15,6 +17,7 @@ namespace OtimizaSeller.API.Controllers
         public HistoricoVendasController(IHistoricoVendasService service) => _service = service;
 
         [HttpPost()]
+        [Authorize]
         public async Task<ActionResult> Register(RegisterHistoricoVendasReq request) 
         {
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.RegisterAsync(request);
@@ -23,6 +26,7 @@ namespace OtimizaSeller.API.Controllers
         }
 
         [HttpGet()]
+        [Authorize] 
         public async Task<ActionResult> GetDetailsByIds(GetDetailsHistoricoVendasReq request) 
         {
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.GetDetailsByIdAsync(request);
@@ -31,9 +35,13 @@ namespace OtimizaSeller.API.Controllers
         }
 
         [HttpGet("batch")]
-        public async Task<ActionResult> GetAllBatchsDetailsById(int idCliente)
+        [Authorize]
+        public async Task<ActionResult> GetAllBatchsDetails([FromQuery] GetAllBatchsDetailsReq request)
         {
-            OtimizaSellerRes<List<DetailsHistoricoVendasLoteRes>> resultado = await _service.GetAllBatchsDetailsByIdAsync(idCliente);
+            int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+            request.idUsuario = idUsuarioClaim;
+
+            OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>> resultado = await _service.GetAllBatchsDetailsAsync(request);
 
             return Ok(resultado);
         }
@@ -43,7 +51,8 @@ namespace OtimizaSeller.API.Controllers
         como o método Register, o método foi desenvolvido de forma miníma,
         visto que, para estar completo, depende da conclusão de outros módulos.
         */
-        [HttpDelete()] 
+        [HttpDelete()]
+        [Authorize]
         public async Task Remove(GetDetailsHistoricoVendasReq request) 
         {
             await _service.RemoveAsync(request);

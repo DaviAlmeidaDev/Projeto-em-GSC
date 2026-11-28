@@ -18,46 +18,41 @@ import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico
 export class ImportarVendas implements OnInit {
   tabelaColunas = signal<string[]>(['Número de Importação', 'Data de Importação'])
   tabelaLinhas = signal<DetailsHistoricoVendasLoteRes[]>([])
+  pageNumber = signal<number>(1)
+  pageSize = signal<number>(0)
+  pageCount = signal<number>(0)
 
   titulo = signal<string>('Importar Vendas')
   descricao = signal<string>('Envie sua planilha com os registros diários de vendas.')
 
   constructor(private service: ImportarVendasService) { }
 
-  ngOnInit(): void {
-    this.service.getallbatchsdetailsbyid(1).subscribe(response => {
-      const dados = response.dados
-      const mensagem = response.menssagem
-      const status = response.status
+  ngOnInit() {
+    this.onList(1)
+  }
 
-      this.tabelaLinhas.set(dados)
+  onList(pageNumber: number) {
+    this.service.getallbatchsdetailsbyid(pageNumber).subscribe({
+      next: (res) => {
+        const dados = res.dados
+        const page = res.dados.page
+        const mensagem = res.menssagem
+        const status = res.status
+
+        this.pageSize.set(dados.pageSize)
+        this.pageCount.set(dados.pageCount)
+        // this.tabelaLinhas.set(page.map(d =>))
+      },
+      error: (err) => {
+        const dados = err.error.dados
+        const mensagem = err.error.menssagem
+        const status = err.error.status
+      }
     })
   }
 
-  register(event: Event): void {
-    const target = event.target as HTMLInputElement
-    const arquivos = target.files
-
-    if (!arquivos || !arquivos[0]) {
-      const mensagem = 'Escolha uma planilha do tipo "xlsx"!'
-
-      return
-    }
-
-    const formData = new FormData()
-    formData.append('arquivo', arquivos[0])
-    formData.append('idUsuario', '1')
-
-    this.service.register(formData).subscribe(response => {
-      const dados = response.dados
-      const mensagem = response.menssagem
-      const status = response.status
-
-      if (status == false) {
-        status
-
-        return
-      }
-    })
+  onPageChange(newPage: number) {
+    this.pageNumber.set(newPage)
+    this.onList(newPage)
   }
 }

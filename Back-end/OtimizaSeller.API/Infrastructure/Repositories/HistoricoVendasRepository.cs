@@ -24,9 +24,12 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<List<HistoricoVendasLote?>> GetAllBatchsByIdAsync(int idCliente)
+        public async Task<List<HistoricoVendasLote?>> GetAllBatchsByIdAsync(int idCliente, int pageNumber, int pageSize)
         {
             List<HistoricoVendasLote?> resultado = await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
+                                                          .Skip((pageNumber - 1) * pageSize)
+                                                          .Take(pageSize)
+                                                          .AsNoTracking()
                                                           where historicoVendasLote.IdCliente == idCliente
                                                           select historicoVendasLote).ToListAsync();
 
@@ -44,6 +47,13 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
                                                       select historicoVendas).ToListAsync();
 
             return resultado;
+        }
+
+        public async Task<int> CountBatchsByIdAsync(int idCliente) 
+        {
+            return await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
+                          where historicoVendasLote.IdCliente == idCliente
+                          select historicoVendasLote).CountAsync();
         }
 
         //public async Task<List<HistoricoVendas>> GetAllAsync(int idCliente) 

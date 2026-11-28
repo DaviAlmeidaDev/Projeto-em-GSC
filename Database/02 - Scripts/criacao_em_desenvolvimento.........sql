@@ -129,3 +129,65 @@ BEGIN
 
 	PRINT 'Tabela "t_produto" criada.'
 END
+
+IF NOT EXISTS
+(
+	SELECT *
+	FROM sys.tables
+	WHERE 
+		name = 't_historico_venda_lote'
+		AND schema_id = 1
+)
+BEGIN
+	CREATE TABLE dbo.t_historico_venda_lote 
+	(
+	   id_venda_lote		INT IDENTITY(1,1) NOT NULL
+	  ,id_cliente			INT NOT NULL
+	  ,dt_criacao			INT NOT NULL
+	)
+	ALTER TABLE dbo.t_historico_venda_lote
+	ADD CONSTRAINT [PK_t_historico_venda_lote(id_venda_lote)] PRIMARY KEY (id_venda_lote)
+
+	ALTER TABLE dbo.t_historico_venda_lote
+	ADD CONSTRAINT [FK_t_historico_venda_lote_X_t_cliente(id_cliente)]
+	FOREIGN KEY (id_cliente)
+	REFERENCES t_cliente(id_cliente)
+
+	PRINT 'Tabela "t_historico_venda_lote" criada.'
+
+END
+
+IF NOT EXISTS
+(
+	SELECT *
+	FROM sys.tables
+	WHERE 
+		name = 't_historico_venda'
+		AND schema_id = 1
+)
+BEGIN
+	CREATE TABLE t_historico_venda 
+	(
+	   id_venda			 INT IDENTITY(1,1) NOT NULL
+	  ,id_venda_lote	 INT NOT NULL
+	  ,id_produto		 INT NOT NULL
+	  ,dt_venda			 INT NOT NULL
+	  ,qt_vendida		 INT NOT NULL
+	  ,vl_custo_unitario DECIMAL(10,2) NOT NULL
+	)
+	ALTER TABLE t_historico_venda
+	ADD CONSTRAINT [PK_t_historico_venda(id_venda)] PRIMARY KEY (id_venda)
+
+	ALTER TABLE t_historico_venda
+	ADD CONSTRAINT [FK_t_historico_venda_X_t_historico_venda_lote(id_venda_lote)]
+	FOREIGN KEY (id_venda_lote)
+	REFERENCES t_historico_venda_lote(id_venda_lote)
+
+	ALTER TABLE t_historico_venda
+	ADD CONSTRAINT [FK_t_historico_venda_X_t_produto(id_produto)]
+	FOREIGN KEY (id_produto)
+	REFERENCES t_produto(id_produto)
+	
+	PRINT 'Tabela "t_historico_venda" criada.'
+END
+
