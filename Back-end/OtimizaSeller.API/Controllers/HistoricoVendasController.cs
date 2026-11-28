@@ -16,10 +16,14 @@ namespace OtimizaSeller.API.Controllers
 
         public HistoricoVendasController(IHistoricoVendasService service) => _service = service;
 
-        [HttpPost()]
+        [HttpPost("importar")]
         [Authorize]
         public async Task<ActionResult> Register(RegisterHistoricoVendasReq request) 
         {
+            int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+
+            request.IdUsuario = idUsuarioClaim;
+
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.RegisterAsync(request);
             
             return Ok(resultado);

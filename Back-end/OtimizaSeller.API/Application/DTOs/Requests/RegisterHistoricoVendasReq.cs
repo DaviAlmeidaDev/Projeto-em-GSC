@@ -3,6 +3,6 @@
     public class RegisterHistoricoVendasReq
     {
         public required IFormFile Arquivo { get; set; }
-        public required int IdUsuario { get; set; }
+        public int IdUsuario { get; set; }
     }
 }

@@ -23,23 +23,28 @@ namespace OtimizaSeller.API.Application.Services
             _usuario = usuario;
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq newHistoricoVendas)
+        public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq dto)
         {
-            if (newHistoricoVendas == null)
+            if (dto == null)
                 throw new ArgumentNullException(nameof(Domain.Entities.HistoricoVendas));
 
-            if (newHistoricoVendas.IdUsuario <= 0)
+            if (dto.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+
+            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
+
+            if (usuario == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
 
             HistoricoVendasLote historicoVendasLote = new() 
             {
-                IdCliente = 1,
+                IdCliente = usuario.IdCliente,
                 DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
             };
 
             await _repository.AddBatchAsync(historicoVendasLote);
 
-            List<HistoricoVendas> planilha = ReadPlanilha(newHistoricoVendas.Arquivo, historicoVendasLote.IdVendaLote);
+            List<HistoricoVendas> planilha = ReadPlanilha(dto.Arquivo, historicoVendasLote.IdVendaLote);
             await _repository.AddAsync(planilha);
 
             List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetByIdsAsync(historicoVendasLote.IdCliente, historicoVendasLote.IdVendaLote);

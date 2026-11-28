@@ -5,7 +5,7 @@ CREATE TABLE dbo.t_historico_venda_lote
 (
    id_venda_lote		INT IDENTITY(1,1) NOT NULL
   ,id_cliente			INT NOT NULL
-  ,dt_criacao			INT NOT NULL
+  ,dt_criacao			DATE NOT NULL
 )
 ALTER TABLE dbo.t_historico_vendas_lote
 ADD CONSTRAINT [PK_t_historico_vendas_lote(id_venda_lote)] PRIMARY KEY (id_venda_lote)

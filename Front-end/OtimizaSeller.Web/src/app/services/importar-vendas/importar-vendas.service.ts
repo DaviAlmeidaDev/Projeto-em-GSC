@@ -26,7 +26,7 @@ export class ImportarVendasService {
             Authorization: `Bearer ${token}`
         })
 
-        return this.http.post<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}`, formData, { headers })
+        return this.http.post<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}importar`, formData, { headers })
     }
 
     getdetailsbyids(getHistoricoVendasReq: GetHistoricoVendasReq): Observable<OtimizaSellerRes<DetailsHistoricoVendasRes[]>> {

@@ -31,6 +31,35 @@ export class ImportarVendas implements OnInit {
     this.onList(1)
   }
 
+  onSubmit(event: Event) {
+    const target = event.target as HTMLInputElement
+    const arquivo = target.files
+
+    if (!arquivo || !arquivo[0]) {
+      const mensagem = 'Escolha uma planilha do tipo "xlsx"!'
+
+      return
+    }
+
+    const formData = new FormData()
+    formData.append('arquivo', arquivo[0])
+
+    this.service.register(formData).subscribe({
+      next: (res) => {
+        const dados = res.dados
+        const mensagem = res.menssagem
+        const status = res.status
+      },
+      error: (err) => {
+        const dados = err.error.dados
+        const mensagem = err.error.menssagem
+        const status = err.error.status
+      }
+    })
+
+
+  }
+
   onList(pageNumber: number) {
     this.service.getallbatchsdetailsbyid(pageNumber).subscribe({
       next: (res) => {

@@ -6,7 +6,7 @@ CREATE TABLE t_historico_venda
    id_venda			 INT IDENTITY(1,1) NOT NULL
   ,id_venda_lote	 INT NOT NULL
   ,id_produto		 INT NOT NULL
-  ,dt_venda			 INT NOT NULL
+  ,dt_venda			 DATE NOT NULL
   ,qt_vendida		 INT NOT NULL
   ,vl_custo_unitario DECIMAL(10,2) NOT NULL
 )
