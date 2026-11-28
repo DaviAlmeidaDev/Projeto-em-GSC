@@ -1,7 +1,7 @@
 /*=============================================================================
 	TABELA HISTÓRICO DE VENDAS: Armazena o histórico de vendas de cada produto
 ===============================================================================*/
-CREATE TABLE dbo.t_historico_vendas_lote 
+CREATE TABLE dbo.t_historico_venda_lote 
 (
    id_venda_lote		INT IDENTITY(1,1) NOT NULL
   ,id_cliente			INT NOT NULL
