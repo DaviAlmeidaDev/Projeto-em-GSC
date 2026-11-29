@@ -10,8 +10,23 @@
         <p class="small">Formatos aceitos: XLSX, XLS e CSV</p>
         <input type="file" id="arquivo" (change)="onSubmit($event)" accept=".xlsx,.xls,.csv">
     </label>
-    <!-- <app-listar-dinamico class="align-self-start" style="font-size: 1.5vh; " chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()" -->
 </div>
-<app-listar-dinamico [log]="log()" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()">
-    [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)">
-</app-listar-dinamico>
+
+<div class="d-flex">
+    <app-card-medio [tituloCard]="tituloCardHistoricos()">
+        <app-listar-dinamico [log]="log()" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()"
+            [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()"
+            (pageChange)="onPageChange($event)">
+        </app-listar-dinamico>
+    </app-card-medio>
+
+    <app-card-medio [tituloCard]="tituloCardEx()">
+
+        <i class="bi bi-check-lg text-success">Teste</i>
+        <i class="bi bi-check-lg text-success">Teste</i>
+        <i class="bi bi-check-lg text-success">Teste</i>
+        <i class="bi bi-check-lg text-success">Teste</i>
+<br>
+<br>
+    </app-card-medio>
+</div>

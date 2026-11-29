@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
 
 @Component({
   imports: [],
@@ -6,4 +6,6 @@ import { Component } from '@angular/core';
   styleUrl: './card-medio.css',
   templateUrl: './card-medio.html',
 })
-export class CardMedio {}
+export class CardMedio {
+  tituloCard = input<string>()
+}

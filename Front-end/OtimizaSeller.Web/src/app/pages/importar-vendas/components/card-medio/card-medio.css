@@ -1,15 +1,24 @@
+:host {
+  display: flex;
+  justify-content: center;
+  width: 50%;
+  flex-shrink: 0;
+}
+
 .card-medio-caixa {
-    p {
-        margin: 0;
-        line-height: 5vh;
+    margin-top: 3vh;
+    background-color: rgba(33, 37, 41, 0.85);
+    
+    height: 35vh;
+    width: 80%;
+
+    border-radius: 15px; 
+    .titulo-card {
+        margin-left: 2%;
+        color: #cfcfcf;
+
+        font-size: 2.3vh;
+        margin-bottom:8vh;
+        line-height: 0vh;
     }
-
-    background-color:burlywood;
-
-    height: 50vh;
-    width: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
 }

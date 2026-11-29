@@ -1,27 +1,22 @@
 .listar-dinamico-caixa {
-    background-color: #9c3e3e;
-    /* width: 95%; */
-        /* border-radius: 20px; */
 
+    height: 58vh;
     display: flex;
     justify-content: center;
     flex-direction: column;
     align-items: center;
-    /* border-radius: 15px; */
-    background-color: rgba(33, 37, 41, 0.85);
 
     .table-bordered {
         width: 94%;
         border-radius: 15px;
 
-     /* font-size: 1VH; */
+        /* font-size: 1VH; */
 
         text-align: center;
         overflow: hidden;
     }
 
-    /* .numero-p{
-        margin-left: 10px !important;
+    .page-link {
+        color: #fff !important;
     }
-     */
 }

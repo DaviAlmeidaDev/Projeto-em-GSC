@@ -41,7 +41,8 @@ export class Estoque implements OnInit {
 
       this.pageSize.set(dados.pageSize)
       this.pageCount.set(dados.pageCount)
-      this.tabelaLinhas.set(page.map(d => ToProdutoListMapper.ToProdutoList(d)));
+      this.tabelaLinhas.set(page.map(d => ToProdutoListMapper.ToProdutoList(d)))
+
     })
   }
 
@@ -49,7 +50,6 @@ export class Estoque implements OnInit {
     this.pageNumber.set(newPage)
     this.onList(1, newPage)
   }
-
 
   onRemove(produto: ListProuto) {
     const idProduto = produto.idProduto
@@ -65,10 +65,7 @@ export class Estoque implements OnInit {
         const dados = err.error.dados
         const mesagem = err.error.menssagem
         const status = err.error.status
-
       }
     })
   }
-
-
 }

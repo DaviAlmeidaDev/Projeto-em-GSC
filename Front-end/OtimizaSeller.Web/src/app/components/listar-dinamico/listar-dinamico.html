@@ -1,8 +1,8 @@
-<div class="listar-dinamico-caixa ">
+<div class="listar-dinamico-caixa" [style.height.vh]="log()== 1? '10':null">
 
-    <table class="table table-bordered mb-0" [class.w-25]="log()==1" [class.table-sm]="log()==1"
-        [style.font-size.vh]="log()== 1? '1.5':null">
-        <thead>
+    <table class="table table-bordered table-striped table-hover mb-0" [class.w-5]="log()==1"
+        [class.table-sm]="log()==1" [style.font-size.vh]="log()== 1? '1.5':null">
+        <thead table-dark>
             <tr>
                 @for(coluna of colunas(); track coluna)
                 {
@@ -37,25 +37,24 @@
     </table>
 
 </div>
-<nav aria-label="..." class="numero-p align-self-start" style="margin-left: 3%;" >
-    <ul class="pagination justify-content-start"
-    [class.pagination-sm]="log()==1">
-        <button class="page-link" (click)="previousPage()" [disabled]="pageNumber() <= 1">
+
+<br>
+<br>
+<nav aria-label="Page navigation example" style="margin-left: 3%;">
+    <ul class="pagination" [class.pagination-sm]="log()== 1">
+        <a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" [class.disabled]="pageNumber() <= 1"
+            (click)="previousPage()">
             Previous
-        </button>
-
+        </a>
+        <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">1</a></li>
+        <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">2</a></li>
+        <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">3</a></li>
         <li class="page-item">
-            <a class="page-link">1</a>
+            <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
+                [class.disabled]="pageNumber() == pageCount()">
+                Next
+                
+            </a>
         </li>
-        <li class="page-item active">
-            <a class="page-link" aria-current="page">2</a>
-        </li>
-        <li class="page-item">
-            <a class="page-link">3</a>
-        </li>
-
-        <button class="page-link" (click)="nextPage()" [disabled]="pageNumber() == pageCount()">
-            Next
-        </button>
     </ul>
 </nav>
