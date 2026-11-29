@@ -1,16 +1,17 @@
 <app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
 </app-titulo-dinamico>
-
 <div class="importar-caixa">
-    <svg lucideCloudUpload></svg>
-    <p>Arraste e solte seu arquivo aqui<br>ou<br></p>
+    <label for="arquivo" class="importar-upload rounded-3">
 
-    <label for="arquivo">Selecionar planilha</label>
-    <input type="file" id="arquivo" (change)="onSubmit($event)" accept=".xlsx,.xls,.csv">
-    <span class="formatos">Formatos aceitos: XLSX, XLS e CSV</span>
+        <svg lucideCloudUpload></svg>
+        <p class="fw-bold mb-1">Arraste e solte seu arquivo aqui</p>
+        <p class="mb-1">Ou</p>
+        <p class="fw-semibold">Selecionar planilha</p>
+        <p class="small">Formatos aceitos: XLSX, XLS e CSV</p>
+        <input type="file" id="arquivo" (change)="onSubmit($event)" accept=".xlsx,.xls,.csv">
+    </label>
+    <app-listar-dinamico class="d-block w-50" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()"
+        [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()"
+        (pageChange)="onPageChange($event)">
+    </app-listar-dinamico>
 </div>
-
-
-<app-listar-dinamico chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()" [pageNumber]="pageNumber()"
-    [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)"/>
-    <!-- /* (removeProduto)="onRemove($event)"/> */ -->

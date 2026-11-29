@@ -16,7 +16,7 @@ import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico
   templateUrl: './importar-vendas.html',
 })
 export class ImportarVendas implements OnInit {
-  tabelaColunas = signal<string[]>(['Número de Importação', 'Data de Importação'])
+  tabelaColunas = signal<string[]>(['ID', 'Data de Importação'])
   tabelaLinhas = signal<DetailsHistoricoVendasLoteRes[]>([])
   pageNumber = signal<number>(1)
   pageSize = signal<number>(0)
@@ -49,6 +49,8 @@ export class ImportarVendas implements OnInit {
         const dados = res.dados
         const mensagem = res.menssagem
         const status = res.status
+
+
       },
       error: (err) => {
         const dados = err.error.dados
@@ -70,7 +72,7 @@ export class ImportarVendas implements OnInit {
 
         this.pageSize.set(dados.pageSize)
         this.pageCount.set(dados.pageCount)
-        // this.tabelaLinhas.set(page.map(d =>))
+        this.tabelaLinhas.set(page)
       },
       error: (err) => {
         const dados = err.error.dados

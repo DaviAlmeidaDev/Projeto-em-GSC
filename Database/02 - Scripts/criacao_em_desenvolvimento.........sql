@@ -166,7 +166,7 @@ IF NOT EXISTS
 		AND schema_id = 1
 )
 BEGIN
-	CREATE TABLE t_historico_vendaS 
+	CREATE TABLE t_historico_venda
 	(
 	   id_venda			 INT IDENTITY(1,1) NOT NULL
 	  ,id_venda_lote	 INT NOT NULL

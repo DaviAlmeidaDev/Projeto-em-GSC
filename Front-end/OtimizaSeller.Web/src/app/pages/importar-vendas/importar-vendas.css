@@ -6,19 +6,37 @@
     background-color: blue;
 } */
 
-
 .importar-caixa {
+    display: flex;
+    justify-content: center;
+        align-items: center;
+
+    flex-direction: column;
+}
+
+.importar-upload {
+    width: 90%;
     height: 32vh;
+
 
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
 
-    background-color: aqua;
+    background-color: rgba(33, 37, 41, 0.85);
+    border: 5px dashed rgba(33, 37, 41, 0.9);
+
+    svg {
+        width: 30vh;
+        height: 30vh;
+        color: #cfcfcf;
+        /* Opcional: muda a cor do ícone também */
+    }
 
     p {
         text-align: center;
+        color:#cfcfcf ;
     }
 
     label {
