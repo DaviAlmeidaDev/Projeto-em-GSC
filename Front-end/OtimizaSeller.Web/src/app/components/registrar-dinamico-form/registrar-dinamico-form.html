@@ -1,15 +1,25 @@
-<form [formGroup]="registrarDinamicoForm" (ngSubmit)="submit()">
-    @for(campoInput of campos(); track campoInput.nomeCampoReq) {
-    <div class="campo-input-caixa">
-        <label>{{campoInput.nomeCampoExibir}}</label>
-        <input [formControlName]="campoInput.nomeCampoReq" [type]="campoInput.typeCampo"
-            [placeholder]="campoInput.placeholderCampo">
-    </div>
-    }
-    <div class="botao-caixa">
-        <button type="submit">
-            {{nomeButton()}}
-        </button>
-    </div>
+<div class="d-flex align-items-center flex-column">
+    <form class="form-dinamico-caixa" [formGroup]="registrarDinamicoForm" (ngSubmit)="submit()">
+        @for(campoInput of campos(); track campoInput.nomeCampoReq) {
+        <div class="campos-form">
 
-</form>
+            <div class="campo-label">
+                <label [for]="campoInput.nomeCampoReq" class="form-label fw-bold ">
+                    {{ campoInput.nomeCampoExibir }}
+                </label>
+            </div>
+
+            <div class="campo-input-caixa d-flex align-items-center flex-column">
+                <input class="form-control" [formControlName]="campoInput.nomeCampoReq" [type]="campoInput.typeCampo"
+                    [placeholder]="campoInput.placeholderCampo">
+            </div>
+        </div>
+        }
+        <div class="botao-caixa d-flex align-items-center justify-content-center flex-row gap-3">
+            <a routerLink="{{voltarButton()}}" class="btn btn-primary d-flex align-items-center justify-content-center fw-bold ">Voltar</a>
+            <button class="btn btn-success fw-bold " type="submit">
+                {{nomeButton()}}
+            </button>
+        </div>
+    </form>
+</div>

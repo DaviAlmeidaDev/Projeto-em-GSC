@@ -1,22 +1,46 @@
-.campo-input-caixa{
-    margin-top: 1%;
-    
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
+.form-dinamico-caixa {
+    background-color: transparent;
+    width: 80%;
+    height: 80vh;
+    border-radius: 15px;
+    border: 2px solid rgba(33, 37, 41, 0.85);
 
-    /* background-color: aqua; */
-    
-    label{
-        text-align: left;
+color:rgba(33, 37, 41, 0.85);
+
+    .campos-form {
+        margin-top: 1vh;
     }
 
-    input{
-        min-height: 1rem;
-        width: 25%;
+    .campo-label {
+        margin: 0;
+        margin-left: 10%;
     }
-}
 
-.botao-caixa{
-    margin: 1%;
+    .campo-input-caixa {
+        margin: 0;
+
+        label {
+            margin: 0;
+        }
+
+        input {
+            min-height: 1rem;
+            width: 80%;
+
+            border: 2px solid rgba(33, 37, 41, 0.85);
+            box-shadow: none;
+        }
+    }
+
+    .botao-caixa {
+        margin-top: 3vh;
+
+        .btn {
+            gap: 3;
+            
+            width: 35%;
+            height: 8vh
+        }
+
+    }
 }

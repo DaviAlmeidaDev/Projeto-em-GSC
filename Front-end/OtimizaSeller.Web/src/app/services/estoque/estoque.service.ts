@@ -41,14 +41,26 @@ export class EstoqueService {
     }
 
     getProdutoDetails(idProduto: number): Observable<OtimizaSellerRes<DetailsProdutoRes>> {
-        return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}getprodutodetails/${idProduto}`)
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}produto/${idProduto}`, { headers })
     }
 
     update(dto: DetailsProdutoRes): Observable<OtimizaSellerRes<DetailsProdutoRes>> {
-        return this.http.put<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}update`, dto)
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.put<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}produto`, dto, { headers })
     }
 
     remover(idProduto: number): Observable<OtimizaSellerRes<number>> {
-        return this.http.delete<OtimizaSellerRes<number>>(`${this.apiUrl}remove/${idProduto}`)
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.delete<OtimizaSellerRes<number>>(`${this.apiUrl}produto/${idProduto}`, { headers })
     }
 }

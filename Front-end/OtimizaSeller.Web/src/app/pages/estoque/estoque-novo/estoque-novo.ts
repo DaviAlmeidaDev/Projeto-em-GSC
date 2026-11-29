@@ -7,14 +7,17 @@ import { RegisterProdutoReq } from '../../../models/requests/register-produto-re
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
 
+import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+
 @Component({
-  imports: [RegistrarDinamicoForm],
+  imports: [RegistrarDinamicoForm, TituloDinamico],
   selector: 'app-estoque-novo',
   styleUrl: './estoque-novo.css',
   templateUrl: './estoque-novo.html',
 })
 export class EstoqueNovo {
   nomeButton = signal<string>('Enviar')
+  voltarButton = signal<string>('/estoque')
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
     { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'text' },
@@ -23,6 +26,9 @@ export class EstoqueNovo {
     { nomeCampoReq: 'quantidadeMaxima', nomeCampoExibir: 'Qtd. Máxima', placeholderCampo: 'Capacidade máxima que o estoque irá suportar', typeCampo: 'number' },
     { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'number' }
   ])
+
+  titulo = signal<string>('Estoque')
+  descricao = signal<string>('Gerencie e acompanhe o estoque de seus produtos.')
 
   constructor(private service: EstoqueService) { }
 

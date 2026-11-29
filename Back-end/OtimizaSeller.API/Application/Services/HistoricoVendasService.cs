@@ -81,7 +81,7 @@ namespace OtimizaSeller.API.Application.Services
             int pageSize = 3;
 
             List<HistoricoVendasLote?> historicosVendasLotes = await _repository.GetAllBatchsByIdAsync(usuario.IdCliente, dto.pageNumber, pageSize);
-
+             
             if (historicosVendasLotes == null)
                 throw new NaoEncontradoException("Ainda não foi realizado nehuma importação!");
 
@@ -94,7 +94,7 @@ namespace OtimizaSeller.API.Application.Services
                 Page = detailsHistoricosVendasLotesRes,
                 PageNumber = dto.pageNumber,
                 PageSize = pageSize,
-                PageCount = (int)Math.Ceiling(pageCount / (double) pageSize)
+                PageCount = (int)Math.Ceiling(pageCount / (double)pageSize)
             };
 
             return OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>.Sucesso(pages, "Importações de historico de vendas retornado com sucesso.");

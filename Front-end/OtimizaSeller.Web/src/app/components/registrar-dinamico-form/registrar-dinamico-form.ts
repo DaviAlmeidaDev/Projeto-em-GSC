@@ -1,11 +1,12 @@
 import { Component, computed, input, output, signal, OnInit, EventEmitter } from '@angular/core';
 import { ReactiveFormsModule, FormControl, FormGroup } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { CampoInput } from './models/campo-input';
 
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-registrar-dinamico-form',
   styleUrl: './registrar-dinamico-form.css',
   templateUrl: './registrar-dinamico-form.html',
@@ -13,6 +14,7 @@ import { CampoInput } from './models/campo-input';
 export class RegistrarDinamicoForm<T> implements OnInit {
   campos = input<CampoInput[]>()
   nomeButton = input<string>()
+  voltarButton = input<string>()
   objeto = input<T>()
   onSubmit = output<T>()
 

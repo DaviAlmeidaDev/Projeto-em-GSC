@@ -77,9 +77,6 @@ export class ImportarVendas implements OnInit {
         this.pageSize.set(dados.pageSize)
         this.pageCount.set(dados.pageCount)
         this.tabelaLinhas.set(page)
-        this.pageNumber.set(dados.pageNumber);
-              console.log(dados.pageNumber )
-              console.log(dados.pageCount )
       },
       error: (err) => {
         const dados = err.error.dados

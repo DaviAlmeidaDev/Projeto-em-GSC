@@ -10,7 +10,7 @@ import { authGuard } from './pages/usuario/login/auth-guard/auth-guard';
 import { Login } from './pages/usuario/login/login';
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'login', pathMatch: 'full' },
+    { path: '', redirectTo: 'estoque/novo', pathMatch: 'full' },
     { path: 'usuario/cliente/novo', component: ClienteNovo },
     { path: 'login', component: Login },
 

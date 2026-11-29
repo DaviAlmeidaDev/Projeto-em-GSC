@@ -1,3 +1,8 @@
-<app-registrar-dinamico-form [nomeButton]="nomeButton()" [campos]="campos()" (onSubmit)="onSubmit($event)">
+<app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
+</app-titulo-dinamico>
+<div class="d-flex justify-content-center align-items-center">
 
-</app-registrar-dinamico-form>
+    <app-registrar-dinamico-form class="w-75" [voltarButton]="voltarButton()" [nomeButton]="nomeButton()" [campos]="campos()"
+        (onSubmit)="onSubmit($event)">
+    </app-registrar-dinamico-form>
+</div>
