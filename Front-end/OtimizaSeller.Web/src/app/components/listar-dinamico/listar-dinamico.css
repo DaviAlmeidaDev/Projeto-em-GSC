@@ -16,7 +16,13 @@
         overflow: hidden;
     }
 
-    .page-link {
-        color: #fff !important;
+    .detalhes {
+        background-color: rgba(33, 37, 41, 0.85);
+
     }
+
+}
+
+.page-link {
+    cursor: pointer
 }

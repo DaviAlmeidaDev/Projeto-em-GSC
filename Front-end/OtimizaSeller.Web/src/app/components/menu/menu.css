@@ -1,5 +1,5 @@
-.registrar-dinamico-button-caixa {
-    background-color: aqua;
+.menu-caixa {
+    background-color:rgba(33, 37, 41, 0.85);
 
     position: fixed;
     top: 2.5vh;

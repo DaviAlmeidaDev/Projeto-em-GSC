@@ -9,7 +9,9 @@
                 <th>{{coluna}}</th>
                 }
 
+                @if(log()!=1){
                 <th></th>
+                }
                 <th></th>
             </tr>
         </thead>
@@ -19,15 +21,20 @@
                 @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
                 <td>{{ coluna.value }}</td>
                 }
+                @if(log()!=1)
+                {
                 <td>
-                    @if(chave(); as chaveAtual)
+                    @if(chave(); as chaveAtual )
                     {
-                    <a [routerLink]="['/estoque/detalhes', linha[chaveAtual]]">Detalhes</a>
 
+                    <a class="detalhes btn  btn-dark" [style.font-size.vh]="log()== 1? '1.5':null"
+                        [routerLink]="['/estoque/detalhes', linha[chaveAtual]]">Detalhes</a>
                     }
                 </td>
+                }
                 <td>
-                    <button (click)="removeProduto.emit(linha)">
+                    <button class="btn btn-danger" [style.font-size.vh]="log()== 1? '1.5':null"
+                        (click)="removeProduto.emit(linha)">
                         Remover
                     </button>
                 </td>
@@ -37,14 +44,13 @@
     </table>
 
 </div>
-
 <br>
 <br>
 <nav aria-label="Page navigation example" style="margin-left: 3%;">
     <ul class="pagination" [class.pagination-sm]="log()== 1">
         <a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" [class.disabled]="pageNumber() <= 1"
             (click)="previousPage()">
-            Previous
+            Anterior
         </a>
         <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">1</a></li>
         <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">2</a></li>
@@ -52,8 +58,7 @@
         <li class="page-item">
             <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
                 [class.disabled]="pageNumber() == pageCount()">
-                Next
-                
+                Próximo
             </a>
         </li>
     </ul>

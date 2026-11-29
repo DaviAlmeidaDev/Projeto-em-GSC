@@ -8,10 +8,10 @@ import { ListProuto } from '../../../models/mappers/list-produto';
 
 import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
 import { ListarDinamico } from '../../../components/listar-dinamico/listar-dinamico';
-import { RegistrarDinamicoButton } from '../../../components/registrar-dinamico-button/registrar-dinamico-button';
+import { Menu } from '../../../components/menu/menu'; 
 
 @Component({
-  imports: [TituloDinamico, ListarDinamico, RegistrarDinamicoButton],
+  imports: [TituloDinamico, ListarDinamico, Menu],
   selector: 'app-estoque',
   styleUrl: './estoque.css',
   templateUrl: './estoque.html',

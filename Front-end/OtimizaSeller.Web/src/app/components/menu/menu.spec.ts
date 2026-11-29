@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { RegistrarDinamicoButton } from './registrar-dinamico-button';
+import { Menu } from './menu';
 
-describe('RegistrarDinamicoButton', () => {
-  let component: RegistrarDinamicoButton;
-  let fixture: ComponentFixture<RegistrarDinamicoButton>;
+describe('Menu', () => {
+  let component: Menu;
+  let fixture: ComponentFixture<Menu>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegistrarDinamicoButton],
+      imports: [Menu],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(RegistrarDinamicoButton);
+    fixture = TestBed.createComponent(Menu);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });
