@@ -1,5 +1,6 @@
 .menu-caixa {
-    background-color:rgba(33, 37, 41, 0.85);
+    width:32%;
+    border-radius: 15px;
 
     position: fixed;
     top: 2.5vh;

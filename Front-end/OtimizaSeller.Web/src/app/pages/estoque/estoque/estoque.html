@@ -1,13 +1,9 @@
-<div>
 
     <app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
     </app-titulo-dinamico>
-
-    <app-menu />
     
     <app-listar-dinamico chave="idProduto" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()"
         [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()"
         (pageChange)="onPageChange($event)" (removeProduto)="onRemove($event)">
     </app-listar-dinamico>
 
-</div>
