@@ -1,6 +1,7 @@
-<div class="listar-dinamico-caixa">
+<div class="listar-dinamico-caixa ">
 
-    <table class="table table-bordered">
+    <table class="table table-bordered mb-0" [class.w-25]="log()==1" [class.table-sm]="log()==1"
+        [style.font-size.vh]="log()== 1? '1.5':null">
         <thead>
             <tr>
                 @for(coluna of colunas(); track coluna)
@@ -35,31 +36,26 @@
         </tbody>
     </table>
 
-
-    <nav aria-label="...">
-        <ul class="pagination">
-            <button class="page-link" (click)="previousPage()" [disabled]="pageNumber() <= 1">
-                Previous
-            </button>
-
-            <li class="page-item">
-                <a class="page-link">1</a>
-            </li>
-            <li class="page-item active">
-                <a class="page-link" aria-current="page">2</a>
-            </li>
-            <li class="page-item">
-                <a class="page-link">3</a>
-            </li>
-
-            <button class="page-link" (click)="nextPage()" [disabled]="pageNumber() == pageCount()">
-                Next
-            </button>
-        </ul>
-    </nav>
-
-    <div>
-        <p>Mostrando 5 de 45</p>
-        <!-- Melhoria para dados reais -->
-    </div>
 </div>
+<nav aria-label="..." class="numero-p align-self-start" style="margin-left: 3%;" >
+    <ul class="pagination justify-content-start"
+    [class.pagination-sm]="log()==1">
+        <button class="page-link" (click)="previousPage()" [disabled]="pageNumber() <= 1">
+            Previous
+        </button>
+
+        <li class="page-item">
+            <a class="page-link">1</a>
+        </li>
+        <li class="page-item active">
+            <a class="page-link" aria-current="page">2</a>
+        </li>
+        <li class="page-item">
+            <a class="page-link">3</a>
+        </li>
+
+        <button class="page-link" (click)="nextPage()" [disabled]="pageNumber() == pageCount()">
+            Next
+        </button>
+    </ul>
+</nav>

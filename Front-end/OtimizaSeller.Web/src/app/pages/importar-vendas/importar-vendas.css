@@ -9,14 +9,14 @@
 .importar-caixa {
     display: flex;
     justify-content: center;
-        align-items: center;
+    align-items: center;
 
     flex-direction: column;
 }
 
 .importar-upload {
     width: 90%;
-    height: 32vh;
+    height: 42vh;
 
 
     display: flex;
@@ -36,7 +36,7 @@
 
     p {
         text-align: center;
-        color:#cfcfcf ;
+        color: #cfcfcf;
     }
 
     label {

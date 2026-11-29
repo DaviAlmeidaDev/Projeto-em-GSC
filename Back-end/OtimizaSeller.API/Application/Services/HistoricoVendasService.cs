@@ -78,7 +78,7 @@ namespace OtimizaSeller.API.Application.Services
             if (usuario == null)
                 throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
 
-            int pageSize = 5;
+            int pageSize = 3;
 
             List<HistoricoVendasLote?> historicosVendasLotes = await _repository.GetAllBatchsByIdAsync(usuario.IdCliente, dto.pageNumber, pageSize);
 

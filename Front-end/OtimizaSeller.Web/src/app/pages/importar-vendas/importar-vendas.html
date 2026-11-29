@@ -10,8 +10,8 @@
         <p class="small">Formatos aceitos: XLSX, XLS e CSV</p>
         <input type="file" id="arquivo" (change)="onSubmit($event)" accept=".xlsx,.xls,.csv">
     </label>
-    <app-listar-dinamico class="d-block w-50" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()"
-        [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()"
-        (pageChange)="onPageChange($event)">
-    </app-listar-dinamico>
+    <!-- <app-listar-dinamico class="align-self-start" style="font-size: 1.5vh; " chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()" -->
 </div>
+<app-listar-dinamico [log]="log()" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()">
+    [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)">
+</app-listar-dinamico>

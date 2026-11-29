@@ -130,7 +130,7 @@ namespace OtimizaSeller.API.Application.Services
             if (dto.PageNumber <= 0)
                 throw new RequisicaoInvalidaException("Página inválida!");
 
-            int pageSize = 5; //Fixo 
+            int pageSize = 8; //Fixo 
             int pageCount = await _repository.CountProdutosByIdAync(dto.IdUsuario); //Melhoria para estoque
 
             List<Produto> produtos = await _repository.GetProdutosByIdAsync(dto.IdUsuario, dto.PageNumber, pageSize);

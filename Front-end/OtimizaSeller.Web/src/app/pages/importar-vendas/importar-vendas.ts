@@ -25,6 +25,7 @@ export class ImportarVendas implements OnInit {
   titulo = signal<string>('Importar Vendas')
   descricao = signal<string>('Envie sua planilha com os registros diários de vendas.')
 
+  log = signal<number>(1)
   constructor(private service: ImportarVendasService) { }
 
   ngOnInit() {

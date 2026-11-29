@@ -21,6 +21,8 @@ export class ListarDinamico<T extends object> {
   pageChange = output<number>()
   removeProduto = output<T>()
 
+  log = input<number>() //1 = true\ 0 = false
+
   nextPage() {
     const next = this.pageNumber() + 1
 
