@@ -1,11 +1,12 @@
 .form-dinamico-caixa {
+font-size: 1.8vh;
+
     background-color: transparent;
     width: 80%;
-    height: 80vh;
     border-radius: 15px;
     border: 2px solid rgba(33, 37, 41, 0.85);
 
-color:rgba(33, 37, 41, 0.85);
+    color:rgba(33, 37, 41, 0.85);
 
     .campos-form {
         margin-top: 1vh;
@@ -34,9 +35,9 @@ color:rgba(33, 37, 41, 0.85);
 
     .botao-caixa {
         margin-top: 3vh;
+        margin-bottom: 3vh;
 
         .btn {
-            gap: 3;
             
             width: 35%;
             height: 8vh

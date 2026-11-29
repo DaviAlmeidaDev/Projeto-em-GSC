@@ -3,14 +3,17 @@ import { ActivatedRoute } from '@angular/router';
 
 import { EstoqueService } from '../../../services/estoque/estoque.service';
 
-import { UpdateDetailsProdutoReq } from '../../../models/requests/update-details-produto-req'; 
+import { UpdateDetailsProdutoReq } from '../../../models/requests/update-details-produto-req';
 import { DetailsProdutoRes } from '../../../models/responses/details-produto-res';
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
 
+import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+
+
 @Component({
-  imports: [RegistrarDinamicoForm],
+  imports: [RegistrarDinamicoForm, TituloDinamico],
   selector: 'app-estoque-detalhes',
   styleUrl: './estoque-detalhes.css',
   templateUrl: './estoque-detalhes.html',
@@ -19,7 +22,12 @@ export class EstoqueDetalhes implements OnInit {
   produto = signal<DetailsProdutoRes | undefined>(undefined)
   idProduto: number = 0
 
+  titulo = signal<string>('Estoque')
+  descricao = signal<string>('Gerencie e acompanhe o estoque de seus produtos.')
+
   campos = signal<CampoInput[]>([
+    { nomeCampoReq: 'idProduto', nomeCampoExibir: 'ID', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
+
     { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
     { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'text' },
     { nomeCampoReq: 'quantidadeAtual', nomeCampoExibir: 'Qtd. Atual', placeholderCampo: 'Saldo atual em estoque', typeCampo: 'number' },
@@ -30,6 +38,8 @@ export class EstoqueDetalhes implements OnInit {
 
   ])
 
+  nomeButton = signal<string>('Enviar')
+  voltarButton = signal<string>('/estoque')
   constructor(private service: EstoqueService, private route: ActivatedRoute) { }
 
   ngOnInit() {
