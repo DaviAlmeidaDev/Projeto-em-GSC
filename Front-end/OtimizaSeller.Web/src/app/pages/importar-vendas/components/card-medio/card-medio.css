@@ -8,17 +8,20 @@
 .card-medio-caixa {
     margin-top: 3vh;
     background-color: rgba(33, 37, 41, 0.85);
-    
-    height: 35vh;
+
+    min-height: 35vh;
+    height: auto;
     width: 80%;
 
-    border-radius: 15px; 
-    .titulo-card {
-        margin-left: 2%;
-        color: #cfcfcf;
+    border-radius: 15px;
+    padding: 2vh 2vw;
+    box-sizing: border-box;
+}
 
-        font-size: 2.3vh;
-        margin-bottom:8vh;
-        line-height: 0vh;
-    }
+.titulo-card {
+    margin-left: 0.5%;
+    color: #d1d5db;
+    font-size: 2.3vh;
+    margin-bottom: 2vh;
+    line-height: normal;
 }

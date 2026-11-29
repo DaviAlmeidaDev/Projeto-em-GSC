@@ -20,12 +20,12 @@ export class EstoqueNovo {
   descricao = signal<string>('Gerencie e acompanhe o estoque de seus produtos.')
 
   campos = signal<CampoInput[]>([
-    { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
-    { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'text' },
-    { nomeCampoReq: 'quantidadeAtual', nomeCampoExibir: 'Qtd. Atual', placeholderCampo: 'Saldo atual em estoque', typeCampo: 'number' },
-    { nomeCampoReq: 'quantidadeMinima', nomeCampoExibir: 'Qtd. Mínima', placeholderCampo: 'Alerta de estoque baixo', typeCampo: 'number' },
-    { nomeCampoReq: 'quantidadeMaxima', nomeCampoExibir: 'Qtd. Máxima', placeholderCampo: 'Capacidade máxima que o estoque irá suportar', typeCampo: 'number' },
-    { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Expor de forma detalhada as características do produto', typeCampo: 'number' }
+    { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Informe o nome do produto', typeCampo: 'text' },
+    { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Descreva as principais características do produto', typeCampo: 'text' },
+    { nomeCampoReq: 'quantidadeAtual', nomeCampoExibir: 'Qtd. Atual', placeholderCampo: 'Informe a quantidade disponível em estoque', typeCampo: 'number' },
+    { nomeCampoReq: 'quantidadeMinima', nomeCampoExibir: 'Qtd. Mínima', placeholderCampo: 'Defina o limite mínimo para alerta de reposição', typeCampo: 'number' },
+    { nomeCampoReq: 'quantidadeMaxima', nomeCampoExibir: 'Qtd. Máxima', placeholderCampo: 'Informe a capacidade máxima de armazenamento', typeCampo: 'number' },
+    { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Informe o custo de aquisição ou produção por unidade', typeCampo: 'number' }
   ])
   nomeButton = signal<string>('Enviar')
   voltarButton = signal<string>('/estoque')
