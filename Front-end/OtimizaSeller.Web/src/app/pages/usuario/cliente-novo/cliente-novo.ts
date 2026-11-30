@@ -7,9 +7,10 @@ import { RegisterUsuarioReq } from '../../../models/requests/register-usuario-re
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
+import { Menu } from '../../../components/menu/menu';
 
 @Component({
-  imports: [RegistrarDinamicoForm],
+  imports: [RegistrarDinamicoForm, Menu],
   selector: 'app-cliente-novo',
   styleUrl: './cliente-novo.css',
   templateUrl: './cliente-novo.html',

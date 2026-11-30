@@ -7,10 +7,11 @@ import { DetailsHistoricoVendasLoteRes } from '../../models/responses/details-hi
 import { TituloDinamico } from '../../components/titulo-dinamico/titulo-dinamico';
 import { CardMedio } from './components/card-medio/card-medio';
 import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico';
+import { Menu } from '../../components/menu/menu';
 
 
 @Component({
-  imports: [LucideCloudUpload, CardMedio, ListarDinamico, TituloDinamico],
+  imports: [LucideCloudUpload, CardMedio, ListarDinamico, TituloDinamico,Menu],
   selector: 'app-importar-vendas',
   styleUrl: './importar-vendas.css',
   templateUrl: './importar-vendas.html',

@@ -22,8 +22,8 @@ export class EstoqueDetalhes implements OnInit {
   produto = signal<DetailsProdutoRes | undefined>(undefined)
   idProduto: number = 0
 
-  titulo = signal<string>('Estoque')
-  descricao = signal<string>('Gerencie e acompanhe o estoque de seus produtos.')
+titulo = signal<string>('Detalhes do estoque')
+  descricao = signal<string>('Gerencie e acompanhe seus produtos em estoque.')
 
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'idProduto', nomeCampoExibir: 'ID', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
