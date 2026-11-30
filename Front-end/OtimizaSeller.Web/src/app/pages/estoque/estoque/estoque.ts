@@ -24,7 +24,7 @@ export class Estoque implements OnInit {
   pageCount = signal<number>(0)
 
   titulo = signal<string>('Estoque')
-  descricao = signal<string>('Gerencie e acompanhe o estoque de seus produtos.')
+   descricao = signal<string>('Visualize e gerencie seus produtos em estoque.')
 
   constructor(private service: EstoqueService) { }
 

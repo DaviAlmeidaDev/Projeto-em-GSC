@@ -16,8 +16,8 @@ import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinam
   templateUrl: './estoque-novo.html',
 })
 export class EstoqueNovo {
-  titulo = signal<string>('Estoque')
-  descricao = signal<string>('Gerencie e acompanhe o estoque de seus produtos.')
+  titulo = signal<string>('Registrar estoque')
+  descricao = signal<string>('Registre um estoque preenchendo os campos com as informações solicitadas.')
 
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Informe o nome do produto', typeCampo: 'text' },
