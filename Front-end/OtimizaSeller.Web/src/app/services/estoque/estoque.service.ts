@@ -27,13 +27,12 @@ export class EstoqueService {
         return this.http.post<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}produto`, dto, { headers })
     }
 
-    list(idUsuario: number, pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> {
+    list(pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>>> {
         const token = JSON.parse(localStorage.getItem('logado') || '{}')
         const headers = new HttpHeaders({
             Authorization: `Bearer ${token}`
         })
         const params = new HttpParams()
-            .set('idUsuario', idUsuario)
             .set('pageNumber', pageNumber)
 
 

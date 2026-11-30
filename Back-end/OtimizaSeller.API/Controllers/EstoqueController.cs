@@ -42,6 +42,9 @@ namespace OtimizaSeller.API.Controllers
         [Authorize]
         public async Task<ActionResult> List([FromQuery] GetDetailsEstoqueReq request)
         {
+            int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+            request.IdUsuario = idUsuarioClaim;
+
             OtimizaSellerRes<OtimizaSellerPageRes<DetailsProdutoRes>> resultado = await _service.ListEstoqueAsync(request);
 
             return Ok(resultado);

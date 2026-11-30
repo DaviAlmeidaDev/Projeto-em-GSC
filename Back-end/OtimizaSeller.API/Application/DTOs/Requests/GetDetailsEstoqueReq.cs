@@ -3,6 +3,6 @@
     public class GetDetailsEstoqueReq
     {
         public int IdUsuario { get; set; }
-        public int PageNumber { get; set; }
+        public required int PageNumber { get; set; }
     }
 }

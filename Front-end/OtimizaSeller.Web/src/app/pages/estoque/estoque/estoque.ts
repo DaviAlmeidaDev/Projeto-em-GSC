@@ -29,11 +29,11 @@ export class Estoque implements OnInit {
   constructor(private service: EstoqueService) { }
 
   ngOnInit() {
-    this.onList(1, 1)
+    this.onList( 1)
   }
 
-  onList(idUsuario: number, pageNumber: number) {
-    this.service.list(idUsuario, pageNumber).subscribe(response => {
+  onList(pageNumber: number) {
+    this.service.list(pageNumber).subscribe(response => {
       const dados = response.dados
       const page = dados.page
       const mensagem = response.menssagem
@@ -48,7 +48,7 @@ export class Estoque implements OnInit {
 
   onPageChange(newPage: number) {
     this.pageNumber.set(newPage)
-    this.onList(1, newPage)
+    this.onList(newPage)
   }
 
   onRemove(produto: ListProuto) {
