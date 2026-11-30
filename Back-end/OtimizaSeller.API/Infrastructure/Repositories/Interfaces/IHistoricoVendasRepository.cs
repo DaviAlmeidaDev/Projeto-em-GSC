@@ -11,6 +11,6 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
         public Task<int> CountBatchsByIdAsync(int idCliente);
 
         //public Task<List<HistoricoVendas>> GetAllAsync(int idCliente);
-        public Task DeleteAsync(int idCliente, int idVendaLote);
+        public Task DeleteAsync(int idVendaLote);
     }
 }

@@ -52,11 +52,11 @@ export class ImportarVendasService {
         return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>>(`${this.apiUrl}batch`, { headers, params })
     }
 
-    remove(getHistoricoVendasReq: GetHistoricoVendasReq): void {
-        const params = new HttpParams()
-            .set('idCliente', getHistoricoVendasReq.idCliente)
-            .set('idVendaLote', getHistoricoVendasReq.idVendaLote)
-
-        this.http.delete(`${this.apiUrl}remove`, { params })
+    remove(idVendaLote: number): Observable<void> {
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.delete<void>(`${this.apiUrl}${idVendaLote}`, { headers })
     }
 }

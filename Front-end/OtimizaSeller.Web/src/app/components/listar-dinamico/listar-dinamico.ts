@@ -19,7 +19,7 @@ export class ListarDinamico<T extends object> {
   pageCount = input<number>(0)
 
   pageChange = output<number>()
-  removeProduto = output<T>()
+  removeObject = output<T>()
 
   log = input<number>() //1 = true\ 0 = false
 
@@ -38,6 +38,6 @@ export class ListarDinamico<T extends object> {
   }
 
   remove(linha: T) {
-    this.removeProduto.emit(linha)
+    this.removeObject.emit(linha)
   }
 }

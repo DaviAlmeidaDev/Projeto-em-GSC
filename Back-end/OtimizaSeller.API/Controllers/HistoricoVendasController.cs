@@ -18,20 +18,20 @@ namespace OtimizaSeller.API.Controllers
 
         [HttpPost("importar")]
         [Authorize]
-        public async Task<ActionResult> Register(RegisterHistoricoVendasReq request) 
+        public async Task<ActionResult> Register(RegisterHistoricoVendasReq request)
         {
             int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
 
             request.IdUsuario = idUsuarioClaim;
 
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.RegisterAsync(request);
-            
+
             return Ok(resultado);
         }
 
         [HttpGet()]
-        [Authorize] 
-        public async Task<ActionResult> GetDetailsByIds(GetDetailsHistoricoVendasReq request) 
+        [Authorize]
+        public async Task<ActionResult> GetDetailsByIds(GetDetailsHistoricoVendasReq request)
         {
             OtimizaSellerRes<List<DetailsHistoricoVendasRes>> resultado = await _service.GetDetailsByIdAsync(request);
 
@@ -55,11 +55,11 @@ namespace OtimizaSeller.API.Controllers
         como o método Register, o método foi desenvolvido de forma miníma,
         visto que, para estar completo, depende da conclusão de outros módulos.
         */
-        [HttpDelete()]
+        [HttpDelete("{idVendaLote}")]
         [Authorize]
-        public async Task Remove(GetDetailsHistoricoVendasReq request) 
+        public async Task Remove(int idVendaLote)
         {
-            await _service.RemoveAsync(request);
+            await _service.RemoveAsync(idVendaLote);
         }
     }
 }

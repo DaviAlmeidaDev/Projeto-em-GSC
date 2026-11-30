@@ -16,11 +16,10 @@
     <app-card-medio [tituloCard]="tituloCardHistoricos()">
         <app-listar-dinamico [log]="log()" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()"
             [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()"
-            (pageChange)="onPageChange($event)">
-        </app-listar-dinamico>
+            (pageChange)="onPageChange($event)" (removeObject)="onRemove($event)" />
     </app-card-medio>
 
-    <app-card-medio [tituloCard]="tituloCardEx()">
+    <app-card-medio [tituloCard]=" tituloCardEx()">
         <i class="bi bi-check-lg text-success">Cada linha representa uma venda..</i>
         <i class="bi bi-check-lg text-success">Utilize produtos cadastrados no sistema.</i>
         <i class="bi bi-check-lg text-success">Padronize as datas (DD/MM/AAAA).</i>

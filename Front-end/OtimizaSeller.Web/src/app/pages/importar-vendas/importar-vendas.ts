@@ -90,4 +90,16 @@ export class ImportarVendas implements OnInit {
     this.pageNumber.set(newPage)
     this.onList(newPage)
   }
+
+  onRemove(lote: DetailsHistoricoVendasLoteRes) {
+    const idVendaLote = lote.idVendaLote;
+
+    this.service.remove(idVendaLote).subscribe({
+      next: () => {
+        console.log('Excluído com sucesso!');
+
+      },
+      error: (err) => console.error('Erro ao excluir:', err)
+    });
+  }
 }
