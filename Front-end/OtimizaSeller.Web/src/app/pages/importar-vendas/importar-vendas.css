@@ -24,19 +24,20 @@
     align-items: center;
     flex-direction: column;
 
-    background-color: rgba(33, 37, 41, 0.85);
-    border: 5px dashed rgba(33, 37, 41, 0.9);
+    background-color: rgba(222, 222, 222, 0.85);
+    border: 3px dashed rgba(125, 125, 125, 0.9);
 
     svg {
-        width: 30vh;
-        height: 30vh;
-        color: #cfcfcf;
+        width: 20vh;
+        height: 20vh;
+        /* color: #cfcfcf; */
+        color:rgba(125, 125, 125, .98);
         /* Opcional: muda a cor do ícone também */
     }
 
     p {
         text-align: center;
-        color: #cfcfcf;
+        color: rgba(33, 37, 41, 0.85);
     }
 
     label {
@@ -47,9 +48,4 @@
         display: none;
 
     }
-}
-
-.cards-medio {
-
-    background-color: aqua;
 }
