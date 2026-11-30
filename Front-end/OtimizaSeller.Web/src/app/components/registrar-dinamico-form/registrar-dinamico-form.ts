@@ -32,7 +32,6 @@ export class RegistrarDinamicoForm<T> implements OnInit {
 
   submit() {
     this.onSubmit.emit(this.registrarDinamicoForm.value as T)
-    
   }
 }
 

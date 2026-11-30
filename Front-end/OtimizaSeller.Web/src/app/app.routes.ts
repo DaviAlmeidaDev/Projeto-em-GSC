@@ -5,6 +5,7 @@ import { EstoqueNovo } from './pages/estoque/estoque-novo/estoque-novo';
 import { EstoqueDetalhes } from './pages/estoque/estoque-detalhes/estoque-detalhes';
 import { ClienteNovo } from './pages/usuario/cliente-novo/cliente-novo';
 import { ImportarVendas } from './pages/importar-vendas/importar-vendas';
+import { Perfil } from './pages/usuario/perfil/perfil';
 
 import { authGuard } from './pages/usuario/login/auth-guard/auth-guard';
 import { Login } from './pages/usuario/login/login';
@@ -12,6 +13,7 @@ import { Login } from './pages/usuario/login/login';
 export const routes: Routes = [
     { path: '', redirectTo: 'estoque', pathMatch: 'full' },
     { path: 'usuario/cliente/novo', component: ClienteNovo },
+    { path: 'usuario/perfil', component: Perfil },
     { path: 'login', component: Login },
 
 

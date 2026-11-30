@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { DetailsUsuarioRes } from '../../models/responses/details-usuario-res';
 import { RegisterUsuarioReq } from '../../models/requests/register-usuario-req';
 import { LoginUsuarioReq } from '../../models/requests/login-usuario-req';
 import { UpdateDetailsProdutoReq } from '../../models/requests/update-details-produto-req';
+import { UpdateUsuarioReq } from '../../models/requests/update-usuario-req';
 
 
 @Injectable({
@@ -29,11 +30,15 @@ export class UsuarioService {
         return this.http.post<OtimizaSellerRes<DetailsUsuarioRes>>(`${this.apiUrl}cliente`, dto)
     }
 
-    getDetails(idUsuario: number): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
-        return this.http.get<OtimizaSellerRes<DetailsUsuarioRes>>(`${this.apiUrl}/${idUsuario}`)
+    getDetails(): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
+         const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.get<OtimizaSellerRes<DetailsUsuarioRes>>(`${this.apiUrl}`, {headers})
     }
 
-    updateDetails(dto: UpdateDetailsProdutoReq): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
+    updateDetails(dto: DetailsUsuarioRes): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
         return this.http.put<OtimizaSellerRes<DetailsUsuarioRes>>(this.apiUrl, dto)
     }
 

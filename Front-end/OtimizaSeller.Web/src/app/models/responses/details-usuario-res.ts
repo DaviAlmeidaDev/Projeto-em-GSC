@@ -1,6 +1,6 @@
 export interface DetailsUsuarioRes {
-    IdUsuario: number
-    NomeUsuario: string
-    Email: string
-    Ativo: boolean
+    idUsuario: number
+    nomeUsuario: string
+    email: string
+    ativo: boolean
 }

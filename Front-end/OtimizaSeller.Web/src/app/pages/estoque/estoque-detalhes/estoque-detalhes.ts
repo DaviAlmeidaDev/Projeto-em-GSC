@@ -22,7 +22,7 @@ export class EstoqueDetalhes implements OnInit {
   produto = signal<DetailsProdutoRes | undefined>(undefined)
   idProduto: number = 0
 
-titulo = signal<string>('Detalhes do estoque')
+  titulo = signal<string>('Detalhes do estoque')
   descricao = signal<string>('Gerencie e acompanhe seus produtos em estoque.')
 
   campos = signal<CampoInput[]>([
@@ -69,6 +69,7 @@ titulo = signal<string>('Detalhes do estoque')
       }
     })
   }
+
   onSubmit(dto: DetailsProdutoRes) {
     dto.idProduto = this.idProduto
 
