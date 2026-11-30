@@ -31,18 +31,27 @@ export class UsuarioService {
     }
 
     getDetails(): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
-         const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
         const headers = new HttpHeaders({
             Authorization: `Bearer ${token}`
         })
-        return this.http.get<OtimizaSellerRes<DetailsUsuarioRes>>(`${this.apiUrl}`, {headers})
+        return this.http.get<OtimizaSellerRes<DetailsUsuarioRes>>(`${this.apiUrl}`, { headers })
     }
 
     updateDetails(dto: DetailsUsuarioRes): Observable<OtimizaSellerRes<DetailsUsuarioRes>> {
-        return this.http.put<OtimizaSellerRes<DetailsUsuarioRes>>(this.apiUrl, dto)
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+
+        return this.http.put<OtimizaSellerRes<DetailsUsuarioRes>>(this.apiUrl, dto, { headers })
     }
 
-    remove(idUsuario: number): void {
-        this.http.delete(`${this.apiUrl}/${idUsuario}`)
+    remove(idUsuario: number) {
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        this.http.delete(`${this.apiUrl}/${idUsuario}`, {headers})
     }
 }
