@@ -16,6 +16,14 @@ namespace OtimizaSeller.API.Controllers
 
         public HistoricoVendasController(IHistoricoVendasService service) => _service = service;
 
+        [HttpGet("previsao")]
+        [Authorize]
+        public async Task<ActionResult> GerarPrevisaoProduto([FromQuery] int idProduto)
+        {
+            OtimizaSellerRes < PrevisaoCompletaRes > resultado = await _service.GerarPrevisaoProdutoAsync(idProduto);
+            return Ok(resultado);
+        }
+
         [HttpPost("importar")]
         [Authorize]
         public async Task<ActionResult> Register(RegisterHistoricoVendasReq request)

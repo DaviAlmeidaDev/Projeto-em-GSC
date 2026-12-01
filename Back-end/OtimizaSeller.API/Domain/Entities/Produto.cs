@@ -17,13 +17,13 @@ namespace OtimizaSeller.API.Domain.Entities
         [Column("ds_produto")]
         public string? DescricaoProduto { get; set; }
         [Column("vl_custo_unitario")]
-        public required decimal CustoUnitario { get; set; }
+        public  decimal CustoUnitario { get; set; }
         [Column("qt_atual")]
-        public required int QuantidadeAtual { get; set; }
+        public  int QuantidadeAtual { get; set; }
         [Column("qt_minima")]
-        public required int QuantidadeMinima { get; set; }
+        public  int QuantidadeMinima { get; set; }
         [Column("qt_maxima")]
-        public required int QuantidadeMaxima { get; set; }
+        public  int QuantidadeMaxima { get; set; }
         [Column("fl_ativo")]
         public required bool Ativo { get; set; }
         [Column("dt_criacao")]

@@ -36,6 +36,15 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             return resultado;
         }
 
+        public async Task<List<HistoricoVendas?>> GetAllVendasByProduto(int idProduto)
+        {
+            return await (from historicoVendas in _dbContext.HistoricosVendas
+                          where historicoVendas.IdProduto == idProduto
+                          select historicoVendas).ToListAsync();
+
+
+        }
+
         public async Task<List<HistoricoVendas?>> GetByIdsAsync(int idCliente, int idVendaLote)
         {
             List<HistoricoVendas?> resultado = await (from historicoVendas in _dbContext.HistoricosVendas

@@ -10,7 +10,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
         public Task AddAsync(Estoque estoque);
         public Task AddProtudoAsync(Produto produto);
         public Task<Estoque?> GetByIdClienteAsync(int idCliente);
-        public Task<Produto?> GetByNomeAsync(string nomeProduto);
+        public Task<Produto?> GetByNomeAsync(string nomeProduto, int idEstoque);
         public Task<Produto?> GetProdutoByIdAsync(int idProduto);
         public Task<List<Produto>> GetProdutosByIdAsync(int idEstoque, int pageNumber, int pageSize);
         public Task<int> CountProdutosByIdAync(int idEstoque);

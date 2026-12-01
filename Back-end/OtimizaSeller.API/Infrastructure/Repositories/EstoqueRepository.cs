@@ -33,11 +33,12 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
                           select estoque).FirstOrDefaultAsync();
         }
 
-        public async Task<Produto?> GetByNomeAsync(string nomeProduto) 
+        public async Task<Produto?> GetByNomeAsync(string nomeProduto, int idEstoque) 
         {
             return await (from produto in _dbContext.Produtos
                           .AsNoTracking()
                           where produto.NomeProduto.Contains(nomeProduto)
+                          && produto.IdEstoque == idEstoque
                           select produto).FirstOrDefaultAsync();
         }
        
