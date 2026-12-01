@@ -2,6 +2,8 @@
 
 Turma: 2026/2
 
+Repositório: https://github.com/DaviAlmeidaDev/Projeto-em-GSC
+
 ## Sobre o projeto
 
 O **OtimizaSeller** é uma aplicação web que ajuda vendedores de marketplace a entender o desempenho dos produtos e a se planejar. O usuário importa o histórico de vendas em lotes, o sistema organiza os dados por produto e por dia e gera uma **previsão de vendas para os próximos 7 dias** por regressão linear, exibida em um gráfico no dashboard (vendas reais x tendência prevista).
