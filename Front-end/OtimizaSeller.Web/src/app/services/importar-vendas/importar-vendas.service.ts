@@ -10,6 +10,7 @@ import { DetailsHistoricoVendasRes } from '../../models/responses/details-histor
 import { RegisterHistoricoVendasReq } from '../../models/requests/register-historico-vendas-req';
 import { GetHistoricoVendasReq } from '../../models/requests/get-historico-vendas-req';
 import { DetailsHistoricoVendasLoteRes } from '../../models/responses/details-historico-vendas-lote-res';
+import { PrevisaoCompletaRes } from '../../models/responses/previsao-completa';
 
 @Injectable({
     providedIn: 'root'
@@ -51,6 +52,16 @@ export class ImportarVendasService {
 
         return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>>(`${this.apiUrl}batch`, { headers, params })
     }
+
+gerarPrevisaoProduto(idProduto: number): Observable<OtimizaSellerRes<PrevisaoCompletaRes>> {
+    const params = new HttpParams().set('idProduto', idProduto)
+    const token = JSON.parse(localStorage.getItem('logado') || '{}')
+    const headers = new HttpHeaders({
+        Authorization: `Bearer ${token}`
+    })
+
+    return this.http.get<OtimizaSellerRes<PrevisaoCompletaRes>>(`${this.apiUrl}previsao`, { headers, params })
+}
 
     remove(idVendaLote: number): Observable<void> {
         const token = JSON.parse(localStorage.getItem('logado') || '{}')

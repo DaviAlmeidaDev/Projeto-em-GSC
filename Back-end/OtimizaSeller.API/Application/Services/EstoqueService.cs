@@ -24,8 +24,13 @@ namespace OtimizaSeller.API.Application.Services
             _usuario = usuario;
         }
 
-        public async Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto) 
+        public async Task<OtimizaSellerRes<DetailsProdutoRes>> RegisterProdutoAsync(RegisterProdutoReq dto)
         {
+            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
+
+            Estoque? estoque = await _repository.GetByIdClienteAsync(usuario.IdCliente);
+
+
             if (dto == null)
                 throw new ArgumentNullException(nameof(dto));
 
@@ -40,7 +45,7 @@ namespace OtimizaSeller.API.Application.Services
 
             string nomeProduto = dto.NomeProduto.Replace(@"[^a-zA-Z]", "").Trim().ToLower();
 
-            bool isNull = await _repository.GetByNomeAsync(nomeProduto) == null ? true : false;
+            bool isNull = await _repository.GetByNomeAsync(nomeProduto, estoque.IdEstoque) == null ? true : false;
 
             if (!isNull)
                 throw new RequisicaoInvalidaException("Desculpe! este produto já foi registrado ao estoque.");
@@ -78,12 +83,10 @@ namespace OtimizaSeller.API.Application.Services
             if (dto.CustoUnitario <= 0)
                 throw new RequisicaoInvalidaException("É necessário preencher a capacidade máxima!");
 
-            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
 
             if (usuario == null)
                 throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
 
-            Estoque? estoque = await _repository.GetByIdClienteAsync(usuario.IdCliente);
             
             if (estoque == null)
                 throw new NaoEncontradoException("Não foi possível encontrar estoque para este ID!");
@@ -100,6 +103,7 @@ namespace OtimizaSeller.API.Application.Services
                 Ativo = true,
                 DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
             };
+
 
             await _repository.AddProtudoAsync(produto);
 
@@ -169,11 +173,11 @@ namespace OtimizaSeller.API.Application.Services
 
             string nomeProduto = dto.NomeProduto.Replace(@"[^a-zA-Z]", "").Trim().ToLower();
 
-            Produto? produtoByNome = await _repository.GetByNomeAsync(nomeProduto);
+            //Produto? produtoByNome = await _repository.GetByNomeAsync(nomeProduto);
 
-            if (produtoByNome != null)
-                if (produtoByNome.IdProduto != dto.IdProduto)
-                    throw new RequisicaoInvalidaException("Desculpe! este produto já foi registrado ao estoque.");
+            //if (produtoByNome != null)
+            //    if (produtoByNome.IdProduto != dto.IdProduto)
+            //        throw new RequisicaoInvalidaException("Desculpe! este produto já foi registrado ao estoque.");
             
             if (dto.QuantidadeAtual <= 0)
                 throw new RequisicaoInvalidaException("É necessário preencher a quantidade atual!");
