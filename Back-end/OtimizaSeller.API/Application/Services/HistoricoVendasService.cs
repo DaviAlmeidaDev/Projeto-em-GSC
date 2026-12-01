@@ -27,65 +27,7 @@ namespace OtimizaSeller.API.Application.Services
 
         public async Task<OtimizaSellerRes<PrevisaoCompletaRes>> GerarPrevisaoProdutoAsync(int idProduto)
         {
-            if (idProduto <= 0)
-                throw new RequisicaoInvalidaException("ID do produto é obrigatório!");
-
-            var vendas = await _repository.GetAllVendasByProduto(idProduto);
-
-            if (vendas == null || !vendas.Any(v => v != null))
-                throw new NaoEncontradoException("Não foi possível localizar as vendas desse produto!");
-
-            // Vendas agrupadas por dia
-            var dadosNormais = vendas
-                .Where(v => v != null)
-                .GroupBy(v => v!.DataVenda)
-                .OrderBy(g => g.Key)
-                .Select(g => new PrevisaoByProdutoReq
-                {
-                    DataVenda = g.Key,
-                    NumeroVenda = (int)g.Sum(x => x!.QuantidadeVendida)
-                })
-                .ToList();
-
-            if (dadosNormais.Count < 2)
-                throw new RequisicaoInvalidaException("São necessários pelo menos 2 dias distintos de vendas.");
-
-            // Regressão linear (y = a + b * x), x = dias desde a primeira venda
-            DateOnly dataInicial = dadosNormais[0].DataVenda;
-            DateOnly ultimaData = dadosNormais[^1].DataVenda;
-
-            var porDia = dadosNormais.ToDictionary(d => d.DataVenda, d => (double)d.NumeroVenda);
-            int totalDias = ultimaData.DayNumber - dataInicial.DayNumber + 1;
-
-            // Dias sem venda entram como 0
-            var xs = Enumerable.Range(0, totalDias).Select(i => (double)i).ToArray();
-            var ys = xs.Select(x => porDia.GetValueOrDefault(dataInicial.AddDays((int)x), 0d)).ToArray();
-
-            double mediaX = xs.Average();
-            double mediaY = ys.Average();
-
-            double numerador = xs.Zip(ys, (x, y) => (x - mediaX) * (y - mediaY)).Sum();
-            double denominador = xs.Sum(x => (x - mediaX) * (x - mediaX));
-
-            double b = denominador != 0 ? numerador / denominador : 0;
-            double a = mediaY - b * mediaX;
-
-            // Próximos 7 dias
-            var regressaoLinear = Enumerable.Range(1, 7)
-                .Select(i => new PrevisaoByProdutoReq
-                {
-                    DataVenda = ultimaData.AddDays(i),
-                    NumeroVenda = (int)Math.Max(0, Math.Round(a + b * (totalDias - 1 + i), MidpointRounding.AwayFromZero))
-                })
-                .ToList();
-
-            return OtimizaSellerRes<PrevisaoCompletaRes>.Sucesso(
-                new PrevisaoCompletaRes
-                {
-                    DadosNormais = dadosNormais,
-                    RegressaoLinear = regressaoLinear
-                },
-                "Histórico e previsão de vendas gerados com sucesso.");
+            
         }
 
         public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq dto)
