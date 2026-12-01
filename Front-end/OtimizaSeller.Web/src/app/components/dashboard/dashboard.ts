@@ -1,14 +1,18 @@
 import { Component } from '@angular/core';
+<<<<<<< HEAD
 import { BaseChartDirective } from 'ng2-charts';
 import { ChartConfiguration } from 'chart.js';
 import { ImportarVendasService } from '../../services/importar-vendas/importar-vendas.service';
+=======
+>>>>>>> parent of 365194f (add: estrura inicial do grafico de previsao)
 
 @Component({
-  imports: [BaseChartDirective],
+  imports: [],
   selector: 'app-dashboard',
   styleUrl: './dashboard.css',
   templateUrl: './dashboard.html',
 })
+<<<<<<< HEAD
 export class Dashboard {
 
   constructor(private service: ImportarVendasService) { }
@@ -129,3 +133,6 @@ export class Dashboard {
     }
   }
 }
+=======
+export class Dashboard {}
+>>>>>>> parent of 365194f (add: estrura inicial do grafico de previsao)

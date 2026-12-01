@@ -1,11 +1,9 @@
 import { Component, signal } from '@angular/core';
-
 import { TituloDinamico } from '../../components/titulo-dinamico/titulo-dinamico';
 import { Menu } from '../../components/menu/menu';
-import { Dashboard } from '../../components/dashboard/dashboard';
 
 @Component({
-  imports: [TituloDinamico, Menu, Dashboard],
+  imports: [TituloDinamico, Menu],
   selector: 'app-previsao',
   styleUrl: './previsao.css',
   templateUrl: './previsao.html',
