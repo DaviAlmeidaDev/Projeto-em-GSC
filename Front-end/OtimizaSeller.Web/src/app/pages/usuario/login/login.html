@@ -1,8 +1,13 @@
 <app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
 </app-titulo-dinamico>
 
-<app-registrar-dinamico-form [campos]="campos()" [nomeButton]="nomeButton()" (onSubmit)="onSubmit($event)" />
 
-<a routerLink="/usuario/cliente/novo">
-    Criar conta
-</a>
+<app-registrar-dinamico-form [campos]="campos()" [nomeButton]="nomeButton()" (onSubmit)="onSubmit($event)">
+
+  <div class="criar-conta-container">
+        <a class="btn-criar-conta" routerLink="/usuario/cliente/novo">
+            Criar conta
+        </a>
+    </div>
+
+</app-registrar-dinamico-form>
