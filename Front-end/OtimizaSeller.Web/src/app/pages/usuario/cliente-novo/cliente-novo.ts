@@ -1,27 +1,32 @@
 import { Component, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
+import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+
+
 import { UsuarioService } from '../../../services/usuario/usuario.service';
 
 import { RegisterUsuarioReq } from '../../../models/requests/register-usuario-req';
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
-import { Menu } from '../../../components/menu/menu';
+
 
 @Component({
-  imports: [RegistrarDinamicoForm, Menu],
+  imports: [RegistrarDinamicoForm, TituloDinamico],
   selector: 'app-cliente-novo',
   styleUrl: './cliente-novo.css',
   templateUrl: './cliente-novo.html',
 })
 export class ClienteNovo {
-  private nomeButton = signal<string>('Cadastra-se')
+   titulo = signal<string>('Cadastro')
+  descricao = signal<string>('Crie sua conta no OtimizaSeller para gerenciar seus estoques.')
+  private nomeButton = signal<string>('Cadastre-se')
   private campos = signal<CampoInput[]>([
-    { nomeCampoReq: 'Nome', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome', typeCampo: 'text' },
-    { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Insira um e-mail válido', typeCampo: 'text' },
-    { nomeCampoReq: 'senha', nomeCampoExibir: 'Senha', placeholderCampo: 'Insira uma senha válida', typeCampo: 'text' },
-    { nomeCampoReq: 'confirmaSenha', nomeCampoExibir: 'Confirmar senha', placeholderCampo: 'As senhas devem ser iguais', typeCampo: 'text' }
+    { nomeCampoReq: 'Nome', nomeCampoExibir: 'Nome', placeholderCampo: 'Digite seu nome...', typeCampo: 'text' },
+    { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Digite um e-mail para o login...', typeCampo: 'text' },
+    { nomeCampoReq: 'senha', nomeCampoExibir: 'Senha', placeholderCampo: 'Crie uma senha segura...', typeCampo: 'text' },
+    { nomeCampoReq: 'confirmaSenha', nomeCampoExibir: 'Confirmar senha', placeholderCampo: 'Digite novamente sua senha...', typeCampo: 'text' }
   ])
 
   constructor(private service: UsuarioService, private router: Router) { }

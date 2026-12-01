@@ -20,12 +20,12 @@ export class EstoqueNovo {
   descricao = signal<string>('Registre um estoque preenchendo os campos com as informações solicitadas.')
 
   campos = signal<CampoInput[]>([
-    { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Informe o nome do produto', typeCampo: 'text' },
-    { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Descreva as principais características do produto', typeCampo: 'text' },
-    { nomeCampoReq: 'quantidadeAtual', nomeCampoExibir: 'Qtd. Atual', placeholderCampo: 'Informe a quantidade disponível em estoque', typeCampo: 'number' },
-    { nomeCampoReq: 'quantidadeMinima', nomeCampoExibir: 'Qtd. Mínima', placeholderCampo: 'Defina o limite mínimo para alerta de reposição', typeCampo: 'number' },
-    { nomeCampoReq: 'quantidadeMaxima', nomeCampoExibir: 'Qtd. Máxima', placeholderCampo: 'Informe a capacidade máxima de armazenamento', typeCampo: 'number' },
-    { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Informe o custo de aquisição ou produção por unidade', typeCampo: 'number' }
+    { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Informe o nome do produto...', typeCampo: 'text' },
+    { nomeCampoReq: 'descricaoProduto', nomeCampoExibir: 'Descrição', placeholderCampo: 'Descreva as principais características do produto...', typeCampo: 'text' },
+    { nomeCampoReq: 'quantidadeAtual', nomeCampoExibir: 'Qtd. Atual', placeholderCampo: 'Digite a quantidade disponível em estoque...', typeCampo: 'number' },
+    { nomeCampoReq: 'quantidadeMinima', nomeCampoExibir: 'Qtd. Mínima', placeholderCampo: 'Defina o limite mínimo para alerta de reposição...', typeCampo: 'number' },
+    { nomeCampoReq: 'quantidadeMaxima', nomeCampoExibir: 'Qtd. Máxima', placeholderCampo: 'Digite a capacidade máxima de armazenamento...', typeCampo: 'number' },
+    { nomeCampoReq: 'custoUnitario', nomeCampoExibir: 'CustoUnitario', placeholderCampo: 'Digite o custo de aquisição ou produção por unidade...', typeCampo: 'number' }
   ])
   nomeButton = signal<string>('Enviar')
   voltarButton = signal<string>('/estoque')
