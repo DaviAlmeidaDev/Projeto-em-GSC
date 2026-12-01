@@ -24,6 +24,19 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
+
+        public async Task<List<HistoricoVendas?>> GetAllByIdAsync(int idVendaLote)
+        {
+            List<HistoricoVendas?> resultado = await (from historicoVendas in _dbContext.HistoricosVendas
+                                                      .Include(h => h.Produto)
+                                                      .Include(h => h.HistoricoVendaLote)
+                                                      .AsNoTracking()
+                                                      where historicoVendas.HistoricoVendaLote.IdVendaLote == idVendaLote
+                                                      select historicoVendas).ToListAsync();
+
+            return resultado;
+        }
+       
         public async Task<List<HistoricoVendasLote?>> GetAllBatchsByIdAsync(int idCliente, int pageNumber, int pageSize)
         {
             List<HistoricoVendasLote?> resultado = await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
@@ -45,26 +58,6 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
 
         }
 
-        public async Task<List<HistoricoVendas?>> GetByIdsAsync(int idCliente, int idVendaLote)
-        {
-            List<HistoricoVendas?> resultado = await (from historicoVendas in _dbContext.HistoricosVendas
-                                                      .Include(h => h.Produto)
-                                                      .Include(h => h.HistoricoVendaLote)
-                                                      .AsNoTracking()
-                                                      where historicoVendas.HistoricoVendaLote.IdCliente == idCliente
-                                                      && historicoVendas.HistoricoVendaLote.IdVendaLote == idVendaLote
-                                                      select historicoVendas).ToListAsync();
-
-            return resultado;
-        }
-
-        public async Task<int> CountBatchsByIdAsync(int idCliente) 
-        {
-            return await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
-                          where historicoVendasLote.IdCliente == idCliente
-                          select historicoVendasLote).CountAsync();
-        }
-
         //public async Task<List<HistoricoVendas>> GetAllAsync(int idCliente) 
         //{
         //    List<HistoricoVendas> resultados = await (from historicoVenda in _dbContext.HistoricosVendas
@@ -75,7 +68,7 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
         //    return resultados;
         //}
 
-        public async Task DeleteAsync(int idVendaLote) 
+        public async Task DeleteAsync(int idVendaLote, List<int> produtos)
         {
             await _dbContext.HistoricosVendas
                 .Where(h => h.HistoricoVendaLote.IdVendaLote == idVendaLote)
@@ -84,6 +77,17 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.HistoricosVendasLotes
                 .Where(h => h.IdVendaLote == idVendaLote)
                 .ExecuteDeleteAsync();
+
+            await _dbContext.Produtos
+                 .Where(p => produtos.Contains(p.IdProduto))
+                 .ExecuteDeleteAsync();
+        }
+        
+        public async Task<int> CountBatchsByIdAsync(int idCliente)
+        {
+            return await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
+                          where historicoVendasLote.IdCliente == idCliente
+                          select historicoVendasLote).CountAsync();
         }
     }
 }

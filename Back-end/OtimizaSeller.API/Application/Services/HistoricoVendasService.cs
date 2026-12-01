@@ -25,25 +25,26 @@ namespace OtimizaSeller.API.Application.Services
             _estoque = estoque;
         }
 
-        public async Task<OtimizaSellerRes<PrevisaoCompletaRes>> GerarPrevisaoProdutoAsync(int idProduto)
-        {
-            
-        }
+        //public async Task<OtimizaSellerRes<PrevisaoCompletaRes>> GerarPrevisaoProdutoAsync(int idProduto)
+        //{
+        //     PrevisaoCompletaRes res = new() { }
+             
+        //    return res;
+
+        //}
 
         public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq dto)
         {
+            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
+
             if (dto == null)
                 throw new ArgumentNullException(nameof(Domain.Entities.HistoricoVendas));
 
             if (dto.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário está inválido!");
 
-            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
-
-
             if (usuario == null)
                 throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
-
 
             HistoricoVendasLote historicoVendasLote = new()
             {
@@ -57,10 +58,10 @@ namespace OtimizaSeller.API.Application.Services
             if (estoque == null)
                 throw new NaoEncontradoException("Não foi possível encontrar um estoque para este ID!");
 
-            List<HistoricoVendas> planilha = await ReadPlanilha(dto.Arquivo, historicoVendasLote.IdVendaLote, estoque.IdEstoque);
+            List<HistoricoVendas> planilha = await PlanilhaParaHistoricoVendas(dto.Arquivo, historicoVendasLote.IdVendaLote, estoque.IdEstoque);
             await _repository.AddAsync(planilha);
 
-            List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetByIdsAsync(historicoVendasLote.IdCliente, historicoVendasLote.IdVendaLote);
+            List<HistoricoVendas?> detailsHistoricoVendas = await _repository.GetAllByIdAsync(historicoVendasLote.IdVendaLote);
             List<DetailsHistoricoVendasRes> detailsHistoricosVendasRes = detailsHistoricoVendas.Select(h => h!.ToResponse()).ToList();
 
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
@@ -71,7 +72,7 @@ namespace OtimizaSeller.API.Application.Services
             if (getHistoricoVendas.IdVendaLote <= 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
 
-            List<HistoricoVendas?> historicosVendas = await _repository.GetByIdsAsync(getHistoricoVendas.IdCliente, getHistoricoVendas.IdVendaLote);
+            List<HistoricoVendas?> historicosVendas = await _repository.GetAllByIdAsync(getHistoricoVendas.IdVendaLote);
 
             if (historicosVendas == null)
                 throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
@@ -113,18 +114,24 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>.Sucesso(pages, "Importações de historico de vendas retornado com sucesso.");
         }
 
-        public async Task RemoveAsync(int IdVendaLote)
+        public async Task<OtimizaSellerRes<int>> RemoveAsync(int idVendaLote)
         {
-            if (IdVendaLote <= 0)
+           List<HistoricoVendas?> vendas  = await _repository.GetAllByIdAsync(idVendaLote);
+            
+            if (vendas == null)
+                throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
+
+            if (idVendaLote <= 0)
                 throw new RequisicaoInvalidaException("ID de venda é obrigatório!");
 
-            await _repository.DeleteAsync(IdVendaLote);
+            List<int> produtosIds = vendas.Select(p => p.IdProduto).ToList();
 
-            //if (historicosVendas == null)
-            //    throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
+            await _repository.DeleteAsync(idVendaLote, produtosIds);
+
+            return OtimizaSellerRes<int>.Sucesso(idVendaLote, "Lote excluído com sucesso!");
         }
 
-        public async Task<List<HistoricoVendas>> ReadPlanilha(IFormFile arquivo, int idVendaLote, int idEstoque)
+        private async Task<List<HistoricoVendas>> PlanilhaParaHistoricoVendas(IFormFile arquivo, int idVendaLote, int idEstoque)
         {
             using Stream stream = arquivo.OpenReadStream();
 
@@ -139,7 +146,9 @@ namespace OtimizaSeller.API.Application.Services
 
             for (int i = 2; i <= totalLinhas; i++)
             {
+                string nomeProduto;
                 DateOnly dataVenda;
+                int idProduto;
 
                 if (DateTime.TryParse(planilha!.Cell($"A{i}").Value.ToString(), out DateTime dataHora))
                 {
@@ -150,31 +159,26 @@ namespace OtimizaSeller.API.Application.Services
                     dataVenda = default;
                 }
 
-                string nomeProduto = planilha.Cell($"B{i}").Value.ToString().ToLower().Trim();
+                nomeProduto = planilha.Cell($"B{i}").Value.ToString().ToLower().Trim();
+                Produto? produtoExiste = await _estoque.GetByNomeAsync(nomeProduto, idEstoque);
 
-                int idProduto;
-
-                Produto produto = new()
+                if (produtoExiste == null)
                 {
-                    IdEstoque = idEstoque,
-                    NomeProduto = nomeProduto,
-                    CustoUnitario = decimal.Parse(planilha.Cell($"D{i}").Value.ToString()),
-                    Ativo = true,
-                    DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
-                };
+                    Produto produto = new()
+                    {
+                        IdEstoque = idEstoque,
+                        NomeProduto = nomeProduto,
+                        CustoUnitario = decimal.Parse(planilha.Cell($"D{i}").Value.ToString()),
+                        Ativo = true,
+                        DataCriacao = DateOnly.FromDateTime(DateTime.UtcNow)
+                    };
 
-                Produto? nomesAnterior = await _estoque.GetByNomeAsync(nomeProduto, idEstoque);
-
-
-                if (!nomeProduto.Equals(nomesAnterior?.NomeProduto))
-                {
                     await _estoque.AddProtudoAsync(produto);
                     idProduto = produto.IdProduto;
                 }
                 else 
                 {
-                    idProduto = nomesAnterior.IdProduto;
-
+                    idProduto = produtoExiste.IdProduto;
                 }
 
                 HistoricoVendas historicoVendasLinha = new()

@@ -16,13 +16,13 @@ namespace OtimizaSeller.API.Controllers
 
         public HistoricoVendasController(IHistoricoVendasService service) => _service = service;
 
-        [HttpGet("previsao")]
-        [Authorize]
-        public async Task<ActionResult> GerarPrevisaoProduto([FromQuery] int idProduto)
-        {
-            OtimizaSellerRes < PrevisaoCompletaRes > resultado = await _service.GerarPrevisaoProdutoAsync(idProduto);
-            return Ok(resultado);
-        }
+        //[HttpGet("previsao")]
+        //[Authorize]
+        //public async Task<ActionResult> GerarPrevisaoProduto([FromQuery] int idProduto)
+        //{
+        //    //OtimizaSellerRes < PrevisaoCompletaRes > resultado = await _service.GerarPrevisaoProdutoAsync(idProduto);
+        //    return Ok(resultado);
+        //}
 
         [HttpPost("importar")]
         [Authorize]
@@ -65,9 +65,12 @@ namespace OtimizaSeller.API.Controllers
         */
         [HttpDelete("{idVendaLote}")]
         [Authorize]
-        public async Task Remove(int idVendaLote)
+        public async Task<ActionResult> Remove(int idVendaLote)
         {
-            await _service.RemoveAsync(idVendaLote);
+            OtimizaSellerRes<int> resultado = await _service.RemoveAsync(idVendaLote);
+
+            return Ok(resultado);
+
         }
     }
 }
