@@ -22,15 +22,15 @@ import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinam
 export class Perfil implements OnInit {
   usuario = signal<DetailsUsuarioRes | undefined>(undefined)
 
-  titulo = signal<string>('Detalhes do estoque')
-  descricao = signal<string>('Gerencie e acompanhe seus produtos em estoque.')
+  titulo = signal<string>('Pefil')
+  descricao = signal<string>('Gerencie seu perfil.')
 
   private campos = signal<CampoInput[]>([
-    { nomeCampoReq: 'idUsuario', nomeCampoExibir: 'ID', placeholderCampo: 'Nome', typeCampo: 'text' },
+    { nomeCampoReq: 'idUsuario', nomeCampoExibir: 'ID', placeholderCampo: 'Identificador do perfil...', typeCampo: 'text' },
 
-    { nomeCampoReq: 'nomeUsuario', nomeCampoExibir: 'Nome', placeholderCampo: 'Nome', typeCampo: 'text' },
-    { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Insira um e-mail válido', typeCampo: 'text' },
-    { nomeCampoReq: 'ativo', nomeCampoExibir: 'Ativo', placeholderCampo: 'As senhas devem ser iguais', typeCampo: 'text' }
+    { nomeCampoReq: 'nomeUsuario', nomeCampoExibir: 'Nome', placeholderCampo: 'Digite seu nome...', typeCampo: 'text' },
+    { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Digite o e-mail para login...', typeCampo: 'text' },
+    { nomeCampoReq: 'ativo', nomeCampoExibir: 'Ativo', placeholderCampo: 'O perfil está ativo?.', typeCampo: 'text' }
   ])
 
   nomeButton = signal<string>('Enviar')

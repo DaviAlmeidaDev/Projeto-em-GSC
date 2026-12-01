@@ -2,6 +2,9 @@ import { Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Router } from '@angular/router';
 
+import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+
+
 import { UsuarioService } from '../../../services/usuario/usuario.service';
 
 import { LoginUsuarioReq } from '../../../models/requests/login-usuario-req';
@@ -10,16 +13,18 @@ import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-fo
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
 
 @Component({
-  imports: [RouterLink, RegistrarDinamicoForm],
+  imports: [TituloDinamico,RouterLink, RegistrarDinamicoForm],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {
+  titulo = signal<string>('Login')
+  descricao = signal<string>('Acesse sua conta para gerenciar vendas, estoque e previsões no OtimizaSeller.')
   nomeButton = signal<string>('login')
   campos = signal<CampoInput[]>([
-    { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Insira um e-mail válido', typeCampo: 'text' },
-    { nomeCampoReq: 'senha', nomeCampoExibir: 'Senha', placeholderCampo: 'Insira uma senha válida', typeCampo: 'text' },
+    { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Digite seu e-mail para login...', typeCampo: 'text' },
+    { nomeCampoReq: 'senha', nomeCampoExibir: 'Senha', placeholderCampo: 'Digite sua senha...', typeCampo: 'text' },
   ])
 
   constructor(private service: UsuarioService, private router: Router) { }
