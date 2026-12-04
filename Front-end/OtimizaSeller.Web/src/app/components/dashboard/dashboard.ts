@@ -37,6 +37,7 @@ export class Dashboard {
   };
   opcoes: ChartConfiguration<'line'>['options'] = {
     responsive: true,
+  maintainAspectRatio: false,   // deixa o gráfico usar a altura do container
 
     plugins: {
       legend: {
@@ -45,12 +46,10 @@ export class Dashboard {
           usePointStyle: true,
           padding: 20
         }
+      }
+
     }
-  
-  }
-  ,
-
-
+    ,
     scales: {
       x: {
         grid: {

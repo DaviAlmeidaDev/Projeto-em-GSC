@@ -1,7 +1,39 @@
-<div style="width: 100%; max-width: 700px;">
-  <canvas baseChart
-    [data]="dados"
-    [options]="opcoes"
-    type="line">
-  </canvas>
+<!-- <div class="dashboard-card d-flex flex-column">
+  <div class="top d-flex">
+    <p>Previsão de vendas (Produto 1)</p>
+    <div class="dropdown">
+      <button class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown">
+        Produto 1 - Camiseta Básica
+      </button>
+
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#">Produto 1 - Camiseta Básica</a></li>
+        <li><a class="dropdown-item" href="#">Produto 2 - Camiseta Azul</a></li>
+      </ul>
+
+    </div>
+    <br>
+    <br>
+  </div>
+  <div class="dashboard-grafico d-flex justify-content-center align-items-center">
+    <canvas baseChart [data]="dados" [options]="opcoes" type="line">
+    </canvas>
+  </div>
+</div> -->
+<div class="dashboard-card">
+  <div class="dashboard-grafico">
+    <canvas baseChart [data]="dados" [options]="opcoes" type="line">
+    </canvas>
+  </div>
 </div>
+
+
+
+
+<!-- <div class="dashboard-card card text-white bg-dark">
+  <div class="card-header">Previsão de Vendas - Camiseta Nike</div>
+  <div class="card-body">
+    <canvas baseChart [data]="dados" [options]="opcoes" type="line">
+    </canvas>
+  </div>
+</div> -->

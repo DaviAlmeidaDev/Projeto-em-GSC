@@ -1,0 +1,9 @@
+.dashboard-card {
+  width: 100%;
+}
+
+.dashboard-grafico {
+  position: relative;   /* necessário para o Chart.js */
+  width: 80%;
+  height:50vh;         /* a altura vai aqui, no pai do canvas */
+}
