@@ -1,9 +1,22 @@
 .dashboard-card {
-  width: 100%;
-}
+  width: 90%;
+
+  border-radius: 15px;
+  border: 2px solid #E0E7FF;
+
 
 .dashboard-grafico {
-  position: relative;   /* necessário para o Chart.js */
-  width: 80%;
-  height:50vh;         /* a altura vai aqui, no pai do canvas */
+  width: 95%;
+  height: 50vh;
+}
+
+.previsao-botton{
+  gap:92vh;
+
+  width: 100%;
+
+  .btn {
+    width: 100%;
+  }
+}
 }

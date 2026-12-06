@@ -1,4 +1,6 @@
 ﻿using ClosedXML.Excel;
+using DocumentFormat.OpenXml.Office2010.Excel;
+using DocumentFormat.OpenXml.Spreadsheet;
 using DocumentFormat.OpenXml.Wordprocessing;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
@@ -25,13 +27,99 @@ namespace OtimizaSeller.API.Application.Services
             _estoque = estoque;
         }
 
-        //public async Task<OtimizaSellerRes<PrevisaoCompletaRes>> GerarPrevisaoProdutoAsync(int idProduto)
-        //{
-        //     PrevisaoCompletaRes res = new() { }
-             
-        //    return res;
+        public async Task<OtimizaSellerRes<PrevisaoCompletaRes>> GerarPrevisaoProdutoAsync(int idProduto)
+        {
+            if (idProduto <= 0)
+                throw new RequisicaoInvalidaException("ID do produto está inválido!");
 
-        //}
+            List<HistoricoVendas?> vendasProduto = await _repository.GetAllVendasByProduto(idProduto);
+
+            if (vendasProduto == null)
+                throw new NaoEncontradoException("Não foi possível localizar histórico de vendas para este produto!");
+
+            int x = 0;
+            int y = 0;
+
+            decimal b0 = 0m;
+            decimal b1 = 0m;
+            int vendasLinhasTotal = vendasProduto.Count;
+            decimal funcaoCusto = 0m;
+            decimal derivadaParcialB0 = 999m;
+            decimal derivadaParcialB1 = 999m;
+            decimal taxaAprendizado = 0.01m;
+
+            List<PrevisaoByProdutoReq> vendas = vendasProduto
+            .Where(v => v != null)
+            .OrderBy(v => v!.DataVenda)
+            .Select((v, idx) => new PrevisaoByProdutoReq()
+            {
+                IdTemp = idx + 1,
+                DataVenda = v!.DataVenda,
+                NumeroVenda = v.QuantidadeVendida
+            })
+            .ToList();
+
+
+            for (int i = 1; Math.Abs(derivadaParcialB0) > 0.0001m || Math.Abs(derivadaParcialB1) > 0.0001m; i++)
+            {
+                i = 1;
+                funcaoCusto = 0m;
+                derivadaParcialB0 = 0m;
+                derivadaParcialB1 = 0m;
+
+                while (i <= vendasLinhasTotal)
+                {
+                    x = i;
+                    y = vendas.Where(v => v.IdTemp == i).Select(v => v.NumeroVenda).FirstOrDefault();
+                    decimal erro = y - (b0 + b1 * x);
+                    funcaoCusto += erro * erro;
+                    derivadaParcialB0 += -2m * erro;
+                    derivadaParcialB1 += -2m * x * erro;
+
+                    i++;
+                }
+
+                funcaoCusto = funcaoCusto / 2m;
+                derivadaParcialB0 = derivadaParcialB0 / 2m;
+                derivadaParcialB1 = derivadaParcialB1 / 2m;
+                b0 = b0 - (taxaAprendizado * derivadaParcialB0);
+                b1 = b1 - (taxaAprendizado * derivadaParcialB1);
+
+            }
+
+            List<PrevisaoByProdutoReq> regressaoLinear = new();
+
+            int ultimoId = vendas.Select(v => v.IdTemp).Max();
+            int semanaResultado = ultimoId + 7;
+            int j = 1;
+
+            while (ultimoId < semanaResultado)
+            {
+
+                PrevisaoByProdutoReq regressaoLinearTemp = new()
+                {
+                    DataVenda = vendasProduto.Select(v => v.DataVenda.AddDays(j)).Max(),
+                    NumeroVenda = (int)Math.Round(b0 + b1 * ultimoId, MidpointRounding.AwayFromZero)
+                };
+
+                Console.WriteLine(b0 + b1 * ultimoId);
+             
+                regressaoLinear.Add(regressaoLinearTemp);
+                ultimoId++;
+                j++;
+            }
+
+            
+            PrevisaoCompletaRes previsaoTeste = new()
+            {
+                DadosNormais = vendas,
+                RegressaoLinear = regressaoLinear
+            };
+
+
+            return OtimizaSellerRes<PrevisaoCompletaRes>.Sucesso(previsaoTeste, "Previsão de vendas retornada com sucesso");
+
+        }
 
         public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq dto)
         {
