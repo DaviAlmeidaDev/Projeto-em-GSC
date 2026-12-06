@@ -18,6 +18,8 @@ import { SelecaoId } from '../../components/dashboard/models/selecaoid';
   templateUrl: './previsao.html',
 })
 export class Previsao implements OnInit {
+  log = signal<number>(1)
+
   titulo = signal<string>('Previsão');
   descricao = signal<string>(
     'Visualize previsões de vendas e estoque com base em dados históricos para apoiar suas decisões.'

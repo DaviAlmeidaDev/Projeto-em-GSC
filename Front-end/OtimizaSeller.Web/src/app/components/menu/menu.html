@@ -1,17 +1,12 @@
-<nav class="menu-caixa navbar navbar-expand-lg  navbar-light   gap-2">
-
-<a routerLink="/estoque/novo" class="registrar-button btn btn-success">
+<nav class="menu-caixa navbar navbar-expand-lg navbar-light gap-2 justify-content-end pe-3">
+    @if(log() != 1){
+    <a routerLink="/estoque/novo" class="registrar-button btn btn-success">
         Novo
     </a>
-    <form class="d-flex">
-        <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
-        <button class="btn btn-outline-dark" type="submit">Buscar</button>
-    </form>
-
-    
-
+}
     <div class="dropdown">
-        <button type="button" class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        <button type="button" class="btn-menu btn btn-dark dropdown-toggle" data-bs-toggle="dropdown"
+            aria-expanded="false">
             Menu
         </button>
 
@@ -20,11 +15,13 @@
             <li><a class="dropdown-item" routerLink="/previsao">Previsão</a></li>
             <li><a class="dropdown-item" routerLink="/estoque">Estoque</a></li>
             <li><a class="dropdown-item" routerLink="/importar-vendas">Importar Vendas</a></li>
-            <li> <hr class="dropdown-divider"></li>
             <li>
-              <a class="dropdown-item text-danger" routerLink ="/login">
-                <i class="bi bi-box-arrow-right"></i> Sair
-              </a>
+                <hr class="dropdown-divider">
+            </li>
+            <li>
+                <a class="dropdown-item text-danger" routerLink="/login">
+                    <i class="bi bi-box-arrow-right"></i> Sair
+                </a>
             </li>
         </ul>
     </div>

@@ -1,10 +1,10 @@
 <div class="dashboard-card d-flex justify-content-center align-items-center flex-column">
 
-  <div class="previsao-botton d-flex justify-content-center align-items-center">
+  <div class="previsao-botton d-flex justify-content-center align-items-center ">
 
-    <h1>Previsão de Vendas - Produto {{ produtoSelecionadoNome() }}</h1>
+    <p class="">Previsão de Vendas - Produto {{ produtoSelecionadoNome() }}</p>
 
-    <select class="form-select w-auto" aria-label="Selecionar produto"
+    <select class="btn btn-light  form-select w-auto" aria-label="Selecionar produto"
       (change)="aoTrocarProduto($event)">
       <option value="" [selected]="produtoSelecionadoId() === undefined" disabled>
         Escolha um produto

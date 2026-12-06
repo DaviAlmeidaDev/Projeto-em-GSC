@@ -20,6 +20,9 @@ import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinam
   templateUrl: './perfil.html',
 })
 export class Perfil implements OnInit {
+  log = signal<number>(1)
+
+
   usuario = signal<DetailsUsuarioRes | undefined>(undefined)
 
   titulo = signal<string>('Pefil')

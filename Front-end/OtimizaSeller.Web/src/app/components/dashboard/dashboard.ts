@@ -37,22 +37,22 @@ export class Dashboard {
         {
           label: 'Vendas reais',
           data: vendasReais,
-          borderColor: '#474d59',
-          backgroundColor: '#53565c',
+          borderColor: '#4c6dd2',
+          backgroundColor: '#5776d2',
           borderWidth: 3,
-          pointRadius: 4,
-          pointHoverRadius: 6,
-          tension: 0.13
+          pointRadius: 3,
+          pointHoverRadius: 10,
+          tension: 0.15
         },
         {
           label: 'Previsão (próximos 7 dias)',
           data: regressaoConectada,
-          borderColor: '#dc2626',
-          backgroundColor: '#dc2626',
-          borderDash: [19, 5],
+          borderColor: '#6a4ed1',
+          backgroundColor: '#6a4ed1',
+          borderDash: [8, 2],
           borderWidth: 2,
           pointRadius: 0,
-          tension: 0.13
+          tension: 0.15
         }
       ]
     }
@@ -79,15 +79,14 @@ export class Dashboard {
           display: false
         },
         ticks: {
-          color: '#b81b1b'
+          color: '#666'
         }
       },
-
 
       y: {
         beginAtZero: true,
         grid: {
-          color: '#a42222'
+          color: '#eeeeee'
         },
         ticks: {
           color: '#666'

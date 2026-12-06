@@ -5,10 +5,10 @@
 
     position: fixed;
     top: 2.5vh;
-    right: 2.5%;
+    right: 4%;
     z-index: 1000;
 }
-.btn{
+.btn-menu{
   background: linear-gradient(135deg, #3a32cf, #068fd4);
   color: #FFFFFF;
   border: 0;
