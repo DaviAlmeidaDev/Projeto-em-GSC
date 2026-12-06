@@ -53,15 +53,15 @@ export class ImportarVendasService {
         return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>>(`${this.apiUrl}batch`, { headers, params })
     }
 
-gerarPrevisaoProduto(idProduto: number): Observable<OtimizaSellerRes<PrevisaoCompletaRes>> {
-    const params = new HttpParams().set('idProduto', idProduto)
-    const token = JSON.parse(localStorage.getItem('logado') || '{}')
-    const headers = new HttpHeaders({
-        Authorization: `Bearer ${token}`
-    })
+    gerarPrevisaoProduto(idProduto: number): Observable<OtimizaSellerRes<PrevisaoCompletaRes>> {
+        const params = new HttpParams().set('idProduto', idProduto)
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
 
-    return this.http.get<OtimizaSellerRes<PrevisaoCompletaRes>>(`${this.apiUrl}previsao`, { headers, params })
-}
+        return this.http.get<OtimizaSellerRes<PrevisaoCompletaRes>>(`${this.apiUrl}previsao`, { headers, params })
+    }
 
     remove(idVendaLote: number): Observable<void> {
         const token = JSON.parse(localStorage.getItem('logado') || '{}')

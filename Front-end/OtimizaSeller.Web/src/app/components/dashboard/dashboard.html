@@ -1,23 +1,25 @@
 <div class="dashboard-card d-flex justify-content-center align-items-center flex-column">
 
   <div class="previsao-botton d-flex justify-content-center align-items-center">
-    <h1>Previsão de Vendas - Produto xx</h1>
 
-    <div class="dropdown">
-      <button type="button" class="btn btn-dark dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-        Menu
-      </button>
+    <h1>Previsão de Vendas - Produto {{ produtoSelecionadoNome() }}</h1>
 
-      <ul class="dropdown-menu">
-        <li><a class="dropdown-item" routerLink="/usuario/perfil">Perfil</a></li>
+    <select class="form-select w-auto" aria-label="Selecionar produto"
+      (change)="aoTrocarProduto($event)">
+      <option value="" [selected]="produtoSelecionadoId() === undefined" disabled>
+        Escolha um produto
+      </option>
 
-      </ul>
-    </div>
+      @for (item of dadosSelecao() ?? []; track item.idSelecao) {
+        <option [value]="item.idSelecao" [selected]="item.idSelecao === produtoSelecionadoId()">
+          {{ item.nomeSelecao }}
+        </option>
+      }
+    </select>
   </div>
 
-
-  <div class="dashboard-grafico ">
-    <canvas baseChart [data]="dados" [options]="opcoes" type="line" class="grafico-canvas">
+  <div class="dashboard-grafico">
+    <canvas baseChart [data]="dados()" [options]="opcoes" type="line" class="grafico-canvas">
     </canvas>
   </div>
 </div>

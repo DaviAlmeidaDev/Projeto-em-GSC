@@ -3,4 +3,8 @@
 
 <app-menu />
 
-<app-dashboard class="d-flex justify-content-center" />
+<app-dashboard
+class="d-flex justify-content-center align-items-center"
+  [dadosPrevisao]="dadosPrevisao()"
+  [dadosSelecao]="selecaoProdutos()"
+  (selecionarProduto)="aoSelecionarProduto($event)" />

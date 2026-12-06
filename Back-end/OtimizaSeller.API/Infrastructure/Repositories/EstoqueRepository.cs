@@ -60,6 +60,14 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
                           select produto).ToListAsync();
         }
 
+        public async Task<List<Produto>?> GetAllProdutosByEstoque(int idEstoque)
+        {
+            return await (from produto in _dbContext.Produtos
+                              .AsNoTracking()
+                          where produto.IdEstoque == idEstoque
+                          select produto).Distinct().ToListAsync();
+        }
+
         public async Task<int> CountProdutosByIdAync(int idEstoque)
         {
             return await (from produto in _dbContext.Produtos

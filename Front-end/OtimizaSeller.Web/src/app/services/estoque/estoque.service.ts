@@ -10,6 +10,7 @@ import { UpdateDetailsProdutoReq } from '../../models/requests/update-details-pr
 import { OtimizaSellerRes } from '../../models/responses/otimiza-seller-res';
 import { OtimizaSellerPageRes } from '../../models/responses/otimiza-seller-page-res';
 import { DetailsProdutoRes } from '../../models/responses/details-produto-res';
+import { Produto } from '../../models/responses/produto';
 
 @Injectable({
     providedIn: 'root'
@@ -45,6 +46,14 @@ export class EstoqueService {
             Authorization: `Bearer ${token}`
         })
         return this.http.get<OtimizaSellerRes<DetailsProdutoRes>>(`${this.apiUrl}produto/${idProduto}`, { headers })
+    }
+
+    getAllProdutosByEstoque(): Observable<OtimizaSellerRes<Produto[]>> {
+        const token = JSON.parse(localStorage.getItem('logado') || '{}')
+        const headers = new HttpHeaders({
+            Authorization: `Bearer ${token}`
+        })
+        return this.http.get<OtimizaSellerRes<Produto[]>>(`${this.apiUrl}produto`, { headers })
     }
 
     update(dto: DetailsProdutoRes): Observable<OtimizaSellerRes<DetailsProdutoRes>> {

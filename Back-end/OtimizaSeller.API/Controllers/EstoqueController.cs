@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿using DocumentFormat.OpenXml.Office2016.Excel;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Application.DTOs.Res;
 using OtimizaSeller.API.Application.DTOs.Responses;
 using OtimizaSeller.API.Application.Services.Interface;
+using OtimizaSeller.API.Domain.Entities;
 using System.Security.Claims;
 
 namespace OtimizaSeller.API.Controllers
@@ -34,6 +36,17 @@ namespace OtimizaSeller.API.Controllers
         public async Task<ActionResult> GetProdutoDetailsById(int idProduto)
         {
             OtimizaSellerRes<DetailsProdutoRes> resultado = await _service.GetProdutoDetailsByIdAsync(idProduto);
+
+            return Ok(resultado);
+        }
+
+        [HttpGet("produto")]
+        [Authorize]
+        public async Task<ActionResult> GetAllProdutosByEstoque()
+        {
+            int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+
+            OtimizaSellerRes<List<Produto>> resultado = await _service.GetAllProdutosByEstoqueAsync(idUsuarioClaim);
 
             return Ok(resultado);
         }

@@ -46,7 +46,7 @@ namespace OtimizaSeller.API.Application.Services
             decimal funcaoCusto = 0m;
             decimal derivadaParcialB0 = 999m;
             decimal derivadaParcialB1 = 999m;
-            decimal taxaAprendizado = 0.01m;
+            decimal taxaAprendizado = 0.001m;
 
             List<PrevisaoByProdutoReq> vendas = vendasProduto
             .Where(v => v != null)

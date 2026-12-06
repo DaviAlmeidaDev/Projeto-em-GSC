@@ -110,6 +110,30 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<DetailsProdutoRes>.Sucesso(produto.ToResponse(), "Produto registrado com sucesso.");
         }
 
+        public async Task<OtimizaSellerRes<List<Produto>>> GetAllProdutosByEstoqueAsync(int idUsuario)
+        {
+
+            if (idUsuario <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
+
+            Usuario? usuario = await _usuario.GetByIdAsync(idUsuario);
+
+            if (usuario == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um usuário para este ID!");
+
+            Estoque? estoque = await _repository.GetByIdClienteAsync(usuario.IdCliente);
+
+            if (estoque == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um estoque para este ID!");
+
+            List<Produto>? produtos = await _repository.GetAllProdutosByEstoque(estoque.IdEstoque);
+
+            if (produtos == null)
+                throw new NaoEncontradoException("Não foi possível encontrar um produto para este ID!");
+
+            return OtimizaSellerRes<List<Produto>>.Sucesso(produtos, "Produto retornado com sucesso!");
+        }
+
         public async Task<OtimizaSellerRes<DetailsProdutoRes>> GetProdutoDetailsByIdAsync(int idProduto)
         {
             
