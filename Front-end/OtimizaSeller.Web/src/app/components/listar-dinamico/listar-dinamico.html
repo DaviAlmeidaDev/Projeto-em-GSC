@@ -52,14 +52,9 @@
             (click)="previousPage()">
             Anterior
         </a>
-        <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">1</a></li>
-        <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">2</a></li>
-        <li class="page-item"><a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" href="#">3</a></li>
-        <li class="page-item">
-            <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
+             <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
                 [class.disabled]="pageNumber() == pageCount()">
                 Próximo
             </a>
-        </li>
     </ul>
 </nav>

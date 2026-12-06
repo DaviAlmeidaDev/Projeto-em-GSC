@@ -19,15 +19,20 @@ import { CampoInput } from '../../../components/registrar-dinamico-form/models/c
   templateUrl: './cliente-novo.html',
 })
 export class ClienteNovo {
-   titulo = signal<string>('Cadastro')
+  titulo = signal<string>('Cadastro')
   descricao = signal<string>('Crie sua conta no OtimizaSeller para gerenciar seus estoques.')
-  private nomeButton = signal<string>('Cadastre-se')
+
+  // private nomeButton = signal<string>('Cadastre-se')
+  
   private campos = signal<CampoInput[]>([
     { nomeCampoReq: 'Nome', nomeCampoExibir: 'Nome', placeholderCampo: 'Digite seu nome...', typeCampo: 'text' },
     { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Digite um e-mail para o login...', typeCampo: 'text' },
     { nomeCampoReq: 'senha', nomeCampoExibir: 'Senha', placeholderCampo: 'Crie uma senha segura...', typeCampo: 'text' },
     { nomeCampoReq: 'confirmaSenha', nomeCampoExibir: 'Confirmar senha', placeholderCampo: 'Digite novamente sua senha...', typeCampo: 'text' }
   ])
+
+  private nomeButton = signal<string>('Cadastre-se')
+  private voltarButton = signal<string>('/login')
 
   constructor(private service: UsuarioService, private router: Router) { }
 
@@ -37,7 +42,6 @@ export class ClienteNovo {
         const dados = res.dados
         const mesagem = res.menssagem
         const status = res.status
-
 
         // localStorage.setItem('logado', JSON.stringify(dados))
         this.router.navigate(['/login'])
