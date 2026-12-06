@@ -153,13 +153,12 @@ namespace OtimizaSeller.API.Application.Services
         {
             if (dto.IdUsuario <= 0)
                 throw new RequisicaoInvalidaException("ID de usuário está inválido!");
-            //Melhoria para buscar ID cliente pelo ID usúario. Também, verificação se o usuário e cliente existem.
 
             if (dto.PageNumber <= 0)
                 throw new RequisicaoInvalidaException("Página inválida!");
 
             int pageSize = 8; //Fixo 
-            int pageCount = await _repository.CountProdutosByIdAync(dto.IdUsuario); //Melhoria para estoque
+            int pageCount = await _repository.CountProdutosByIdAync(dto.IdUsuario); 
 
             List<Produto> produtos = await _repository.GetProdutosByIdAsync(dto.IdUsuario, dto.PageNumber, pageSize);
             List<DetailsProdutoRes> estoque = produtos.Select(p => p.ToResponse()).ToList();
