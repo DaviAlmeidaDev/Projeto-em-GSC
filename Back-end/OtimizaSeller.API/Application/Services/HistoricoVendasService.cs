@@ -59,7 +59,6 @@ namespace OtimizaSeller.API.Application.Services
             })
             .ToList();
 
-
             for (int i = 1; Math.Abs(derivadaParcialB0) > 0.0001m || Math.Abs(derivadaParcialB1) > 0.0001m; i++)
             {
                 i = 1;
@@ -84,7 +83,6 @@ namespace OtimizaSeller.API.Application.Services
                 derivadaParcialB1 = derivadaParcialB1 / 2m;
                 b0 = b0 - (taxaAprendizado * derivadaParcialB0);
                 b1 = b1 - (taxaAprendizado * derivadaParcialB1);
-
             }
 
             List<PrevisaoByProdutoReq> regressaoLinear = new();
@@ -95,20 +93,16 @@ namespace OtimizaSeller.API.Application.Services
 
             while (ultimoId < semanaResultado)
             {
-
                 PrevisaoByProdutoReq regressaoLinearTemp = new()
                 {
                     DataVenda = vendasProduto.Select(v => v.DataVenda.AddDays(j)).Max(),
                     NumeroVenda = (int)Math.Round(b0 + b1 * ultimoId, MidpointRounding.AwayFromZero)
                 };
-
-                Console.WriteLine(b0 + b1 * ultimoId);
              
                 regressaoLinear.Add(regressaoLinearTemp);
                 ultimoId++;
                 j++;
             }
-
             
             PrevisaoCompletaRes previsaoTeste = new()
             {
@@ -116,9 +110,7 @@ namespace OtimizaSeller.API.Application.Services
                 RegressaoLinear = regressaoLinear
             };
 
-
             return OtimizaSellerRes<PrevisaoCompletaRes>.Sucesso(previsaoTeste, "Previsão de vendas retornada com sucesso");
-
         }
 
         public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> RegisterAsync(RegisterHistoricoVendasReq dto)

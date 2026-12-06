@@ -35,8 +35,8 @@ namespace OtimizaSeller.API
                 options.TokenValidationParameters = new()
                 {
                     ValidateIssuerSigningKey = true,
-                    ValidateIssuer = false,   // Defina explicitamente como false se estiver comentado
-                    ValidateAudience = false, // O padrão do .NET é true!
+                    ValidateIssuer = false,   
+                    ValidateAudience = false, 
                     ValidateLifetime = true,
 
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["JwtSettings:key"]!))
