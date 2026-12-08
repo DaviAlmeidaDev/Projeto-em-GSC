@@ -46,6 +46,18 @@ namespace OtimizaSeller.API.Controllers
             return Ok(resultado);
         }
 
+        [HttpGet("venda")]
+        [Authorize]
+        public async Task<ActionResult> GetDetailsAllVendasById()
+        {
+            int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+
+            OtimizaSellerRes<List<DetailsVendaRes>> resultado = await _service.GetDetailsAllVendasByIdAsync(idUsuarioClaim);
+
+            return Ok(resultado);
+        }
+
+
         [HttpGet("batch")]
         [Authorize]
         public async Task<ActionResult> GetAllBatchsDetails([FromQuery] GetAllBatchsDetailsReq request)

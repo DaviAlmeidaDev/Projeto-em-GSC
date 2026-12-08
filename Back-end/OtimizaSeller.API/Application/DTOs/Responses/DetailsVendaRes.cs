@@ -2,12 +2,12 @@
 {
     public class DetailsVendaRes
     {
-        public int IdVenda { get; set; }
-        public required int IdProduto { get; set; }
-        public required int IdEstoque { get; set; }
+        public required int IdVendaLote { get; set; }
+        public required int IdVenda { get; set; }
+        public required string NomeProduto { get; set; }
         public DateOnly DataVenda { get; set; }
-        public int QuantidadeVendida { get; set; }
-        public decimal CustoUnitario { get; set; }
-        public decimal CustoTotal { get; set; }
+        public required int QuantidadeVendida { get; set; }
+        public required decimal CustoUnitario { get; set; }
+        public required decimal CustoTotal { get; set; }
     }
 }

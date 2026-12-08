@@ -8,7 +8,7 @@ import { ListProuto } from '../../../models/mappers/list-produto';
 
 import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
 import { ListarDinamico } from '../../../components/listar-dinamico/listar-dinamico';
-import { Menu } from '../../../components/menu/menu'; 
+import { Menu } from '../../../components/menu/menu';
 
 @Component({
   imports: [TituloDinamico, ListarDinamico, Menu],
@@ -24,12 +24,12 @@ export class Estoque implements OnInit {
   pageCount = signal<number>(0)
 
   titulo = signal<string>('Estoque')
-   descricao = signal<string>('Visualize e gerencie seus produtos em estoque.')
+  descricao = signal<string>('Visualize e gerencie seus produtos em estoque.')
 
   constructor(private service: EstoqueService) { }
 
   ngOnInit() {
-    this.onList( 1)
+    this.onList(1)
   }
 
   onList(pageNumber: number) {

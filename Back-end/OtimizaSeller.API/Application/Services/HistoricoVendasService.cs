@@ -147,6 +147,28 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
         }
 
+        public async Task<OtimizaSellerRes<List<DetailsVendaRes>>> GetDetailsAllVendasByIdAsync(int idUsuario) 
+        {
+
+            if (idUsuario <= 0)
+                throw new RequisicaoInvalidaException("Não foi possível encontrar um usuário para este ID!!");
+
+            Usuario? usuario = await _usuario.GetByIdAsync(idUsuario);
+
+            if (usuario == null)
+                throw new RequisicaoInvalidaException("Não foi possível encontrar um usuário para este ID!!");
+
+            List<HistoricoVendas?> historicosVendas = await _repository.GetAllByIdClienteAsync(usuario.IdCliente);
+
+            if (historicosVendas == null)
+                throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
+
+            List<DetailsVendaRes> detailsVendas = historicosVendas.Select(h => h!.ToResponseVendas()).ToList();
+
+            return OtimizaSellerRes<List<DetailsVendaRes>>.Sucesso(detailsVendas, "Histórico de vendas retornado com sucesso.");
+
+        }
+
         public async Task<OtimizaSellerRes<List<DetailsHistoricoVendasRes>>> GetDetailsByIdAsync(GetDetailsHistoricoVendasReq getHistoricoVendas)
         {
             if (getHistoricoVendas.IdVendaLote <= 0)
