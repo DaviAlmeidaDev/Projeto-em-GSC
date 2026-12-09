@@ -1,1 +1,2 @@
-<p>vendas works!</p>
+<app-listar-dinamico chave="idLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()" [pageNumber]="pageNumber()"
+    [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)" />

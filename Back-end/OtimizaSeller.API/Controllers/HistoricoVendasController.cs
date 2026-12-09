@@ -48,11 +48,12 @@ namespace OtimizaSeller.API.Controllers
 
         [HttpGet("venda")]
         [Authorize]
-        public async Task<ActionResult> GetDetailsAllVendasById()
+        public async Task<ActionResult> GetDetailsAllVendasById([FromQuery] GetDetailsVendaReq request)
         {
             int idUsuarioClaim = int.Parse(User.FindFirstValue("idUsuario")!);
+            request.IdUsuario = idUsuarioClaim;
 
-            OtimizaSellerRes<List<DetailsVendaRes>> resultado = await _service.GetDetailsAllVendasByIdAsync(idUsuarioClaim);
+            OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>> resultado = await _service.GetDetailsAllVendasByIdAsync(request);
 
             return Ok(resultado);
         }

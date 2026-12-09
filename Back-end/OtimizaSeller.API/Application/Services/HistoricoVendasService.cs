@@ -147,25 +147,40 @@ namespace OtimizaSeller.API.Application.Services
             return OtimizaSellerRes<List<DetailsHistoricoVendasRes>>.Sucesso(detailsHistoricosVendasRes, "Histórico de vendas registrado com sucesso.");
         }
 
-        public async Task<OtimizaSellerRes<List<DetailsVendaRes>>> GetDetailsAllVendasByIdAsync(int idUsuario) 
+        public async Task<OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>>> GetDetailsAllVendasByIdAsync(GetDetailsVendaReq dto) 
         {
+            if (dto.IdUsuario <= 0)
+                throw new RequisicaoInvalidaException("ID de usuário está inválido!");
 
-            if (idUsuario <= 0)
-                throw new RequisicaoInvalidaException("Não foi possível encontrar um usuário para este ID!!");
+            if (dto.PageNumber <= 0)
+                throw new RequisicaoInvalidaException("Página inválida!");
 
-            Usuario? usuario = await _usuario.GetByIdAsync(idUsuario);
+            Usuario? usuario = await _usuario.GetByIdAsync(dto.IdUsuario);
 
             if (usuario == null)
                 throw new RequisicaoInvalidaException("Não foi possível encontrar um usuário para este ID!!");
 
-            List<HistoricoVendas?> historicosVendas = await _repository.GetAllByIdClienteAsync(usuario.IdCliente);
+
+            int pageSize = 8; //Fixo 
+            int pageCount = await _repository.CountVendaByIdAync(usuario.IdCliente);
+
+            List<HistoricoVendas?> historicosVendas = await _repository.GetAllByIdClienteAsync(usuario.IdCliente, dto.PageNumber, pageSize);
 
             if (historicosVendas == null)
                 throw new NaoEncontradoException("Não foi possível localizar histórico de vendas!");
 
             List<DetailsVendaRes> detailsVendas = historicosVendas.Select(h => h!.ToResponseVendas()).ToList();
 
-            return OtimizaSellerRes<List<DetailsVendaRes>>.Sucesso(detailsVendas, "Histórico de vendas retornado com sucesso.");
+
+            OtimizaSellerPageRes<DetailsVendaRes> pages = new()
+            {
+                Page = detailsVendas,
+                PageNumber = dto.PageNumber,
+                PageSize = pageSize,
+                PageCount = (int)Math.Ceiling(pageCount / (double)pageSize)
+            };
+
+            return OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>>.Sucesso(pages, "Histórico de vendas retornado com sucesso.");
 
         }
 

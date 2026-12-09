@@ -163,7 +163,6 @@ namespace OtimizaSeller.API.Application.Services
             List<Produto> produtos = await _repository.GetProdutosByIdAsync(dto.IdUsuario, dto.PageNumber, pageSize);
             List<DetailsProdutoRes> estoque = produtos.Select(p => p.ToResponse()).ToList();
 
-
             OtimizaSellerPageRes<DetailsProdutoRes> pages = new()
             {
                 Page = estoque,

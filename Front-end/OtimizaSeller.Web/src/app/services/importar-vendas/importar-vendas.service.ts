@@ -11,6 +11,7 @@ import { RegisterHistoricoVendasReq } from '../../models/requests/register-histo
 import { GetHistoricoVendasReq } from '../../models/requests/get-historico-vendas-req';
 import { DetailsHistoricoVendasLoteRes } from '../../models/responses/details-historico-vendas-lote-res';
 import { PrevisaoCompletaRes } from '../../models/responses/previsao-completa';
+import { DetailsVendaRes } from '../../models/responses/details-vendas-res';
 
 @Injectable({
     providedIn: 'root'
@@ -30,16 +31,15 @@ export class ImportarVendasService {
         return this.http.post<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}importar`, formData, { headers })
     }
 
-    getdetailsbyids(getHistoricoVendasReq: GetHistoricoVendasReq): Observable<OtimizaSellerRes<DetailsHistoricoVendasRes[]>> {
-        const params = new HttpParams()
-            .set('idCliente', getHistoricoVendasReq.idCliente)
-            .set('idVendaLote', getHistoricoVendasReq.idVendaLote)
+    list(pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>>> {
         const token = JSON.parse(localStorage.getItem('logado') || '{}')
         const headers = new HttpHeaders({
             Authorization: `Bearer ${token}`
         })
+        const params = new HttpParams()
+            .set('pageNumber', pageNumber)
 
-        return this.http.get<OtimizaSellerRes<DetailsHistoricoVendasRes[]>>(`${this.apiUrl}`, { headers, params })
+        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>>>(`${this.apiUrl}`, { headers, params })
     }
 
     getallbatchsdetailsbyid(pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>> {

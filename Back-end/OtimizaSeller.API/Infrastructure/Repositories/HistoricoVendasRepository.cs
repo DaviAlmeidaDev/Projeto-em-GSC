@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using DocumentFormat.OpenXml.Wordprocessing;
+using Microsoft.EntityFrameworkCore;
 using OtimizaSeller.API.Application.DTOs.Requests;
 using OtimizaSeller.API.Domain.Entities;
 using OtimizaSeller.API.Infrastructure.Context;
@@ -24,9 +25,11 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             await _dbContext.SaveChangesAsync();
         }
 
-        public async Task<List<HistoricoVendas?>> GetAllByIdClienteAsync(int idCliente)
+        public async Task<List<HistoricoVendas?>> GetAllByIdClienteAsync(int idCliente, int pageNumber, int pageSize)
         {
             List<HistoricoVendas?> resultado = await (from historicoVendas in _dbContext.HistoricosVendas
+                                                      .Skip((pageNumber - 1) * pageSize)
+                                                      .Take(pageSize)
                                                       .Include(h => h.Produto)
                                                       .Include(h => h.HistoricoVendaLote)
                                                       .AsNoTracking()
@@ -41,13 +44,21 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
             List<HistoricoVendas?> resultado = await (from historicoVendas in _dbContext.HistoricosVendas
                                                       .Include(h => h.Produto)
                                                       .Include(h => h.HistoricoVendaLote)
+
                                                       .AsNoTracking()
                                                       where historicoVendas.HistoricoVendaLote.IdVendaLote == idVendaLote
                                                       select historicoVendas).ToListAsync();
 
             return resultado;
         }
-       
+
+        public async Task<int> CountVendaByIdAync(int idCliente)
+        {
+            return await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
+                                                          .AsNoTracking()
+                                                          where historicoVendasLote.IdCliente == idCliente
+                                                          select historicoVendasLote).CountAsync();        }
+
         public async Task<List<HistoricoVendasLote?>> GetAllBatchsByIdAsync(int idCliente, int pageNumber, int pageSize)
         {
             List<HistoricoVendasLote?> resultado = await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
