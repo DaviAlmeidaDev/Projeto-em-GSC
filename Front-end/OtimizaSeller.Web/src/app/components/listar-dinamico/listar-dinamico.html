@@ -8,11 +8,11 @@
                 {
                 <th>{{coluna}}</th>
                 }
-
+                @if(trace() != 1){
                 @if(log()!=1){
                 <th></th>
                 }
-                <th></th>
+                <th></th>}
             </tr>
         </thead>
         <tbody>
@@ -21,6 +21,8 @@
                 @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
                 <td>{{ coluna.value }}</td>
                 }
+
+                @if(trace() != 1){
                 @if(log()!=1)
                 {
                 <td>
@@ -38,6 +40,7 @@
                         Remover
                     </button>
                 </td>
+                }
             </tr>
             }
         </tbody>
@@ -52,9 +55,9 @@
             (click)="previousPage()">
             Anterior
         </a>
-             <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
-                [class.disabled]="pageNumber() == pageCount()">
-                Próximo
-            </a>
+        <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
+            [class.disabled]="pageNumber() == pageCount()">
+            Próximo
+        </a>
     </ul>
 </nav>

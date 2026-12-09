@@ -22,7 +22,7 @@ export class ListarDinamico<T extends object> {
   removeObject = output<T>()
 
   log = input<number>() //1 = true\ 0 = false
-
+  trace = input<number>()
   nextPage() {
     const next = this.pageNumber() + 1
 

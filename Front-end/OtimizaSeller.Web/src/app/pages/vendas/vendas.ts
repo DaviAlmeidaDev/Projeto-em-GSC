@@ -5,16 +5,20 @@ import { ImportarVendasService } from '../../services/importar-vendas/importar-v
 import { ListVenda } from '../../models/mappers/list-venda';
 import { ToProdutoListMapper } from '../../extensions/to-produto-list';
 
+import { TituloDinamico } from '../../components/titulo-dinamico/titulo-dinamico';
+import { Menu } from '../../components/menu/menu';
 import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico';
 
 @Component({
-  imports: [ListarDinamico],
+  imports: [TituloDinamico, Menu,ListarDinamico],
   selector: 'app-vendas',
   styleUrl: './vendas.css',
   templateUrl: './vendas.html',
 })
 export class Vendas {
-
+  log = signal<number>(1)
+  trace = signal<number>(1)
+  
   tabelaColunas = signal<string[]>(['ID Lote', 'Produto', 'Quantidade Vendida', 'Preço Unitário', 'Total',])
   tabelaLinhas = signal<ListVenda[]>([])
   pageNumber = signal<number>(1)

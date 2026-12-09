@@ -39,7 +39,7 @@ export class ImportarVendasService {
         const params = new HttpParams()
             .set('pageNumber', pageNumber)
 
-        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>>>(`${this.apiUrl}`, { headers, params })
+        return this.http.get<OtimizaSellerRes<OtimizaSellerPageRes<DetailsVendaRes>>>(`${this.apiUrl}venda`, { headers, params })
     }
 
     getallbatchsdetailsbyid(pageNumber: number): Observable<OtimizaSellerRes<OtimizaSellerPageRes<DetailsHistoricoVendasLoteRes>>> {
