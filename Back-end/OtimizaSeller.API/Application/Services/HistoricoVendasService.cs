@@ -160,7 +160,6 @@ namespace OtimizaSeller.API.Application.Services
             if (usuario == null)
                 throw new RequisicaoInvalidaException("Não foi possível encontrar um usuário para este ID!!");
 
-
             int pageSize = 8; //Fixo 
             int pageCount = await _repository.CountVendaByIdAync(usuario.IdCliente);
 

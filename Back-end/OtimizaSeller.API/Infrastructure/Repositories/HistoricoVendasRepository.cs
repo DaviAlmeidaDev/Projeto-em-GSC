@@ -54,10 +54,11 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
 
         public async Task<int> CountVendaByIdAync(int idCliente)
         {
-            return await (from historicoVendasLote in _dbContext.HistoricosVendasLotes
+            return await (from historicoVenda in _dbContext.HistoricosVendas
+                                                           .Include(h => h.HistoricoVendaLote)
                                                           .AsNoTracking()
-                                                          where historicoVendasLote.IdCliente == idCliente
-                                                          select historicoVendasLote).CountAsync();        }
+                                                          where historicoVenda.HistoricoVendaLote.IdCliente == idCliente
+                                                          select historicoVenda).CountAsync();        }
 
         public async Task<List<HistoricoVendasLote?>> GetAllBatchsByIdAsync(int idCliente, int pageNumber, int pageSize)
         {
