@@ -10,9 +10,13 @@
             </div>
 
             <div class="campo-input-caixa d-flex align-items-center flex-column">
-                <input class="form-control" [formControlName]="campoInput.nomeCampoReq" [type]="campoInput.typeCampo"
-                    [placeholder]="campoInput.placeholderCampo">
-            </div>
+    @if (campoInput.typeCampo === 'boolean') {
+        <input class="teste form-check-input" type="checkbox"  [formControlName]="campoInput.nomeCampoReq">
+    } @else {
+        <input class="form-control" [formControlName]="campoInput.nomeCampoReq" [type]="campoInput.typeCampo"
+            [placeholder]="campoInput.placeholderCampo">
+    }
+</div>
         </div>
         }
     <ng-content></ng-content>
