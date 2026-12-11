@@ -17,9 +17,15 @@
         </thead>
         <tbody>
             @for (linha of linhas(); track $index) {
+
             <tr>
                 @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
-                <td>{{ coluna.value }}</td>
+
+
+                @if (coluna.value === true || coluna.value === false) {
+                <td><input type="checkbox" class="form-check-input" [checked]="coluna.value" disabled/></td>
+                } @else {
+                <td>{{ coluna.value }}</td> }
                 }
 
                 @if(trace() != 1){

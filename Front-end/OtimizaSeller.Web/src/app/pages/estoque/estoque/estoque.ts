@@ -44,16 +44,14 @@ export class Estoque implements OnInit {
       const mensagem = response.menssagem
       const status = response.status
 
-
-
       this.pageSize.set(dados.pageSize)
       this.pageCount.set(dados.pageCount)
       this.tabelaLinhas.set(page.map(d => ToProdutoListMapper.ToProdutoList(d)))
 
       if(dados.pageSize == 0){
       this.mensagem.set(mensagem)
-
       }
+
       this.status.set(status)
     })
   }

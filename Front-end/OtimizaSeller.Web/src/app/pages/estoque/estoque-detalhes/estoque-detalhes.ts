@@ -56,10 +56,6 @@ export class EstoqueDetalhes implements OnInit {
         const status = res.status
 
         this.produto.set(dados)
-
-        this.mensagem.set(mensagem)
-        this.status.set(status)
-
       },
 
       error: (err) => {
