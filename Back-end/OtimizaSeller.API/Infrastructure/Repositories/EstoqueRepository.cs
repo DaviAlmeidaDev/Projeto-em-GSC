@@ -77,6 +77,14 @@ namespace OtimizaSeller.API.Infrastructure.Repositories
                           select produto).CountAsync();
         }
 
+        public async Task<bool> CheckProdutosVendaByIdAync(int idProduto)
+        {
+            return await (from produto in _dbContext.HistoricosVendas
+                          .AsNoTracking()
+                          where produto.IdProduto == idProduto
+                          select produto).AnyAsync();
+        }
+
         public async Task UpdateProdutoAsync(Produto produto)
         {
             await _dbContext.Produtos.Where(p => p.IdProduto == produto.IdProduto)

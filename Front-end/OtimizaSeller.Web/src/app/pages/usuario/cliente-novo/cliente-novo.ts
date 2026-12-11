@@ -10,10 +10,11 @@ import { RegisterUsuarioReq } from '../../../models/requests/register-usuario-re
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
+import { ButtonMenssagem } from '../../../components/button-menssagem/button-menssagem';
 
 
 @Component({
-  imports: [RegistrarDinamicoForm, TituloDinamico],
+  imports: [RegistrarDinamicoForm, TituloDinamico, ButtonMenssagem],
   selector: 'app-cliente-novo',
   styleUrl: './cliente-novo.css',
   templateUrl: './cliente-novo.html',
@@ -23,7 +24,7 @@ export class ClienteNovo {
   descricao = signal<string>('Crie sua conta no OtimizaSeller para gerenciar seus estoques.')
 
   // private nomeButton = signal<string>('Cadastre-se')
-  
+
   private campos = signal<CampoInput[]>([
     { nomeCampoReq: 'Nome', nomeCampoExibir: 'Nome', placeholderCampo: 'Digite seu nome...', typeCampo: 'text' },
     { nomeCampoReq: 'email', nomeCampoExibir: 'E-mail', placeholderCampo: 'Digite um e-mail para o login...', typeCampo: 'text' },
@@ -34,14 +35,20 @@ export class ClienteNovo {
   private nomeButton = signal<string>('Cadastre-se')
   private voltarButton = signal<string>('/login')
 
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
+
   constructor(private service: UsuarioService, private router: Router) { }
 
   onSubmit(dto: RegisterUsuarioReq) {
     this.service.registerCliente(dto).subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
 
         // localStorage.setItem('logado', JSON.stringify(dados))
         this.router.navigate(['/login'])
@@ -49,12 +56,11 @@ export class ClienteNovo {
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }

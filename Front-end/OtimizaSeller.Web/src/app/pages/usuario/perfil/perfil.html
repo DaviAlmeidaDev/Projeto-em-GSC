@@ -1,6 +1,9 @@
 <app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
 </app-titulo-dinamico>
 <app-menu [log]="log()"/>
+<app-button-menssagem [mensagem]="mensagem()" [status]="status()"/>
+
+
 @if (usuario(); as usu) {
 <div class="d-flex justify-content-center align-items-center">
     <app-registrar-dinamico-form class="w-75" [objeto]="usu" [voltarButton]="voltarButton()" [nomeButton]="nomeButton()"

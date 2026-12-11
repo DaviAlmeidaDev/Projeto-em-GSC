@@ -12,16 +12,16 @@ import { CampoInput } from '../../../components/registrar-dinamico-form/models/c
 import { Menu } from '../../../components/menu/menu';
 
 import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+import { ButtonMenssagem } from '../../../components/button-menssagem/button-menssagem';
 
 @Component({
-  imports: [RegistrarDinamicoForm, Menu, TituloDinamico],
+  imports: [RegistrarDinamicoForm, Menu, TituloDinamico, ButtonMenssagem],
   selector: 'app-perfil',
   styleUrl: './perfil.css',
   templateUrl: './perfil.html',
 })
 export class Perfil implements OnInit {
   log = signal<number>(1)
-
 
   usuario = signal<DetailsUsuarioRes | undefined>(undefined)
 
@@ -39,23 +39,31 @@ export class Perfil implements OnInit {
   nomeButton = signal<string>('Enviar')
   voltarButton = signal<string>('/estoque')
 
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
+
   constructor(private service: UsuarioService, private router: Router, private route: ActivatedRoute) { }
 
   ngOnInit() {
     this.service.getDetails().subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
 
         this.usuario.set(dados)
-        console.log(dados)
+      
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       },
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }

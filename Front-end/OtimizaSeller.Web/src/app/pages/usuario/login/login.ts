@@ -11,9 +11,10 @@ import { LoginUsuarioReq } from '../../../models/requests/login-usuario-req';
 
 import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-form/registrar-dinamico-form';
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
+import { ButtonMenssagem } from '../../../components/button-menssagem/button-menssagem';
 
 @Component({
-  imports: [TituloDinamico,RouterLink, RegistrarDinamicoForm],
+  imports: [TituloDinamico, RouterLink, RegistrarDinamicoForm, ButtonMenssagem],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
@@ -27,14 +28,20 @@ export class Login {
     { nomeCampoReq: 'senha', nomeCampoExibir: 'Senha', placeholderCampo: 'Digite sua senha...', typeCampo: 'text' },
   ])
 
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
+
   constructor(private service: UsuarioService, private router: Router) { }
 
   onSubmit(dto: LoginUsuarioReq) {
     this.service.login(dto).subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
 
         localStorage.setItem('logado', JSON.stringify(dados))
         this.router.navigate(['/estoque'])
@@ -42,12 +49,11 @@ export class Login {
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }

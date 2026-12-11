@@ -264,6 +264,11 @@ namespace OtimizaSeller.API.Application.Services
             if (isNull)
                 throw new NaoEncontradoException("Produto não encontrado para o ID informado!");
 
+            bool checkIf = await _repository.CheckProdutosVendaByIdAync(idProduto);
+            
+            if (checkIf)
+                throw new NaoEncontradoException("Desculpe! Não é possível excluir este produto, pois ele está sendo representado no histórico de vendas.");
+
             await _repository.DeleteProdutoAsync(idProduto);
 
             return OtimizaSellerRes<int>.Sucesso(idProduto, "Produto removido com sucesso.");

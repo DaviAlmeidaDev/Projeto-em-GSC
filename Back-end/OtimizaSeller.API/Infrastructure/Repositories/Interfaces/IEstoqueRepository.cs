@@ -15,6 +15,8 @@ namespace OtimizaSeller.API.Infrastructure.Repositories.Interfaces
         public Task<List<Produto>> GetProdutosByIdAsync(int idEstoque, int pageNumber, int pageSize);
         public Task<List<Produto>?> GetAllProdutosByEstoque(int idEstoque);
         public Task<int> CountProdutosByIdAync(int idEstoque);
+        public Task<bool> CheckProdutosVendaByIdAync(int idProduto);
+
         public Task UpdateProdutoAsync(Produto produto);
         public Task DeleteAsync(int idEstoque);
         public Task DeleteProdutoAsync(int idProduto);

@@ -1,4 +1,6 @@
 import { Component, signal } from '@angular/core';
+import { Router } from '@angular/router';
+
 
 import { EstoqueService } from '../../../services/estoque/estoque.service';
 
@@ -8,9 +10,10 @@ import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-fo
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
 
 import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+import { ButtonMenssagem } from '../../../components/button-menssagem/button-menssagem';
 
 @Component({
-  imports: [RegistrarDinamicoForm, TituloDinamico],
+  imports: [RegistrarDinamicoForm, TituloDinamico, ButtonMenssagem],
   selector: 'app-estoque-novo',
   styleUrl: './estoque-novo.css',
   templateUrl: './estoque-novo.html',
@@ -18,6 +21,9 @@ import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinam
 export class EstoqueNovo {
   titulo = signal<string>('Registrar estoque')
   descricao = signal<string>('Registre um estoque preenchendo os campos com as informações solicitadas.')
+
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
 
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'nomeProduto', nomeCampoExibir: 'Nome', placeholderCampo: 'Informe o nome do produto...', typeCampo: 'text' },
@@ -30,28 +36,27 @@ export class EstoqueNovo {
   nomeButton = signal<string>('Enviar')
   voltarButton = signal<string>('/estoque')
 
-  constructor(private service: EstoqueService) { }
+  constructor(private service: EstoqueService, private router: Router) { }
 
   onSubmit(dto: RegisterProdutoReq) {
     this.service.register(dto).subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
+        this.router.navigate(['/estoque'])
       },
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }

@@ -2,7 +2,7 @@
 
   <div class="previsao-botton d-flex justify-content-center align-items-center ">
 
-    <p class="">Previsão de Vendas - Produto {{ produtoSelecionadoNome() }}</p>
+    <p class="">Previsão de Vendas - {{ produtoSelecionadoNome() }}</p>
 
     <select class="btn btn-light  form-select w-auto" aria-label="Selecionar produto"
       (change)="aoTrocarProduto($event)">

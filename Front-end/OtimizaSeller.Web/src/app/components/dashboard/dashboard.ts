@@ -96,7 +96,7 @@ export class Dashboard {
   }
 
   produtoSelecionadoId = signal<number | undefined>(undefined);
-  produtoSelecionadoNome = signal<string>('xx');
+  produtoSelecionadoNome = signal<string>('');
 
   selecionarProduto = output<number>();
 

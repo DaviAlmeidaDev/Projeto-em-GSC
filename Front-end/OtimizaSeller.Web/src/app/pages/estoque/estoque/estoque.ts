@@ -9,9 +9,10 @@ import { ListProuto } from '../../../models/mappers/list-produto';
 import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
 import { ListarDinamico } from '../../../components/listar-dinamico/listar-dinamico';
 import { Menu } from '../../../components/menu/menu';
+import { ButtonMenssagem } from '../../../components/button-menssagem/button-menssagem';
 
 @Component({
-  imports: [TituloDinamico, ListarDinamico, Menu],
+  imports: [TituloDinamico, ListarDinamico, Menu, ButtonMenssagem],
   selector: 'app-estoque',
   styleUrl: './estoque.css',
   templateUrl: './estoque.html',
@@ -26,6 +27,9 @@ export class Estoque implements OnInit {
   titulo = signal<string>('Estoque')
   descricao = signal<string>('Visualize e gerencie seus produtos em estoque.')
 
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
+
   constructor(private service: EstoqueService) { }
 
   ngOnInit() {
@@ -38,6 +42,9 @@ export class Estoque implements OnInit {
       const page = dados.page
       const mensagem = response.menssagem
       const status = response.status
+
+      this.mensagem.set(mensagem)
+      this.status.set(status)
 
       this.pageSize.set(dados.pageSize)
       this.pageCount.set(dados.pageCount)
@@ -57,14 +64,20 @@ export class Estoque implements OnInit {
     this.service.remover(idProduto).subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       },
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }

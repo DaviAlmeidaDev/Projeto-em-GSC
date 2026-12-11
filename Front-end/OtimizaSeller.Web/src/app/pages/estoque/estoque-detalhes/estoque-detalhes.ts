@@ -10,10 +10,11 @@ import { RegistrarDinamicoForm } from '../../../components/registrar-dinamico-fo
 import { CampoInput } from '../../../components/registrar-dinamico-form/models/campo-input';
 
 import { TituloDinamico } from '../../../components/titulo-dinamico/titulo-dinamico';
+import { ButtonMenssagem } from '../../../components/button-menssagem/button-menssagem';
 
 
 @Component({
-  imports: [RegistrarDinamicoForm, TituloDinamico],
+  imports: [RegistrarDinamicoForm, TituloDinamico, ButtonMenssagem],
   selector: 'app-estoque-detalhes',
   styleUrl: './estoque-detalhes.css',
   templateUrl: './estoque-detalhes.html',
@@ -24,6 +25,9 @@ export class EstoqueDetalhes implements OnInit {
 
   titulo = signal<string>('Detalhes do estoque')
   descricao = signal<string>('Gerencie e acompanhe seus produtos em estoque.')
+
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
 
   campos = signal<CampoInput[]>([
     { nomeCampoReq: 'idProduto', nomeCampoExibir: 'ID', placeholderCampo: 'Nome do produto', typeCampo: 'text' },
@@ -48,24 +52,24 @@ export class EstoqueDetalhes implements OnInit {
     this.service.getProdutoDetails(this.idProduto).subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
 
         this.produto.set(dados)
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
+
       },
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
+
       }
     })
   }
@@ -76,22 +80,20 @@ export class EstoqueDetalhes implements OnInit {
     this.service.update(dto).subscribe({
       next: (res) => {
         const dados = res.dados
-        const mesagem = res.menssagem
+        const mensagem = res.menssagem
         const status = res.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       },
 
       error: (err) => {
         const dados = err.error.dados
-        const mesagem = err.error.menssagem
+        const mensagem = err.error.menssagem
         const status = err.error.status
 
-        console.log(dados)
-        console.log(mesagem)
-        console.log(status)
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }

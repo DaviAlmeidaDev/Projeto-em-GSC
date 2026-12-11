@@ -8,10 +8,11 @@ import { TituloDinamico } from '../../components/titulo-dinamico/titulo-dinamico
 import { CardMedio } from './components/card-medio/card-medio';
 import { ListarDinamico } from '../../components/listar-dinamico/listar-dinamico';
 import { Menu } from '../../components/menu/menu';
+import { ButtonMenssagem } from '../../components/button-menssagem/button-menssagem';
 
 
 @Component({
-  imports: [LucideCloudUpload, CardMedio, ListarDinamico, TituloDinamico,Menu],
+  imports: [LucideCloudUpload, CardMedio, ListarDinamico, TituloDinamico, Menu, ButtonMenssagem],
   selector: 'app-importar-vendas',
   styleUrl: './importar-vendas.css',
   templateUrl: './importar-vendas.html',
@@ -31,6 +32,9 @@ export class ImportarVendas implements OnInit {
 
   tituloCardHistoricos = signal<string>("Histórico de importações")
   tituloCardEx = signal<string>("Como deve ser a planilha?")
+
+  mensagem = signal<string | null>(null)
+  status = signal<boolean>(true)
 
   ngOnInit() {
     this.onList(1)
@@ -55,12 +59,18 @@ export class ImportarVendas implements OnInit {
         const mensagem = res.menssagem
         const status = res.status
 
-
+        this.mensagem.set(mensagem)
+        this.status.set(status)
+        
+        window.location.reload();
       },
       error: (err) => {
         const dados = err.error.dados
         const mensagem = err.error.menssagem
         const status = err.error.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
 
@@ -83,6 +93,9 @@ export class ImportarVendas implements OnInit {
         const dados = err.error.dados
         const mensagem = err.error.menssagem
         const status = err.error.status
+
+        this.mensagem.set(mensagem)
+        this.status.set(status)
       }
     })
   }
