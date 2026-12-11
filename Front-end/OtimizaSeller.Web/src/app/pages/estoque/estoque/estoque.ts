@@ -50,7 +50,7 @@ export class Estoque implements OnInit {
       this.pageCount.set(dados.pageCount)
       this.tabelaLinhas.set(page.map(d => ToProdutoListMapper.ToProdutoList(d)))
 
-      if(this.tabelaLinhas != null){
+      if(dados.pageSize == 0){
       this.mensagem.set(mensagem)
 
       }
