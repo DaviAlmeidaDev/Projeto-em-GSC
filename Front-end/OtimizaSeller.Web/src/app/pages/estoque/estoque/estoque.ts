@@ -33,6 +33,7 @@ export class Estoque implements OnInit {
   constructor(private service: EstoqueService) { }
 
   ngOnInit() {
+    
     this.onList(1)
   }
 
@@ -43,13 +44,17 @@ export class Estoque implements OnInit {
       const mensagem = response.menssagem
       const status = response.status
 
-      this.mensagem.set(mensagem)
-      this.status.set(status)
+
 
       this.pageSize.set(dados.pageSize)
       this.pageCount.set(dados.pageCount)
       this.tabelaLinhas.set(page.map(d => ToProdutoListMapper.ToProdutoList(d)))
 
+      if(this.tabelaLinhas != null){
+      this.mensagem.set(mensagem)
+
+      }
+      this.status.set(status)
     })
   }
 
