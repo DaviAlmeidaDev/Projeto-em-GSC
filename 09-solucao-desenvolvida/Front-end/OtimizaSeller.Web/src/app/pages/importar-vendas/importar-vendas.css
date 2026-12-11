@@ -1,0 +1,51 @@
+/* .caixa{
+    width: 100%;
+
+    position: absolute;
+    
+    background-color: blue;
+} */
+
+.importar-caixa {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    flex-direction: column;
+}
+
+.importar-upload {
+    width: 90%;
+    height: 42vh;
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background-color: rgba(222, 222, 222, 0.85);
+    border: 3px dashed rgba(125, 125, 125, 0.9);
+
+    svg {
+        width: 20vh;
+        height: 20vh;
+        /* color: #cfcfcf; */
+        color:rgba(125, 125, 125, .98);
+        /* Opcional: muda a cor do ícone também */
+    }
+
+    p {
+        text-align: center;
+        color: rgba(33, 37, 41, 0.85);
+    }
+
+    label {
+        background-color: brown;
+    }
+
+    input {
+        display: none;
+
+    }
+}

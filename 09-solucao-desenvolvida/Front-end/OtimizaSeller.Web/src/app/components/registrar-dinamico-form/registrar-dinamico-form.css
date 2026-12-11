@@ -1,0 +1,47 @@
+.form-dinamico-caixa {
+font-size: 1.8vh;
+
+    background-color: transparent;
+    width: 80%;
+    border-radius: 15px;
+    border: 1px solid rgba(33, 37, 41, 0.85);
+
+    color:rgba(33, 37, 41, 0.85);
+
+    .campos-form {
+        margin-top: 1vh;
+    }
+
+    .campo-label {
+        margin: 0;
+        margin-left: 10%;
+    }
+
+    .campo-input-caixa {
+        margin: 0;
+
+        label {
+            margin: 0;
+        }
+
+        input {
+            min-height: 1rem;
+            width: 80%;
+
+            border: 1px solid rgba(33, 37, 41, 0.85);
+            box-shadow: none;
+        }
+    }
+
+    .botao-caixa {
+        margin-top: 3vh;
+        margin-bottom: 3vh;
+
+        .btn {
+            
+            width: 35%;
+            height: 8vh
+        }
+
+    }
+}

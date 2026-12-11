@@ -1,0 +1,35 @@
+<app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
+</app-titulo-dinamico>
+
+<app-menu [log]="log()"/>
+
+<app-button-menssagem [mensagem]="mensagem()" [status]="status()"/>
+
+<div class="importar-caixa">
+    <label for="arquivo" class="importar-upload rounded-3">
+
+        <svg lucideCloudUpload></svg>
+        <p class="fw-bold mb-1">Arraste e solte seu arquivo aqui</p>
+        <p class="mb-1">Ou</p>
+        <p class="fw-semibold">Selecionar planilha</p>
+        <p class="small">Formatos aceitos: XLSX, XLS e CSV</p>
+        <input type="file" id="arquivo" (change)="onSubmit($event)" accept=".xlsx,.xls,.csv">
+    </label>
+</div>
+
+<div class="d-flex">
+    <app-card-medio [tituloCard]="tituloCardHistoricos()">
+        <app-listar-dinamico [log]="log()" chave="idVendaLote" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()"
+            [pageNumber]="pageNumber()" [pageSize]="pageSize()" [pageCount]="pageCount()"
+            (pageChange)="onPageChange($event)" (removeObject)="onRemove($event)" />
+    </app-card-medio>
+
+    <app-card-medio [tituloCard]=" tituloCardEx()">
+        <i class="bi bi-check-lg text-success">Cada linha representa uma venda..</i>
+        <i class="bi bi-check-lg text-success">Utilize produtos cadastrados no sistema.</i>
+        <i class="bi bi-check-lg text-success">Padronize as datas (DD/MM/AAAA).</i>
+        <i class="bi bi-check-lg text-success">Informe valores numéricos válidos.</i>
+        <i class="bi bi-check-lg text-success">Utilize quantidades inteiras positivas.</i>
+        <br>
+    </app-card-medio>
+</div>

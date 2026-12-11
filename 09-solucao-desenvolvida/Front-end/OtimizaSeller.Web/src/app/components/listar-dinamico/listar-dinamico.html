@@ -1,0 +1,69 @@
+<div class="listar-dinamico-caixa" [style.height.vh]="log()== 1? '10':null">
+
+    <table class="table table-bordered table-striped table-hover mb-0" [class.w-5]="log()==1"
+        [class.table-sm]="log()==1" [style.font-size.vh]="log()== 1? '1.5':null">
+        <thead table-dark>
+            <tr>
+                @for(coluna of colunas(); track coluna)
+                {
+                <th>{{coluna}}</th>
+                }
+                @if(trace() != 1){
+                @if(log()!=1){
+                <th></th>
+                }
+                <th></th>}
+            </tr>
+        </thead>
+        <tbody>
+            @for (linha of linhas(); track $index) {
+
+            <tr>
+                @for (coluna of linha | keyvalue: $any(ordemOriginal); track coluna.key) {
+
+
+                @if (coluna.value === true || coluna.value === false) {
+                <td><input type="checkbox" class="form-check-input" [checked]="coluna.value" disabled/></td>
+                } @else {
+                <td>{{ coluna.value }}</td> }
+                }
+
+                @if(trace() != 1){
+                @if(log()!=1)
+                {
+                <td>
+                    @if(chave(); as chaveAtual )
+                    {
+
+                    <a class="detalhes btn  btn-dark" [style.font-size.vh]="log()== 1? '1.5':null"
+                        [routerLink]="['/estoque/detalhes', linha[chaveAtual]]">Detalhes</a>
+                    }
+                </td>
+                }
+                <td>
+                    <button class="btn btn-danger" [style.font-size.vh]="log()== 1? '1.5':null"
+                        (click)="removeObject.emit(linha)">
+                        Remover
+                    </button>
+                </td>
+                }
+            </tr>
+            }
+        </tbody>
+    </table>
+
+</div>
+<br>
+<br>
+<nav aria-label="Page navigation example" style="margin-left: 3%;">
+    <ul class="pagination" [class.pagination-sm]="log()== 1">
+        <a class="page-link" [style.font-size.vh]="log()== 1? '1.5':null" [class.disabled]="pageNumber() <= 1"
+            (click)="previousPage()">
+            Anterior
+        </a>
+        <a class="page-link" (click)="nextPage()" [style.font-size.vh]="log()== 1? '1.5':null"
+            [class.disabled]="pageNumber() == pageCount()">
+            Próximo
+        </a>
+    </ul>
+</nav>

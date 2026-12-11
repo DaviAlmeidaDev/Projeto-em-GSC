@@ -1,0 +1,12 @@
+<app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
+</app-titulo-dinamico>
+<app-button-menssagem [mensagem]="mensagem()" [status]="status()"/>
+
+@if (produto(); as prodt) {
+
+
+<div class="d-flex justify-content-center align-items-center">
+    <app-registrar-dinamico-form class="w-75" [objeto]="prodt" [voltarButton]="voltarButton()"
+        [nomeButton]="nomeButton()" [campos]="campos()" (onSubmit)="onSubmit($event)" />
+</div>
+}

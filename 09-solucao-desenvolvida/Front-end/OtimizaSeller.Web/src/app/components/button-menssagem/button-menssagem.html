@@ -1,0 +1,25 @@
+@if(mensagem() != null && status()==false){
+<div class="caixa-menssagem d-flex justify-content-center align-items-center">
+    <div class="screen btn-group">
+        <button class=" btn btn-danger d-flex align-items-center gap-3" type="button">
+            <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+            {{mensagem()}}
+        </button>
+        <button class="sair btn btn-danger d-flex justify-content-end align-items-center" type="button"
+            (click)="onSair()">X</button>
+    </div>
+</div>
+
+}
+@if(mensagem() != null && status()==true){
+<div class="caixa-menssagem d-flex justify-content-center align-items-center">
+    <div class="screen btn-group">
+        <button class=" btn btn-success d-flex align-items-center gap-3" type="button">
+            <span class="spinner-grow spinner-grow-sm" role="status" aria-hidden="true"></span>
+            {{mensagem()}}
+        </button>
+        <button class="sair btn btn-success d-flex justify-content-end align-items-center" type="button"
+            (click)="onSair()">X</button>
+    </div>
+</div>
+}

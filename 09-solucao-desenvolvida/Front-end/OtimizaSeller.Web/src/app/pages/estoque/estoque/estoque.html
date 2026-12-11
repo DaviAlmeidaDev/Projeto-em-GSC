@@ -1,0 +1,10 @@
+<app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
+</app-titulo-dinamico>
+
+<app-menu />
+
+<app-button-menssagem [mensagem]="mensagem()" [status]="status()"/>
+
+<app-listar-dinamico chave="idProduto" [colunas]="tabelaColunas()" [linhas]="tabelaLinhas()" [pageNumber]="pageNumber()"
+    [pageSize]="pageSize()" [pageCount]="pageCount()" (pageChange)="onPageChange($event)"
+    (removeObject)="onRemove($event)" />

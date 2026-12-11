@@ -1,0 +1,10 @@
+<app-titulo-dinamico [titulo]="titulo()" [descricao]="descricao()">
+</app-titulo-dinamico>
+
+<app-menu [log]="log()"/>
+
+<app-dashboard
+class="d-flex justify-content-center"
+  [dadosPrevisao]="dadosPrevisao()"
+  [dadosSelecao]="selecaoProdutos()"
+  (selecionarProduto)="aoSelecionarProduto($event)" />

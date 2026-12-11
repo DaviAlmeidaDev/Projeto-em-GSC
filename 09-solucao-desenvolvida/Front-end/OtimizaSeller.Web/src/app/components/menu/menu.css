@@ -1,0 +1,17 @@
+.menu-caixa {
+    /* background-color: aqua; */
+    width:35%;
+    border-radius: 15px;
+
+    position: fixed;
+    top: 2.5vh;
+    right: 4.2%;
+    z-index: 1000;
+}
+.btn-menu{
+  background: linear-gradient(135deg, #3a32cf, #068fd4);
+  color: #FFFFFF;
+  border: 0;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(6, 182, 212, 0.3);
+}

@@ -1,0 +1,9 @@
+Levantamento de Tabelas
+
+-Status em Geral: t_status
+-Clientes: t_clientes
+-Usuários: t_usuarios
+-Estoque: t_estoque
+-Produtos: t_produtos
+-Modelos: t_modelos
+-Histórico de Vendas: t_historico_vendas

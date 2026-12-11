@@ -1,0 +1,8 @@
+.gerar-caixa{
+    width: 90%;
+    height: 15vh;
+
+    background-color: rgba(0, 44, 88, 0);
+    border: 2px solid rgba(33, 37, 41, 0.85);
+    border-radius: 15px;
+}
