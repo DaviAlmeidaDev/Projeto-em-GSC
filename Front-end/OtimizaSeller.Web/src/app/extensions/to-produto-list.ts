@@ -10,7 +10,6 @@ export class ToProdutoListMapper {
             idProduto: d.idProduto,
             nomeProduto: d.nomeProduto,
             quantidadeAtual: d.quantidadeAtual,
-            quantidadeMinima: d.quantidadeMinima,
             quantidadeMaxima: d.quantidadeMaxima,
             ativo: d.ativo
         }

@@ -17,7 +17,7 @@ import { Previsao } from './pages/previsao/previsao';
 
 
 export const routes: Routes = [
-    { path: '', redirectTo: 'estoque', pathMatch: 'full' },
+    { path: '', redirectTo: 'login', pathMatch: 'full' },
 
     { path: 'usuario/cliente/novo', component: ClienteNovo },
     { path: 'usuario/perfil', component: Perfil },

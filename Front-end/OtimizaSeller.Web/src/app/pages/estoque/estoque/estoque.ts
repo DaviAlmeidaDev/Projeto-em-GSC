@@ -18,7 +18,7 @@ import { ButtonMenssagem } from '../../../components/button-menssagem/button-men
   templateUrl: './estoque.html',
 })
 export class Estoque implements OnInit {
-  tabelaColunas = signal<string[]>(['ID', 'Produto', 'Quantidade Atual', 'Capacidade', 'Situação', 'Ativo?',])
+  tabelaColunas = signal<string[]>(['ID', 'Produto', 'Quantidade Atual', 'Capacidade', 'Ativo?',])
   tabelaLinhas = signal<ListProuto[]>([])
   pageNumber = signal<number>(1)
   pageSize = signal<number>(0)
